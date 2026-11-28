@@ -40,22 +40,12 @@
   &__gradient {
     width: 1em;
     height: 1em;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    vertical-align: middle;
-
-    &-conic {
-      width: 100%;
-      height: 100%;
-      background: conic-gradient(from 90deg at 50% 50%, #fff 0deg, currentColor 360deg);
-      border-radius: 50%;
-      /* stylelint-disable-next-line */
-      mask: radial-gradient(transparent calc(50% ~'-' 0.5px), #fff 50%);
-
-      /* stylelint-disable-next-line */
-      -webkit-mask: radial-gradient(transparent calc(50% ~'-' 0.5px), #fff 50%);
-    }
+    mask: conic-gradient(from 90deg at 50% 50%, #0000 0deg, #000 360deg);
+    -webkit-mask: conic-gradient(from 90deg at 50% 50%, #0000 0deg, #000 360deg);
+    box-sizing: border-box;
+    border-radius: 50%;
+    @border-width: (0.5em - 0.5em / sin(45deg) / 2);
+    border: calc(@border-width + 0.5px) solid currentColor;
   }
 
   &__spinner {
