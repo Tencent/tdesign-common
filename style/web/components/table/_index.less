@@ -851,30 +851,16 @@
   overflow: auto;
 }
 
+// 可向左滚动时，左侧固定列显示渐变阴影，右侧同理
 .@{prefix}-table__content--scrollable-to-left {
   .@{prefix}-table__cell--fixed-left-last::after {
-    border-right: @table-fixed-cell-border-light;
+    box-shadow: inset 8px 0 8px -4px var(--td-table-shadow-color);
   }
 }
 
 .@{prefix}-table__content--scrollable-to-right {
   .@{prefix}-table__cell--fixed-right-first::after {
-    border-left: @table-fixed-cell-border-light;
-  }
-}
-
-// 可向左滚动时，左边显示固定列显示阴影，右边同理
-.@{prefix}-table--bordered {
-  &.@{prefix}-table__content--scrollable-to-left {
-    .@{prefix}-table__cell--fixed-left-last::after {
-      border-right: @table-fixed-cell-border;
-    }
-  }
-
-  &.@{prefix}-table__content--scrollable-to-right {
-    .@{prefix}-table__cell--fixed-right-first::after {
-      border-left: @table-fixed-cell-border;
-    }
+    box-shadow: inset -8px 0 8px -4px var(--td-table-shadow-color);
   }
 }
 
