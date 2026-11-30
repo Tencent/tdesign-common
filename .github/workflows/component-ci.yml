@@ -201,7 +201,7 @@ jobs:
       - if: matrix.script == 'preview'
         uses: actions/upload-artifact@v7
         with:
-          name: tdesign-mobile-react-site
+          name: tdesign-mobile-vue-site
           path: _site
           retention-days: 5
 
@@ -217,38 +217,43 @@ jobs:
           - preview
         include:
           - script: lint
-            run: npm run lint
+            run: pnpm run lint
           - script: test
-            run: npm run test
+            run: pnpm run test:mobile
           - script: build
-            run: npm run build
+            run: pnpm run build:mobile
           - script: preview
-            run: npm run site:preview
+            run: pnpm -C packages/tdesign-mobile-react/site preview
 
     steps:
-      - name: Checkout tdesign-mobile-react
+      - name: Checkout tdesign-react
         uses: actions/checkout@v7
         with:
-          repository: Tencent/tdesign-mobile-react
+          repository: Tencent/tdesign-react
+          submodules: recursive
+
+      - run: rm -rf packages/common
 
       - name: Checkout tdesign-common
         uses: actions/checkout@v7
         with:
-          path: src/_common
+          path: packages/common
+
+      - uses: pnpm/action-setup@v6
 
       - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
 
-      - run: npm install
+      - run: pnpm install
 
       - run: ${{ matrix.run }}
 
       - if: matrix.script == 'preview'
         uses: actions/upload-artifact@v7
         with:
-          name: tdesign-mobile-vue-site
-          path: _site
+          name: tdesign-mobile-react-site
+          path: packages/tdesign-mobile-react/site/dist
           retention-days: 5
 
   report:
