@@ -30,6 +30,7 @@
     z-index: 1;
     flex: none;
     background-color: @split-bar-bg-color;
+    transition: background-color @anim-duration-base @anim-time-fn-easing;
 
     &:not(&--disabled):hover {
       background-color: @split-bar-bg-color-hover;
