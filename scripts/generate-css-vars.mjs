@@ -48,7 +48,7 @@ const COMBINE_MAP = {
 
 // 框架基础路径映射
 const FRAMEWORK_BASE_PATH_MAP = {
-  'Mobile(Vue)': 'src/',
+  'Mobile(Vue)': 'packages/mobile-components/',
   'Mobile(React)': 'packages/mobile-components/',
   Miniprogram: 'packages/components/',
   'Miniprogram(Chat)': 'packages/components/chat/',
@@ -61,12 +61,13 @@ const FILTERED_DIR = ['mixins', 'node_modules', 'common', 'hooks', 'locale', 'sh
 
 // LESS 与组件文档使用不同基础路径的框架
 const LESS_BASE_PATH_MAP = {
+  'Mobile(Vue)': 'packages/common/',
   'Mobile(React)': 'packages/common/',
 };
 
 // LESS 文件路径模板
 const LESS_FILE_MAP = {
-  'Mobile(Vue)': '_common/style/mobile/components/{COMPONENT_NAME}/_var.less',
+  'Mobile(Vue)': 'style/mobile/components/{COMPONENT_NAME}/_var.less',
   'Mobile(React)': 'style/mobile/components/{COMPONENT_NAME}/_var.less',
   Miniprogram: '{COMPONENT_NAME}/{COMPONENT_NAME}.less',
   'Miniprogram(Chat)': '{COMPONENT_NAME}/{COMPONENT_NAME}.less',
