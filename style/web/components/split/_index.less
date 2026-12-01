@@ -30,14 +30,20 @@
     z-index: 1;
     flex: none;
     background-color: @split-bar-bg-color;
+
+    &:not(&--disabled):hover {
+      background-color: @split-bar-bg-color-hover;
+    }
   }
 
   &--horizontal > &__bar {
+    width: @split-bar-size;
     height: 100%;
   }
 
   &--vertical > &__bar {
     width: 100%;
+    height: @split-bar-size;
   }
 
   &__bar-inner {
