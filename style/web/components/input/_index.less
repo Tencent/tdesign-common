@@ -244,6 +244,16 @@
     }
   }
 
+  &:not(.@{prefix}-input-group--separate) {
+    > .@{prefix}-input__wrap {
+      > .@{prefix}-input {
+        &:hover:not(.@{prefix}-is-disabled) {
+          z-index: 1;
+        }
+      }
+    }
+  }
+
   &--separate {
     .@{prefix}-input__wrap + .@{prefix}-input__wrap {
       margin-left: @input-margin-distance-default;
