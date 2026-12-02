@@ -244,8 +244,14 @@
     }
   }
 
-  &:not(.@{prefix}-input-group--separate) > .@{prefix}-input__wrap > .@{prefix}-input:hover:not(.@{prefix}-is-disabled) {
-    z-index: 1;
+  &:not(.@{prefix}-input-group--separate) {
+    > .@{prefix}-input__wrap {
+      > .@{prefix}-input {
+        &:hover:not(.@{prefix}-is-disabled) {
+          z-index: 1;
+        }
+      }
+    }
   }
 
   &--separate {
