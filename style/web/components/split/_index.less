@@ -29,22 +29,16 @@
     position: relative;
     z-index: 1;
     flex: none;
-    background-color: @split-bar-bg-color;
-    transition: background-color @anim-duration-base @anim-time-fn-easing;
-
-    &:not(&--disabled):hover {
-      background-color: @split-bar-bg-color-hover;
-    }
   }
 
   &--horizontal > &__bar {
-    width: @split-bar-size;
+    width: 0;
     height: 100%;
   }
 
   &--vertical > &__bar {
     width: 100%;
-    height: @split-bar-size;
+    height: 0;
   }
 
   &__bar-inner {
@@ -55,6 +49,12 @@
     outline: none;
     user-select: none;
     touch-action: none;
+    background-color: @split-bar-bg-color;
+    transition: background-color @anim-duration-base @anim-time-fn-easing;
+
+    &:not(&--disabled):hover {
+      background-color: @split-bar-bg-color-hover;
+    }
   }
 
   &--horizontal > &__bar > &__bar-inner {
@@ -73,7 +73,7 @@
     transform: translateY(-50%);
   }
 
-  &__bar--disabled > &__bar-inner {
+  &__bar-inner--disabled {
     cursor: default;
   }
 
@@ -97,7 +97,8 @@
       height: @split-dragger-dot-size;
       border-radius: 50%;
       background-color: currentColor;
-      box-shadow: 0 (@split-dragger-dot-size + @split-dragger-dot-gap) currentColor,
+      box-shadow:
+        0 (@split-dragger-dot-size + @split-dragger-dot-gap) currentColor,
         0 (-@split-dragger-dot-size - @split-dragger-dot-gap) currentColor;
       content: '';
     }
@@ -109,7 +110,8 @@
 
     &::before,
     &::after {
-      box-shadow: (@split-dragger-dot-size + @split-dragger-dot-gap) 0 currentColor,
+      box-shadow:
+        (@split-dragger-dot-size + @split-dragger-dot-gap) 0 currentColor,
         (-@split-dragger-dot-size - @split-dragger-dot-gap) 0 currentColor;
     }
   }
