@@ -511,6 +511,17 @@
   tbody > tr.@{prefix}-table__row--active.@{prefix}-table__row--hover {
     background-color: @brand-color-light-hover;
   }
+
+  // 选中色可能包含透明度，固定列表格的单元格需要容器底色遮挡滚动内容。
+  &.@{prefix}-table--column-fixed {
+    tbody > tr.@{prefix}-table__row--active > td {
+      background: linear-gradient(@brand-color-light, @brand-color-light), @table-bg;
+    }
+
+    tbody > tr.@{prefix}-table__row--active.@{prefix}-table__row--hover > td {
+      background: linear-gradient(@brand-color-light-hover, @brand-color-light-hover), @table-bg;
+    }
+  }
 }
 
 .@{prefix}-table.@{prefix}-table--hoverable {
@@ -518,6 +529,10 @@
     &:hover {
       background-color: @brand-color-light-hover;
     }
+  }
+
+  &.@{prefix}-table--column-fixed tbody > tr.@{prefix}-table__row--active:hover > td {
+    background: linear-gradient(@brand-color-light-hover, @brand-color-light-hover), @table-bg;
   }
 }
 
