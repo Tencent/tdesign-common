@@ -183,6 +183,13 @@ spline: explain
     </a>
   </div>
   <div class="image-wrapper">
+    <a class="item" href="./components/input-otp-en">
+      <img class="__light__" src="https://tdesign.gtimg.com/site/doc/doc-input.png" />
+      <img class="__dark__" src="https://tdesign.gtimg.com/site/doc/doc-input-dark.png" />
+      <p class="name">InputOTP</p>
+    </a>
+  </div>
+  <div class="image-wrapper">
     <a class="item" href="./components/input-number-en">
       <img class="__light__" src="https://tdesign.gtimg.com/site/doc/doc-inputnumber.png" />
       <img class="__dark__" src="https://tdesign.gtimg.com/site/doc/doc-inputnumber-dark.png" />

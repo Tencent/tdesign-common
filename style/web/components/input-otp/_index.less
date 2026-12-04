@@ -1,0 +1,115 @@
+@import '../../base.less';
+
+@import './_var.less';
+
+.@{prefix}-input-otp {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: @input-otp-gap;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: @input-otp-width;
+    height: @input-otp-height;
+    background-color: @input-otp-bg-color;
+    border: 1px solid @input-otp-border-color;
+    border-radius: @input-otp-border-radius;
+    color: @input-otp-color;
+    font: @input-otp-font;
+    caret-color: @input-otp-cursor-color;
+    transition: border-color @anim-duration-base @anim-time-fn-easing;
+    box-sizing: border-box;
+
+    &--active {
+      border-color: @input-otp-focus-border-color;
+
+      &::after {
+        content: '';
+        display: block;
+        width: 1px;
+        height: 50%;
+        background-color: @input-otp-cursor-color;
+        animation: t-input-otp-cursor 1s step-end infinite;
+      }
+    }
+
+    &--filled {
+      border-color: @input-otp-border-color;
+    }
+  }
+
+  &__separator {
+    display: flex;
+    align-items: center;
+    color: @input-otp-separator-color;
+  }
+
+  &__placeholder {
+    color: @input-otp-placeholder-color;
+  }
+
+  &__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    border: none;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    color: transparent;
+    caret-color: transparent;
+    outline: none;
+  }
+
+  &--size-small &__item {
+    width: @input-otp-width-small;
+    height: @input-otp-height-small;
+    font: @input-otp-font-small;
+  }
+
+  &--size-large &__item {
+    width: @input-otp-width-large;
+    height: @input-otp-height-large;
+    font: @input-otp-font-large;
+  }
+
+  &--error &__item {
+    border-color: @input-otp-error-border-color;
+    color: @input-otp-error-color;
+    background-color: @input-otp-error-bg-color;
+    box-shadow: @input-otp-error-box-shadow;
+  }
+
+  &--disabled {
+    cursor: not-allowed;
+
+    .@{prefix}-input-otp__item {
+      background-color: @input-otp-disabled-bg-color;
+      border-color: transparent;
+      color: @input-otp-disabled-color;
+    }
+  }
+
+  &--readonly {
+    cursor: default;
+  }
+}
+
+@keyframes t-input-otp-cursor {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
