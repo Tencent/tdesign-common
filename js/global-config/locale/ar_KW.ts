@@ -182,6 +182,10 @@ export default {
       email: 'الرجاء إدخال ${name} الصحيح',
     },
   },
+  inputNumber: {
+    decreaseLabel: 'تقليل',
+    increaseLabel: 'زيادة',
+  },
   input: {
     placeholder: 'الرجاء إدخال',
   },
