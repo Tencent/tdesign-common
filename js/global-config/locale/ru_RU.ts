@@ -74,6 +74,7 @@ export default {
     cancelText: 'Отмена',
     resetText: 'Сбросить',
     selectAllText: 'Выбрать все',
+    selectRowText: 'Выбрать строку {rowIndex}',
     searchResultText: 'Поиск «{result}», найдено {count} результатов',
   },
   select: {
