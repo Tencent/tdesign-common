@@ -74,6 +74,7 @@ export default {
     cancelText: '취소',
     resetText: '초기화',
     selectAllText: '모두 선택',
+    selectRowText: '{rowIndex}행 선택',
     searchResultText: '"{result}" 검색 결과 {count}건',
   },
   select: {
