@@ -1,0 +1,26 @@
+docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - docs/**
+
+js:
+  - changed-files:
+      - any-glob-to-any-file:
+          - js/**
+
+style:
+  - changed-files:
+      - any-glob-to-any-file:
+          - style/**
+
+web:
+  - changed-files:
+      - any-glob-to-any-file:
+          - docs/web/**
+          - style/web/**
+
+mobile:
+  - changed-files:
+      - any-glob-to-any-file:
+          - docs/mobile/**
+          - style/mobile/**  
