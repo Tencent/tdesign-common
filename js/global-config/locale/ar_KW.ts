@@ -74,6 +74,7 @@ export default {
     cancelText: 'يلغي',
     resetText: 'إعادة ضبط',
     selectAllText: 'اختر الكل',
+    selectRowText: 'اختر الصف {rowIndex}',
     searchResultText: "تم العثور على بحث '{result}' و{count} من العناصر.",
   },
   select: {

@@ -74,6 +74,7 @@ export default {
     cancelText: 'Annulla',
     resetText: 'Ripristina',
     selectAllText: 'Seleziona tutto',
+    selectRowText: 'Seleziona la riga {rowIndex}',
     searchResultText: 'Ricerca "{result}", trovati {count} risultati',
   },
   select: {
