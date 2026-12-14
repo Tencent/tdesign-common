@@ -10,6 +10,7 @@ export interface MasonrySizeItem {
   key: MasonryKey;
   width?: number;
   height?: number;
+  measuredWidth?: number;
   measuredHeight?: number;
 }
 
@@ -86,11 +87,11 @@ export function getColumnWidth(containerWidth: number, column: number, gap: numb
 }
 
 /**
- * 判断该项是否需要通过 DOM 测量获取高度。
- * - fixed-width：始终测量
- * - fixed-both：未声明 height 时测量
- * - free-size：未同时声明 width/height（无法得出宽高比）时测量
- * - fixed-height：按宽高比计算，不测量
+ * 判断该项是否需要通过 DOM 测量获取尺寸。
+ * - fixed-width：始终测量高度
+ * - fixed-both：未声明 height 时测量高度
+ * - free-size：未同时声明 width/height（无法得出宽高比）时测量高度
+ * - fixed-height：始终测量宽度（未声明 height 时高度也取测量值）
  */
 export function needMeasure(type: MasonryLayoutType = 'fixed-width', item: MasonrySizeItem): boolean {
   switch (type) {
@@ -98,8 +99,6 @@ export function needMeasure(type: MasonryLayoutType = 'fixed-width', item: Mason
       return !isPositive(item.height);
     case 'free-size':
       return !(isPositive(item.width) && isPositive(item.height));
-    case 'fixed-height':
-      return false;
     default:
       return true;
   }
@@ -162,50 +161,45 @@ export function computeColumnLayout(items: MasonrySizeItem[], options: MasonryLa
   return { items: rects, height, pending };
 }
 
+/** 换行判断的容差，避免测量得到的亚像素误差导致误换行 */
+const ROW_WRAP_TOLERANCE = 0.01;
+
 /**
- * 行布局（fixed-height），即 justified 布局。
- * column：每行的项数
- * 宽度按宽高比分配并铺满整行
- * 未声明宽高的项按 1:1 处理
- * strategy 在该模式下不生效。
+ * 行布局（fixed-height）。
+ * 每项高度取 height（未声明时取测量高度），宽度取测量宽度且不超过容器宽度；
+ * 从左到右依次排列，放不下时换行，行末空白保留；
+ * 行高取该行各项高度的最大值，各项顶部对齐。
+ * rect.column 为该项在行内的序号；column、strategy 在该模式下不生效。
  */
 export function computeRowLayout(items: MasonrySizeItem[], options: MasonryLayoutOptions): MasonryLayoutResult {
   const { containerWidth, gap } = options;
-  const perRow = normalizeColumn(options.column);
-  const ratios = items.map((item) =>
-    isPositive(item.width) && isPositive(item.height) ? item.width / item.height : 1
-  );
   const rects: MasonryRect[] = [];
+  let pending = false;
+  let x = 0;
   let y = 0;
-  let prevRowHeight: number | undefined;
+  let rowHeight = 0;
+  let indexInRow = 0;
 
-  for (let start = 0; start < items.length; start += perRow) {
-    const end = Math.min(start + perRow, items.length);
-    const count = end - start;
-    let ratioSum = 0;
-    for (let i = start; i < end; i++) ratioSum += ratios[i];
+  items.forEach((item, index) => {
+    const resolvedHeight = isPositive(item.height) ? item.height : item.measuredHeight;
+    if (resolvedHeight === undefined || item.measuredWidth === undefined) pending = true;
+    const height = resolvedHeight ?? 0;
+    const width = Math.min(item.measuredWidth ?? 0, containerWidth);
 
-    let rowHeight: number;
-    if (count === perRow) {
-      rowHeight = Math.max(0, containerWidth - gap * (count - 1)) / ratioSum;
-    } else {
-      // 末行：按满行时的平均宽高比估算行高，并不超过上一行
-      const ideal = Math.max(0, containerWidth - gap * (perRow - 1)) / ((ratioSum / count) * perRow);
-      rowHeight = prevRowHeight === undefined ? ideal : Math.min(ideal, prevRowHeight);
+    if (indexInRow > 0 && x + width > containerWidth + ROW_WRAP_TOLERANCE) {
+      y += rowHeight + gap;
+      x = 0;
+      rowHeight = 0;
+      indexInRow = 0;
     }
 
-    let x = 0;
-    for (let i = start; i < end; i++) {
-      const width = rowHeight * ratios[i];
-      rects.push({ key: items[i].key, index: i, column: i - start, x, y, width, height: rowHeight });
-      x += width + gap;
-    }
+    rects.push({ key: item.key, index, column: indexInRow, x, y, width, height });
+    x += width + gap;
+    rowHeight = Math.max(rowHeight, height);
+    indexInRow += 1;
+  });
 
-    y += rowHeight + gap;
-    prevRowHeight = rowHeight;
-  }
-
-  return { items: rects, height: rects.length ? Math.max(0, y - gap) : 0, pending: false };
+  return { items: rects, height: rects.length ? y + rowHeight : 0, pending };
 }
 
 /** 根据 type 分发到列布局或行布局 */
