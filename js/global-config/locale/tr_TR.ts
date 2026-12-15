@@ -104,7 +104,7 @@ export default {
     quarters: ['Ç1', 'Ç2', 'Ç3', 'Ç4'],
     rangeSeparator: ' - ',
     direction: 'ltr',
-    format: 'YYYY-MM-DD',
+    format: 'DD.MM.YYYY',
     dayAriaLabel: 'G',
     yearAriaLabel: 'Y',
     monthAriaLabel: 'A',
