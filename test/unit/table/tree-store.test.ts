@@ -15,9 +15,10 @@ it('Table 按嵌套 rowKey 和 childrenKey 定位行并清除子节点', () => {
 });
 
 it('Table 清除子节点时允许 childrenKey 的中间字段为 null', () => {
+  type Row = { id: number; data: { children?: Row[] } | null };
   const store = new TableTreeStore();
   const keys = { rowKey: 'id', childrenKey: 'data.children' };
-  const rows = [{ id: 0, data: null }];
+  const rows: Row[] = [{ id: 0, data: null }];
 
   store.initialTreeStore(rows, [], keys);
   store.removeChildren(0, rows, keys);
