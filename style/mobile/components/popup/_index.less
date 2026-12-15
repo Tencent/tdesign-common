@@ -32,18 +32,22 @@
     color: @popup-close-btn-color;
   }
 
+  &--top,
+  &--bottom {
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: 100%;
+  }
+
   &--top {
     top: 0;
-    left: 0;
-    width: 100%;
     border-bottom-left-radius: @popup-border-radius;
     border-bottom-right-radius: @popup-border-radius;
   }
 
   &--bottom {
     bottom: 0;
-    left: 0;
-    width: 100vw;
     border-top-left-radius: @popup-border-radius;
     border-top-right-radius: @popup-border-radius;
     padding-bottom: constant(safe-area-inset-bottom);
