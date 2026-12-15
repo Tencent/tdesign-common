@@ -353,6 +353,17 @@ In virtual scrolling scenarios, almost all table functions are supported, such a
 
 {{ virtual-scroll }}
 
+#### Horizontal virtual scrolling table
+
+When a table has a huge number of columns (e.g. hundreds), each row still renders all columns even if vertical virtual scroll is enabled, and the large amount of cell nodes makes rendering and horizontal scrolling laggy. In this case, set `scroll.horizontal=true` on top of `scroll={ type: 'virtual' }` to enable horizontal virtual scroll (column virtualization), which only renders the columns in the visible area and the buffer on both sides.
+
+- Fixed columns are always rendered. Consecutive invisible columns are merged into one placeholder cell to keep the width of the horizontal scrollbar unchanged.
+- Column positions are calculated by column width, so please set a numeric or pixel `width` for each column. Columns without width are calculated as `100px`.
+- `scroll.columnThreshold` is the column count threshold to enable horizontal virtual scroll, default is `30`; `scroll.columnBufferSize` is the number of extra columns rendered on both sides of the visible area, default is `5`.
+- `tableLayout='auto'`, multiple header, merged cells, resizable columns and column drag sort are not supported yet, all columns will be rendered in these cases.
+
+{{ virtual-scroll-horizontal }}
+
 ### Editable table
 
 Editable tables are divided into two types: cell editing tables and row editing tables. For detailed and complete interfaces, please refer to `TableEditableCellConfig` in the API documentation.
