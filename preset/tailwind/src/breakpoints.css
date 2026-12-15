@@ -1,0 +1,11 @@
+/**
+ * @see https://tailwindcss.com/docs/responsive-design#customizing-your-theme
+ */
+
+@theme {
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 62rem;
+  --breakpoint-xl: 75rem;
+  --breakpoint-2xl: 96rem;
+}

@@ -15,10 +15,12 @@
     "lint:js:fix": "prettier --write \"**/*.{vue,js,ts,jsx,tsx,json,md}\" --ignore-path .prettierignore",
     "lint:eslint:fix": "eslint . --ext .vue,.js,.ts,.jsx,.tsx --fix --max-warnings 0 --cache",
     "lint:fix": "npm run lint:css:fix && npm run lint:js:fix && npm run lint:eslint:fix",
-    "test": "npm run test:unit",
+    "test": "npm run test:unit && npm run test:preset",
     "test:unit": "vitest run --coverage",
+    "test:preset": "pnpm --filter @tdesign/preset-tailwind test",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && npm run typecheck:preset",
+    "typecheck:preset": "pnpm --filter @tdesign/preset-tailwind lint:tsc",
     "prepare": "husky install"
   },
   "repository": {

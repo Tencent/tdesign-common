@@ -1,1 +1,3 @@
 catalogMode: manual
+packages:
+  - preset/*

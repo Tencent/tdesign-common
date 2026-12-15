@@ -1,0 +1,182 @@
+/**
+ * @see https://github.com/Wombosvideo/tw-animate-css
+ */
+@import 'tw-animate-css';
+
+@theme inline {
+  --animate-collapse-down: collapse-down var(--tw-animation-duration, var(--tw-duration, 200ms))
+    var(--tw-ease, ease-out) var(--tw-animation-delay, 0s) var(--tw-animation-iteration-count, 1)
+    var(--tw-animation-direction, normal) var(--tw-animation-fill-mode, none);
+  --animate-collapse-up: collapse-up var(--tw-animation-duration, var(--tw-duration, 200ms))
+    var(--tw-ease, ease-out) var(--tw-animation-delay, 0s) var(--tw-animation-iteration-count, 1)
+    var(--tw-animation-direction, normal) var(--tw-animation-fill-mode, forwards);
+
+  @keyframes collapse-up {
+    from {
+      height: var(--td-collapsible-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  @keyframes collapse-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--td-collapsible-content-height);
+    }
+  }
+
+  --animate-progress-active: progress-active 2s cubic-bezier(0.23, 0.99, 0.86, 0.2) infinite;
+
+  @keyframes progress-active {
+    0% {
+      width: 0;
+      opacity: 0.1;
+    }
+    35% {
+      width: 50%;
+      opacity: 0.4;
+    }
+    100% {
+      width: 100%;
+      opacity: 0;
+    }
+  }
+
+  --animate-skeleton-flash: skeleton-flash 2s infinite;
+
+  @keyframes skeleton-flash {
+    0% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.3;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  --animate-skeleton-shimmer: skeleton-shimmer 1.5s infinite;
+
+  @keyframes skeleton-shimmer {
+    0% {
+      transform: translateX(-100%) skewX(-15deg);
+    }
+    100% {
+      transform: translateX(100%) skewX(-15deg);
+    }
+  }
+
+  --animate-chat-loading-border: chat-loading-border 0.6s ease-in-out alternate infinite;
+
+  @keyframes chat-loading-border {
+    0% {
+      border-color: rgb(var(--td-brand));
+      border-width: 1.5px;
+    }
+    50% {
+      border-color: rgb(var(--td-brand-8));
+      border-width: 3px;
+    }
+    100% {
+      border-color: rgb(var(--td-brand-6));
+      border-width: 4px;
+    }
+  }
+
+  --animate-chat-loading-dot-top: chat-loading-dot-top 0.6s ease-in-out alternate infinite;
+
+  @keyframes chat-loading-dot-top {
+    0% {
+      transform: scale(1);
+      top: -4px;
+    }
+    100% {
+      transform: scale(1.75);
+      top: 3px;
+    }
+  }
+
+  --animate-chat-loading-dot-left: chat-loading-dot-left 0.6s ease-in-out alternate infinite;
+
+  @keyframes chat-loading-dot-left {
+    0% {
+      transform: scale(1);
+      bottom: -4px;
+      left: -4px;
+    }
+    100% {
+      transform: scale(1.75);
+      bottom: 3px;
+      left: 3px;
+    }
+  }
+
+  --animate-chat-loading-dot-right: chat-loading-dot-right 0.6s ease-in-out alternate infinite;
+
+  @keyframes chat-loading-dot-right {
+    0% {
+      transform: scale(1);
+      bottom: -4px;
+      right: -4px;
+    }
+    100% {
+      transform: scale(1.75);
+      bottom: 3px;
+      right: 3px;
+    }
+  }
+
+  --animate-chat-loading-dots: chat-loading-dots 1.4s ease-in-out infinite;
+
+  @keyframes chat-loading-dots {
+    0% {
+      opacity: 0.3;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0.3;
+    }
+  }
+
+  /**
+   * `enter` / `exit` deliberately define only one side of the timeline: the
+   * other side is left implicit so it resolves to the element's own static
+   * style.
+   *
+   * Writing it out looks natural and is wrong. Tailwind v4's `translate-*`
+   * utilities apply their offset through the `translate` property while also
+   * publishing `--tw-translate-*`; referring to those variables here applies
+   * the same offset a second time on `transform`. An element that combines
+   * `animate-in/out` with `translate-*` (every center-placed dialog, …) then
+   * animates one offset too far and snaps back the moment the animation
+   * releases the property.
+   */
+  @keyframes enter {
+    from {
+      opacity: var(--tw-enter-opacity, 1);
+      transform: translate3d(var(--tw-enter-translate-x, 0), var(--tw-enter-translate-y, 0), 0)
+        scale3d(var(--tw-enter-scale, 1), var(--tw-enter-scale, 1), var(--tw-enter-scale, 1))
+        rotate(var(--tw-enter-rotate, 0));
+    }
+  }
+
+  @keyframes exit {
+    to {
+      opacity: var(--tw-exit-opacity, 1);
+      /* visibility:hidden in the end frame pairs with animation-fill-mode:
+         forwards so forceMount content hides itself only after the fade-out
+         finishes (an instant `invisible` would cut the fade). */
+      visibility: hidden;
+      transform: translate3d(var(--tw-exit-translate-x, 0), var(--tw-exit-translate-y, 0), 0)
+        scale3d(var(--tw-exit-scale, 1), var(--tw-exit-scale, 1), var(--tw-exit-scale, 1))
+        rotate(var(--tw-exit-rotate, 0));
+    }
+  }
+}

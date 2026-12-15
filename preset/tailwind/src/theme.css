@@ -1,0 +1,21 @@
+/**
+ * @see https://tailwindcss.com/docs/theme#customizing-your-theme
+ */
+
+@import './radius.css';
+@import './shadow.css';
+@import './layer-td.css';
+@import './animation.css';
+@import './breakpoints.css';
+@import './text-and-font.css';
+@import './semantic-colors.css';
+@import './primitive-colors.css';
+
+/**
+ * Dark mode ships as the `.dark` class strategy, so `dark:` no longer dies
+ * silently on a consumer that forgot the declaration. To switch strategies,
+ * redeclare the variant after importing this file, e.g.
+ * `@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));`
+ * @see https://tailwindcss.com/docs/adding-custom-styles#adding-custom-variants
+ */
+@custom-variant dark (&:where(.dark, .dark *));
