@@ -191,3 +191,50 @@ describe('removeInvalidZero', () => {
     spy.mockRestore();
   });
 });
+
+describe('negative fractional comparison', () => {
+  it('orders negative fractions with the same integer part', () => {
+    expect(compareLargeNumber('-1.2', '-1.3')).toBe(1);
+  });
+
+  it('reverses the order when the negative fractions are reversed', () => {
+    expect(compareLargeNumber('-1.3', '-1.2')).toBe(-1);
+  });
+
+  it('retains fractional precision beyond the safe integer range', () => {
+    expect(compareLargeNumber('-9007199254740993.1', '-9007199254740993.2')).toBe(1);
+    expect(compareLargeNumber('-9007199254740993.2', '-9007199254740993.1')).toBe(-1);
+  });
+
+  it('orders negative fractions whose integer part is zero', () => {
+    expect(compareLargeNumber('-0.01', '-0.1')).toBe(1);
+    expect(compareLargeNumber('-0.1', '-0.01')).toBe(-1);
+  });
+
+  it('compares an integer against a negative fraction with the same magnitude', () => {
+    expect(compareLargeNumber('-1', '-1.1')).toBe(1);
+    expect(compareLargeNumber('-1.1', '-1')).toBe(-1);
+  });
+
+  it('uses the exact comparison when large-number mode is explicitly enabled', () => {
+    expect(compareNumber('-9007199254740993.2', '-9007199254740993.1', true)).toBe(-1);
+  });
+
+  it('keeps zero-padded negative fractions equal with a positive zero result', () => {
+    expect(compareLargeNumber('-1.20', '-1.2')).toBe(0);
+    expect(compareLargeNumber('-0.10', '-0.1000')).toBe(0);
+    expect(compareLargeNumber('-0.0', '-0.00')).toBe(0);
+  });
+
+  it('preserves different integer parts and mixed signs', () => {
+    expect(compareLargeNumber('-2.9', '-1.1')).toBe(-1);
+    expect(compareLargeNumber('-1.1', '-2.9')).toBe(1);
+    expect(compareLargeNumber('-1.2', '1.2')).toBe(-1);
+    expect(compareLargeNumber('1.2', '-1.2')).toBe(1);
+  });
+
+  it('preserves ordinary numeric comparison without large-number mode', () => {
+    expect(compareNumber('-1.2', '-1.3')).toBe(1);
+    expect(compareNumber('-1.3', '-1.2')).toBe(-1);
+  });
+});
