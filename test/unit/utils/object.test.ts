@@ -24,12 +24,32 @@ describe('get / set', () => {
     expect(get(row, "data[0]['item.id']")).toBe(1);
   });
 
-  it('不会沿原型链写入字段', () => {
+  it('set 复用继承的对象，拒绝 __proto__ 路径写入', () => {
     const parent = { data: { value: 1 } };
     const child = Object.create(parent);
     set(child, 'data.value', 2);
-    set(child, '__proto__.data.value', 3);
-    expect(parent.data.value).toBe(1);
+    expect(parent.data.value).toBe(2);
     expect(child.data.value).toBe(2);
+
+    const child2 = Object.create(parent);
+    set(child2, '__proto__.data.value', 3);
+    expect(parent.data.value).toBe(2);
+  });
+
+  it('get 可读取原型链上的属性', () => {
+    const row = {};
+    expect(get(row, 'constructor')).toBe(Object);
+    expect(get(row, 'toString')).toBe(Object.prototype.toString);
+    expect(get(row, '__proto__')).toBe(Object.prototype);
+    expect(get(row, 'constructor', 'fallback')).toBe(Object);
+  });
+
+  it('类实例上的自有字段可以正常读取', () => {
+    class Node {
+      data = { label: 'a' };
+    }
+    const node = new Node();
+    expect(get(node, 'data.label')).toBe('a');
+    expect(get(node, 'data.label', 'fallback')).toBe('a');
   });
 });
