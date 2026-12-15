@@ -42,9 +42,12 @@
 
 .t-table-vertical-align(@pos) {
   &.@{prefix}-vertical-align-@{pos} {
-    th:not(.@{prefix}-table__cell-check),
-    td:not(.@{prefix}-table__cell-check) {
-      vertical-align: @pos;
+    --td-table-vertical-align: @pos;
+
+    .@{prefix}-table__header > tr > th:not(.@{prefix}-table__cell-check),
+    .@{prefix}-table__body > tr > td:not(.@{prefix}-table__cell-check),
+    .@{prefix}-table__footer > tr > td:not(.@{prefix}-table__cell-check) {
+      vertical-align: var(--td-table-vertical-align);
     }
   }
 }
