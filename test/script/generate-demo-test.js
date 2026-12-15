@@ -1,7 +1,11 @@
 const fs = require('fs');
 const path = require('path');
-const { camelCase } = require('lodash-es');
-const { upperFirst } = require('lodash-es');
+
+function toIdentifier(filename, pascalCase = false) {
+  const name = filename.replace(/[-_.\s]+(\w)/g, (_, char) => char.toUpperCase());
+  const first = name.charAt(0);
+  return (pascalCase ? first.toUpperCase() : first.toLowerCase()) + name.slice(1);
+}
 
 function resolveCwd(...args) {
   args.unshift(process.cwd());
@@ -50,7 +54,7 @@ ${defaultTemplate}
 `;
 
 function getKeyFunction(component) {
-  const newComponent = upperFirst(camelCase(component));
+  const newComponent = toIdentifier(component, true);
 
   return `
 describe('${newComponent}', () => {
@@ -71,7 +75,7 @@ function outputOneComponentTestFile(component, demoFiles) {
   demoFiles.forEach((demo) => {
     if (filterCom.includes(component) && filterDemo[component].includes(demo.replace('.vue', ''))) return;
 
-    const name = camelCase(demo);
+    const name = toIdentifier(demo);
     imports.push(`import ${name} from '@/src/${component}/_example/${demo}';`);
     demos.push(`  ${name},`);
   });

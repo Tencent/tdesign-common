@@ -1,4 +1,19 @@
-import { isArray, isNull, isNumber, isString, isUndefined } from 'lodash-es';
+import { isArray, isNull, isNumber, isString, isUndefined } from './is';
+
+let idCounter = 0;
+
+export function uniqueId(prefix = ''): string {
+  idCounter += 1;
+  return `${prefix}${idCounter}`;
+}
+
+export function pick<T extends object, K extends keyof T>(obj: T, fields: readonly K[]): Pick<T, K> {
+  const result = {} as Pick<T, K>;
+  fields.forEach((key) => {
+    if (key in obj) result[key] = obj[key];
+  });
+  return result;
+}
 
 export function omit(obj: Record<string, any>, fields: string[]) {
   const shallowCopy = {

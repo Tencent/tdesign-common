@@ -1,8 +1,11 @@
-import { isUndefined, isBoolean, omit, get } from 'lodash-es';
+import log from '../log/log';
+import { omit } from '../utils/helper';
+import { isBoolean, isUndefined } from '../utils/is';
+import { get } from '../utils/object';
 import { TreeNode } from './tree-node';
+
 import { OptionData } from '../common';
 import { TreeNodeValue, TypeTreeNodeModel, TypeTreeNodeData, TypeTreeItem } from './types';
-import log from '../log/log';
 
 export const nodeKey = '__tdesign_tree-node__';
 
