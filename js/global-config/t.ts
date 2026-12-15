@@ -1,4 +1,4 @@
-import { isString } from 'lodash-es';
+import { isString } from '../utils/is';
 
 /**
  * 复数规则判断函数

@@ -1,6 +1,8 @@
-import { camelCase, difference, isArray, isFunction, isNumber, isPlainObject, isString } from 'lodash-es';
 import mitt from 'mitt';
 
+import { difference } from '../utils/array';
+import { isArray, isFunction, isNumber, isPlainObject, isString } from '../utils/is';
+import { camelCase } from '../utils/string';
 import { TreeNode } from './tree-node';
 import { pathToKey } from './tree-node-model';
 

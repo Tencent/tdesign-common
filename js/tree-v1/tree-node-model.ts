@@ -1,5 +1,6 @@
-import { isBoolean, isUndefined, omit, pick } from 'lodash-es';
 import log from '../log/log';
+import { omit, pick } from '../utils/helper';
+import { isBoolean, isUndefined } from '../utils/is';
 import { TreeNode } from './tree-node';
 
 import type { TreeNodeModelProps, TreeNodeValue, TypeTreeItem, TypeTreeNodeData, TypeTreeNodeModel } from './types';

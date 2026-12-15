@@ -1,7 +1,10 @@
-import { isArray, isFunction, isNumber, isString, difference, camelCase, isPlainObject } from 'lodash-es';
 import mitt from 'mitt';
 
+import { difference } from '../utils/array';
+import { isArray, isFunction, isNumber, isPlainObject, isString } from '../utils/is';
+import { camelCase } from '../utils/string';
 import { TreeNode, privateKey } from './tree-node';
+
 import {
   TreeNodeValue,
   TypeIdMap,
