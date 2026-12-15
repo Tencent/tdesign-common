@@ -15,6 +15,76 @@ import {
   positiveSubtract,
 } from '../../../js/input-number/number';
 
+describe('negative fractional large-number bounds', () => {
+  it('permits adding below an exact negative fractional maximum', () => {
+    expect(canAddNumber('-9007199254740993.2', '-9007199254740993.1', true)).toBe(true);
+    expect(canAddNumber('-9007199254740993.0', '-9007199254740993.1', true)).toBe(false);
+  });
+
+  it('permits reducing above an exact negative fractional minimum', () => {
+    expect(canReduceNumber('-9007199254740993.1', '-9007199254740993.2', true)).toBe(true);
+    expect(canReduceNumber('-9007199254740993.3', '-9007199254740993.2', true)).toBe(false);
+  });
+
+  it('clamps a value above a negative fractional maximum without losing digits', () => {
+    expect(
+      putInRangeNumber('-9007199254740993.0', {
+        max: '-9007199254740993.1',
+        min: '-9007199254740993.9',
+        largeNumber: true,
+      })
+    ).toBe('-9007199254740993.1');
+  });
+
+  it('clamps a value below a negative fractional minimum without losing digits', () => {
+    expect(
+      putInRangeNumber('-9007199254740993.9', {
+        max: '-9007199254740993.1',
+        min: '-9007199254740993.2',
+        largeNumber: true,
+      })
+    ).toBe('-9007199254740993.2');
+  });
+
+  it('reports a value above a negative fractional maximum', () => {
+    expect(
+      getMaxOrMinValidateResult({
+        value: '-9007199254740993.0',
+        max: '-9007199254740993.1',
+        min: '-9007199254740993.9',
+        largeNumber: true,
+      })
+    ).toBe('exceed-maximum');
+  });
+
+  it('reports a value below a negative fractional minimum', () => {
+    expect(
+      getMaxOrMinValidateResult({
+        value: '-9007199254740993.9',
+        max: '-9007199254740993.1',
+        min: '-9007199254740993.2',
+        largeNumber: true,
+      })
+    ).toBe('below-minimum');
+  });
+
+  it('preserves an in-range value and its validation result', () => {
+    const value = '-9007199254740993.15';
+    const bounds = {
+      max: '-9007199254740993.1',
+      min: '-9007199254740993.2',
+      largeNumber: true,
+    };
+    expect(putInRangeNumber(value, bounds)).toBe(value);
+    expect(getMaxOrMinValidateResult({ value, ...bounds })).toBeUndefined();
+  });
+
+  it('keeps zero-padded exact boundaries from enabling another step', () => {
+    expect(canAddNumber('-9007199254740993.10', '-9007199254740993.1', true)).toBe(false);
+    expect(canReduceNumber('-9007199254740993.100', '-9007199254740993.1', true)).toBe(false);
+  });
+});
+
 describe('add', () => {
   it('0.1 + 0.2', () => {
     expect(add(0.1, 0.2)).toBe(0.3);
