@@ -39,7 +39,7 @@
 }
 
 // 表尾吸底，且横向滚动条和纵向滚动条同时存在时，为避免双层底部内容重叠造成的视觉颜色加深，特此去除一层的颜色
-.@{prefix}-table__affixed-footer-wrap > .scrollbar.@{prefix}-table__affixed-footer-elm,
+.@{prefix}-table__affixed-footer-wrap>.scrollbar.@{prefix}-table__affixed-footer-elm,
 .@{prefix}-table--width-overflow.@{prefix}-table--footer-affixed .@{prefix}-table__content,
 .@{prefix}-table--width-overflow.@{prefix}-table--horizontal-bar-affixed .@{prefix}-table__content {
   &::-webkit-scrollbar-thumb {
@@ -92,6 +92,7 @@
   }
 
   &__column-controller-trigger {
+
     &.@{prefix}-align-top-right,
     &.@{prefix}-align-bottom-right {
       text-align: right;
@@ -190,8 +191,8 @@
     }
   }
 
-  .@{prefix}-table__expanded-row > td,
-  .@{prefix}-table__row--full > td {
+  .@{prefix}-table__expanded-row>td,
+  .@{prefix}-table__row--full>td {
     padding: 0;
   }
 
@@ -208,13 +209,13 @@
     padding: 0;
   }
 
-  .@{prefix}-table__cell--selectable > .@{prefix}-checkbox {
+  .@{prefix}-table__cell--selectable>.@{prefix}-checkbox {
     vertical-align: middle;
   }
 
   .@{prefix}-table__cell--selectable {
-    + td,
-    + th {
+    +td,
+    +th {
       padding-left: 0;
     }
   }
@@ -247,11 +248,6 @@
 
     .@{prefix}-table__content {
       border-left: @border;
-
-      // 覆盖深色模式下，水平和垂直滚动条交汇处的默认白色背景
-      &::-webkit-scrollbar-corner {
-        background-color: transparent;
-      }
     }
 
     // 表格边框优化，适配固定列/固定表头场景
@@ -269,7 +265,7 @@
       padding: @table-default-pagination-padding;
     }
 
-    .@{prefix}-table__bottom-content + .@{prefix}-table__pagination {
+    .@{prefix}-table__bottom-content+.@{prefix}-table__pagination {
       padding: 0;
     }
 
@@ -296,13 +292,13 @@
     }
 
     &.@{prefix}-table--header-fixed {
-      > .@{prefix}-table__content > table > tbody tr:nth-of-type(even) {
+      >.@{prefix}-table__content>table>tbody tr:nth-of-type(even) {
         background-color: @table-highlight-bg-color;
       }
     }
 
     &:not(.@{prefix}-table--header-fixed) {
-      > .@{prefix}-table__content > table > tbody > tr:nth-of-type(odd):not(.@{prefix}-table__expanded-row) {
+      >.@{prefix}-table__content>table>tbody>tr:nth-of-type(odd):not(.@{prefix}-table__expanded-row) {
         background-color: @table-highlight-bg-color;
       }
     }
@@ -315,12 +311,12 @@
       }
 
       &:not(.@{prefix}-table__header--fixed) {
-        > .@{prefix}-table__content > table > tbody tr:nth-of-type(odd):hover {
+        >.@{prefix}-table__content>table>tbody tr:nth-of-type(odd):hover {
           background-color: @table-highlight-bg-color--hover;
         }
       }
 
-      > .@{prefix}-table__content > table > tbody {
+      >.@{prefix}-table__content>table>tbody {
         tr {
           transition: background-color @anim-duration-base linear;
 
@@ -500,6 +496,7 @@
 
 // 表头右侧图标设计规范：有边框时，排序图标靠近右侧边框；无边框时，排序图标紧跟标题内容
 .@{prefix}-table--bordered {
+
   .@{prefix}-table__cell--sortable,
   .@{prefix}-table__cell--filterable {
     .@{prefix}-table__cell--title {
@@ -580,12 +577,13 @@
   vertical-align: text-bottom;
   transition: @anim-duration-base linear;
 
-  > svg {
+  >svg {
     margin-top: 0;
   }
 }
 
 .@{prefix}-table__sort-icon {
+
   // 排序图标临时效果，此处状态修改请慎重，需要背景色明确提醒用户点击区域（不建议将整个表头作为点击区域，还有过滤等其他图标）
   .@{prefix}-is-focus,
   &.@{prefix}-is-focus,
@@ -597,6 +595,7 @@
 }
 
 .@{prefix}-table__filter-icon {
+
   .@{prefix}-is-focus,
   &.@{prefix}-is-focus,
   &:active {
@@ -635,7 +634,7 @@
       border-top: @border;
       padding: @comp-paddingTB-l @comp-paddingLR-l;
 
-      .@{prefix}-button + .@{prefix}-button {
+      .@{prefix}-button+.@{prefix}-button {
         margin-left: @comp-margin-l;
       }
     }
@@ -643,13 +642,13 @@
 }
 
 .@{prefix}-table__filter-pop-content-inner {
-  > .@{prefix}-input__wrap {
+  >.@{prefix}-input__wrap {
     width: 200px;
   }
 }
 
 .@{prefix}-table__filter-pop-content-inner {
-  > .@{prefix}-date-range-picker__panel {
+  >.@{prefix}-date-range-picker__panel {
     margin: calc(0px - @comp-margin-l);
   }
 }
@@ -704,6 +703,7 @@
 // 是否显示表格边框 和 对齐方式都决定着 排序图标 和 筛选图标的排列位置
 .@{prefix}-table {
   .@{prefix}-align-center {
+
     .@{prefix}-table__cell--sortable,
     .@{prefix}-table__cell--filterable {
       display: flex;
@@ -749,7 +749,7 @@
   }
 }
 
-.@{prefix}-table-expandable-icon-cell + .@{prefix}-table__cell--selectable[key='row-select'] {
+.@{prefix}-table-expandable-icon-cell+.@{prefix}-table__cell--selectable[key='row-select'] {
   padding-left: @comp-margin-s;
 }
 
@@ -759,7 +759,7 @@
   padding: @comp-paddingTB-l @comp-paddingLR-l;
   border-top: @border;
 
-  > .@{prefix}-button + .@{prefix}-button {
+  >.@{prefix}-button+.@{prefix}-button {
     margin-left: @comp-margin-s;
   }
 }
@@ -775,7 +775,7 @@
   align-items: center;
   justify-content: center;
 
-  > .@{prefix}-button {
+  >.@{prefix}-button {
     margin-left: @comp-margin-s;
   }
 }
@@ -886,11 +886,11 @@
     color: @text-color-secondary;
   }
 
-  &-title:not(:empty) + .@{prefix}-table__popup-content {
+  &-title:not(:empty)+.@{prefix}-table__popup-content {
     padding-top: @spacer-2;
   }
 
-  &-title:empty + .@{prefix}-table__popup-content--center:not(.@{prefix}-table__popup-content--with-close) {
+  &-title:empty+.@{prefix}-table__popup-content--center:not(.@{prefix}-table__popup-content--with-close) {
     padding-top: 0;
   }
 }
@@ -930,14 +930,14 @@
 // 斑马纹的底部颜色，由业务掌控
 .@{prefix}-table:not(.@{prefix}-table--striped) {
   .@{prefix}-table__footer {
-    > tr {
+    >tr {
       background-color: @bg-color-secondarycontainer;
     }
   }
 }
 
 .@{prefix}-table__header--fixed:not(.@{prefix}-table__header--multiple) {
-  > tr > th {
+  >tr > th {
     background-color: @bg-color-secondarycontainer;
   }
 }
@@ -949,13 +949,13 @@
 }
 
 // 表尾冻结的第一行
-.@{prefix}-table__row--fixed-bottom-first > td {
+.@{prefix}-table__row--fixed-bottom-first>td {
   border-top: @border;
 }
 
 // 冻结表尾行时，最后一行非冻结行去除下边框
 .@{prefix}-table--bordered .@{prefix}-table__content {
-  .@{prefix}-table__row--without-border-bottom > td {
+  .@{prefix}-table__row--without-border-bottom>td {
     border-bottom: 0;
   }
 }
@@ -998,14 +998,14 @@
 }
 
 .@{prefix}-table__empty-row {
-  > td {
+  >td {
     padding: 0;
     border: 0;
   }
 }
 
 .@{prefix}-table:not(.@{prefix}-table--bordered) .@{prefix}-table__header.@{prefix}-table--bordered {
-  > tr:first-child > th {
+  >tr:first-child > th {
     border-top: @border;
   }
 }
@@ -1018,7 +1018,7 @@
   }
 }
 
-.@{prefix}-table__header.@{prefix}-table__header--multiple > tr {
+.@{prefix}-table__header.@{prefix}-table__header--multiple>tr {
   background-color: @bg-color-container;
 }
 
@@ -1177,7 +1177,7 @@
   border-top: @border;
 }
 
-.@{prefix}-table__bottom-content + .@{prefix}-table__pagination-wrap {
+.@{prefix}-table__bottom-content+.@{prefix}-table__pagination-wrap {
   .@{prefix}-table__pagination {
     border: 0;
     padding: 0;
@@ -1213,6 +1213,7 @@
 
 /** 可选中行的场景下，将 Checkbox 和 Radio 铺满整个单元格，增大点击范围，方便用户选中 */
 .@{prefix}-table {
+
   td.@{prefix}-table__cell-check,
   th.@{prefix}-table__cell-check {
     padding: 0;
@@ -1227,6 +1228,7 @@
   }
 
   .@{prefix}-table__cell-check {
+
     .@{prefix}-radio,
     .@{prefix}-checkbox,
     .@{prefix}-table__th-cell-inner {
