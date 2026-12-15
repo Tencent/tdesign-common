@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { isPlainObject as isGeneralPlainObject } from '../../../js/utils/general';
 import { isNil, isNumber, isObject, isPlainObject, isPromise } from '../../../js/utils/is';
 
 describe('类型判断', () => {
@@ -12,6 +13,7 @@ describe('类型判断', () => {
     const objects = [{}, Object.create(null), () => {}, [], new Row()];
     expect(objects.every(isObject)).toBe(true);
     expect(objects.filter(isPlainObject)).toEqual([{}, Object.create(null)]);
+    expect(objects.filter(isGeneralPlainObject)).toEqual([{}, Object.create(null), objects[4]]);
   });
 
   it('Promise 需要同时提供 then 和 catch 方法', () => {

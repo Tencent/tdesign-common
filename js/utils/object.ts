@@ -1,5 +1,5 @@
 import { hasOwn } from './general';
-import { isArray, isSymbol } from './is';
+import { isArray, isObject, isSymbol } from './is';
 
 type Path = string | number | boolean | symbol | readonly (string | number)[] | null | undefined;
 
@@ -108,7 +108,7 @@ function assignValue(object: any, key: PropertyKey, value: unknown) {
 /* eslint-enable no-param-reassign */
 
 export function set<T extends object>(obj: T, path: Path, value: unknown): T {
-  if (obj == null || (typeof obj !== 'object' && typeof obj !== 'function')) return obj;
+  if (!isObject(obj)) return obj;
   const keys = castPath(path, obj);
   let nested: any = obj;
   for (let index = 0; index < keys.length; index++) {
@@ -119,7 +119,7 @@ export function set<T extends object>(obj: T, path: Path, value: unknown): T {
     } else {
       const objValue = nested[key];
       let nextValue = objValue;
-      if (typeof objValue !== 'object' && typeof objValue !== 'function') {
+      if (!isObject(objValue)) {
         nextValue = isIndex(keys[index + 1]) ? [] : {};
       }
       assignValue(nested, key, nextValue);

@@ -33,13 +33,21 @@ export function pick<T extends object, K extends keyof T>(obj: T, fields: readon
   return result;
 }
 
-export function omit(obj: Record<string, any>, fields: string[]) {
+export function omit(obj: Record<PropertyKey, any>, fields: readonly PropertyKey[]) {
   // 拷贝自身及继承的可枚举属性，再删除指定字段
-  const shallowCopy: Record<string, any> = {};
+  const shallowCopy: Record<PropertyKey, any> = {};
   if (obj != null) {
     // eslint-disable-next-line guard-for-in, no-restricted-syntax
     for (const key in obj) {
       shallowCopy[key] = obj[key];
+    }
+    // for...in 不会枚举 Symbol 属性。
+    if (typeof Object.getOwnPropertySymbols === 'function') {
+      for (let source = obj; source != null; source = Object.getPrototypeOf(source)) {
+        Object.getOwnPropertySymbols(source).forEach((key) => {
+          if (Object.prototype.propertyIsEnumerable.call(source, key)) shallowCopy[key] = obj[key];
+        });
+      }
     }
   }
   for (let i = 0; i < fields.length; i++) {

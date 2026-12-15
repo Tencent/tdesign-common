@@ -71,5 +71,16 @@ module.exports = {
     'no-redeclare': 'off',
     '@typescript-eslint/no-redeclare': 'error',
     'no-use-before-define': 'off',
+    'no-restricted-imports': [
+      'error',
+      {
+        patterns: [
+          {
+            group: ['js/*'],
+            message: 'Importing from paths starting with "js/" is not allowed. Please use "../" instead.',
+          },
+        ],
+      },
+    ],
   },
 };

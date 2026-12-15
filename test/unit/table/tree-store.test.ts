@@ -13,3 +13,13 @@ it('Table 按嵌套 rowKey 和 childrenKey 定位行并清除子节点', () => {
   expect(rows[0].data).toStrictEqual({ children: undefined, label: 'root' });
   expect(store.getAllUniqueKeys(rows, keys)).toEqual([0]);
 });
+
+it('Table 清除子节点时允许 childrenKey 的中间字段为 null', () => {
+  const store = new TableTreeStore();
+  const keys = { rowKey: 'id', childrenKey: 'data.children' };
+  const rows = [{ id: 0, data: null }];
+
+  store.initialTreeStore(rows, [], keys);
+  store.removeChildren(0, rows, keys);
+  expect(rows[0].data).toStrictEqual({ children: undefined });
+});

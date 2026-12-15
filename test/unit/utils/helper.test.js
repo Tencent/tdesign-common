@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { hasStyleUnit, formatStyleUnit, pxCompat, pick, uniqueId } from '../../../js/utils/helper';
+import { hasStyleUnit, formatStyleUnit, pxCompat, omit, pick, uniqueId } from '../../../js/utils/helper';
 
 describe('helper utils', () => {
   describe('hasStyleUnit', () => {
@@ -130,6 +130,21 @@ describe('helper utils', () => {
       expect(pxCompat('20rpx')).toBe('20rpx');
       expect(pxCompat('1.5em')).toBe('1.5em');
       expect(pxCompat('2.3rem')).toBe('2.3rem');
+    });
+  });
+
+  describe('omit', () => {
+    it('保留自有及继承的可枚举 Symbol 属性', () => {
+      const own = Symbol('own');
+      const inherited = Symbol('inherited');
+      const hidden = Symbol('hidden');
+      const source = Object.create({ [inherited]: 1 });
+      source[own] = 2;
+      source.label = 'root';
+      Object.defineProperty(source, hidden, { value: 3 });
+
+      expect(omit(source, ['label'])).toStrictEqual({ [own]: 2, [inherited]: 1 });
+      expect(omit(source, [own])).toStrictEqual({ label: 'root', [inherited]: 1 });
     });
   });
 

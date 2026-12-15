@@ -36,19 +36,16 @@ export function chunk<T>(items: readonly T[], size = 1): T[][] {
 
 export function difference<T>(items: readonly T[], values: readonly T[]): T[] {
   // 字符串/函数不算类数组对象
-  if (items == null || typeof items !== 'object' || typeof (items as any).length !== 'number') return [];
-  const excluded: any[] = values == null ? [] : Array.prototype.slice.call(values);
+  if (items == null || typeof items !== 'object' || typeof items.length !== 'number' || !items.length) return [];
+  const excluded = new Set<T>();
+  const valueCount = values?.length ?? 0;
+  for (let i = 0; i < valueCount; i++) {
+    excluded.add(values[i]);
+  }
   const result: T[] = [];
-  for (let i = 0; i < (items as any).length; i++) {
+  for (let i = 0; i < items.length; i++) {
     const item = items[i];
-    let found = false;
-    for (let j = excluded.length - 1; j >= 0; j--) {
-      if (excluded[j] === item || (Number.isNaN(excluded[j]) && Number.isNaN(item))) {
-        found = true;
-        break;
-      }
-    }
-    if (!found) result.push(item);
+    if (!excluded.has(item)) result.push(item);
   }
   return result;
 }
