@@ -101,7 +101,7 @@ export class Color {
 
     if (this.isGradient && !gradientColors) {
       /* case 1: 渐变模式单独修改某个位置点的色值 */
-      const colorHsv = tinyColor(input).toHsv();
+      const colorHsv = tinyColor(cmykInputToColor(input)).toHsv();
       this.states = colorHsv;
       this.updateCurrentGradientColor();
       return;
