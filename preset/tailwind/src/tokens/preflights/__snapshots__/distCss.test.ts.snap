@@ -1,0 +1,625 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`dist-css output > generates class-dark.css bytes 1`] = `
+":root{
+  --td-font-family: PingFang SC, Microsoft YaHei, Arial Regular;
+}
+:root{
+  --td-radius: .375rem; /* 6px */
+  --td-radius-delta: .125rem; /* 2px */
+  --td-radius-default: calc(var(--td-radius) - var(--td-radius-delta) - 1px); /* 3px */
+}
+:root {
+  --td-shadow-1: 0 1px 10px rgba(0 0 0 / 0.05), 0 4px 5px rgba(0 0 0 / 0.08), 0 2px 4px -1px rgba(0 0 0 / 0.12);
+  --td-shadow-2: 0 3px 14px 2px rgba(0 0 0 / 0.05), 0 8px 10px 1px rgba(0 0 0 / 0.06), 0 5px 5px -3px rgba(0 0 0 / 0.10);
+  --td-shadow-3: 0 6px 30px 5px rgba(0 0 0 / 0.05), 0 16px 24px 2px rgba(0 0 0 / 0.04), 0 8px 10px -5px rgba(0 0 0 / 0.08);
+  --td-shadow-4: 0 2px 8px 0 rgba(0 0 0 / 0.06);
+}
+  
+:root {
+  --td-brand: var(--td-brand-7);
+  --td-brand-hover: var(--td-brand-6);
+  --td-brand-focus: var(--td-brand-2);
+  --td-brand-active: var(--td-brand-8);
+  --td-brand-disabled: var(--td-brand-3);
+  --td-brand-light: var(--td-brand-1);
+  --td-brand-light-hover: var(--td-brand-2);
+
+  --td-warning: var(--td-warning-5);
+  --td-warning-hover: var(--td-warning-4);
+  --td-warning-focus: var(--td-warning-2);
+  --td-warning-active: var(--td-warning-6);
+  --td-warning-disabled: var(--td-warning-3);
+  --td-warning-light: var(--td-warning-1);
+  --td-warning-light-hover: var(--td-warning-2);
+
+  --td-error: var(--td-error-6);
+  --td-error-hover: var(--td-error-5);
+  --td-error-focus: var(--td-error-2);
+  --td-error-active: var(--td-error-7);
+  --td-error-disabled: var(--td-error-3);
+  --td-error-light: var(--td-error-1);
+  --td-error-light-hover: var(--td-error-2);
+
+  --td-success: var(--td-success-5);
+  --td-success-hover: var(--td-success-4);
+  --td-success-focus: var(--td-success-2);
+  --td-success-active: var(--td-success-6);
+  --td-success-disabled: var(--td-success-3);
+  --td-success-light: var(--td-success-1);
+  --td-success-light-hover: var(--td-success-2);
+
+  --td-text-primary: var(--td-font-gray-1);
+  --td-text-secondary: var(--td-font-gray-2);
+  --td-text-placeholder: var(--td-font-gray-3);
+  --td-text-disabled: var(--td-font-gray-4);
+  --td-text-brand: var(--td-brand-7);
+  --td-text-link: var(--td-brand-8);
+  --td-ring: var(--td-font-gray-2);
+
+  /* Chart categorical series colours (shadcn chart token defaults), complete
+     colour values — not channel triplets. Consumed as var(--td-chart-N) by the
+     chart token in colors.ts, and re-exposed below as the engine-agnostic bare
+     aliases --chart-1..5 consumed by the ChartConfig default assignment
+     (resolveChartColors, cycled by index). */
+  --td-chart-1: oklch(0.646 0.222 41.116);
+  --td-chart-2: oklch(0.6 0.118 184.704);
+  --td-chart-3: oklch(0.398 0.07 227.392);
+  --td-chart-4: oklch(0.828 0.189 84.429);
+  --td-chart-5: oklch(0.769 0.188 70.08);
+  --chart-1: var(--td-chart-1);
+  --chart-2: var(--td-chart-2);
+  --chart-3: var(--td-chart-3);
+  --chart-4: var(--td-chart-4);
+  --chart-5: var(--td-chart-5);
+
+  --td-mark-color: #fcdf47;
+  /* Same category as --td-mark-color: theme-invariant literal colors (identical
+     in light/dark). Gray palette values in tokens are all literals without CSS
+     variables, so per legacy (_light.less/_dark.less's
+     --td-gray-color-10: #4b4b4b) we expose gray-10 separately for var()
+     references (ghost ripple, etc.) */
+  --td-gray-color-10: #4b4b4b;
+
+  --td-page: 238 238 238;
+  --td-container: 255 255 255;
+  --td-container-hover: 243 243 243;
+  --td-container-active: 232 232 232;
+  --td-container-select: 255 255 255;
+  --td-container-secondary: 243 243 243;
+  --td-container-secondary-hover: 238 238 238;
+  --td-container-secondary-active: 221 221 221;
+
+  --td-color-component: 232 232 232;
+  --td-color-component-hover: 221 221 221;
+  --td-color-component-active: 166 166 166;
+  --td-color-component-border: 221 221 221;
+  --td-color-component-stroke: 232 232 232;
+  --td-color-component-disabled: 238 238 238;
+  --td-color-component-special: rgb(255 255 255);
+  --td-color-component-secondary: 221 221 221;
+  --td-color-component-secondary-hover: 198 198 198;
+  --td-color-component-secondary-active: 166 166 166;
+
+  --td-ripple-color-gray: var(--td-gray-color-10);
+  --td-ripple-color-component: rgb(var(--td-color-component-active));
+  --td-ripple-color-container: rgb(var(--td-container-active));
+  --td-ripple-color-brand: rgb(var(--td-brand-active));
+  --td-ripple-color-success: rgb(var(--td-success-active));
+  --td-ripple-color-warning: rgb(var(--td-warning-active));
+  --td-ripple-color-error: rgb(var(--td-error-active));
+
+  /* Native thin-scrollbar thumb colors (legacy _light.less):
+     --td-scrollbar-color: rgba(0, 0, 0, .1); hover: rgba(0, 0, 0, .3) */
+  --td-scrollbar-color: rgb(0 0 0 / 0.1);
+  --td-scrollbar-hover-color: rgb(0 0 0 / 0.3);
+}
+
+.dark {
+  --td-brand: var(--td-brand-8);
+  --td-brand-hover: var(--td-brand-7);
+  --td-brand-focus: var(--td-brand-2);
+  --td-brand-active: var(--td-brand-9);
+  --td-brand-disabled: var(--td-brand-3);
+  --td-brand-light: var(--td-brand-1);
+  --td-brand-light-hover: var(--td-brand-2);
+
+  --td-warning: var(--td-warning-5);
+  --td-warning-hover: var(--td-warning-4);
+  --td-warning-focus: var(--td-warning-2);
+  --td-warning-active: var(--td-warning-6);
+  --td-warning-disabled: var(--td-warning-3);
+  --td-warning-light: var(--td-warning-1);
+  --td-warning-light-hover: var(--td-warning-2);
+
+  --td-error: var(--td-error-6);
+  --td-error-hover: var(--td-error-5);
+  --td-error-focus: var(--td-error-2);
+  --td-error-active: var(--td-error-7);
+  --td-error-disabled: var(--td-error-3);
+  --td-error-light: var(--td-error-1);
+  --td-error-light-hover: var(--td-error-2);
+
+  --td-success: var(--td-success-5);
+  --td-success-hover: var(--td-success-4);
+  --td-success-focus: var(--td-success-2);
+  --td-success-active: var(--td-success-6);
+  --td-success-disabled: var(--td-success-3);
+  --td-success-light: var(--td-success-1);
+  --td-success-light-hover: var(--td-success-2);
+
+  --td-text-primary: var(--td-font-white-1);
+  --td-text-secondary: var(--td-font-white-2);
+  --td-text-placeholder: var(--td-font-white-3);
+  --td-text-disabled: var(--td-font-white-4);
+  --td-text-brand: var(--td-brand-8);
+  --td-text-link: var(--td-brand-8);
+  --td-ring: var(--td-font-white-2);
+
+  --td-chart-1: oklch(0.488 0.243 264.376);
+  --td-chart-2: oklch(0.696 0.17 162.48);
+  --td-chart-3: oklch(0.769 0.188 70.08);
+  --td-chart-4: oklch(0.627 0.194 149.214);
+  --td-chart-5: oklch(0.645 0.246 16.439);
+  --chart-1: var(--td-chart-1);
+  --chart-2: var(--td-chart-2);
+  --chart-3: var(--td-chart-3);
+  --chart-4: var(--td-chart-4);
+  --chart-5: var(--td-chart-5);
+
+  --td-page: 24 24 24;
+  --td-container: 36 36 36;
+  --td-container-hover: 44 44 44;
+  --td-container-active: 75 75 75;
+  --td-container-select: 94 94 94;
+  --td-container-secondary: 44 44 44;
+  --td-container-secondary-hover: 57 57 57;
+  --td-container-secondary-active: 94 94 94;
+
+  --td-color-component: 57 57 57;
+  --td-color-component-hover: 75 75 75;
+  --td-color-component-active: 94 94 94;
+  --td-color-component-border: 94 94 94;
+  --td-color-component-stroke: 57 57 57;
+  --td-color-component-disabled: 44 44 44;
+  --td-color-component-special: transparent;
+  --td-color-component-secondary: 75 75 75;
+  --td-color-component-secondary-hover: 94 94 94;
+  --td-color-component-secondary-active: 119 119 119;
+
+  /* Deliberately re-declared with the same values as :root: var() substitution
+     of a custom property happens on the element where it is declared, so nested
+     dark mode (.dark wrapping a local region) must re-evaluate in this block,
+     otherwise it inherits the already-substituted light values from :root */
+  --td-ripple-color-gray: var(--td-gray-color-10);
+  --td-ripple-color-component: rgb(var(--td-color-component-active));
+  --td-ripple-color-container: rgb(var(--td-container-active));
+  --td-ripple-color-brand: rgb(var(--td-brand-active));
+  --td-ripple-color-success: rgb(var(--td-success-active));
+  --td-ripple-color-warning: rgb(var(--td-warning-active));
+  --td-ripple-color-error: rgb(var(--td-error-active));
+
+  /* Native thin-scrollbar thumb colors (legacy _dark.less):
+     --td-scrollbar-color: rgba(255, 255, 255, .1); hover: rgba(255, 255, 255, .3).
+     Re-declared (not inherited) for the same nested-dark-mode reason as the
+     ripple colors above */
+  --td-scrollbar-color: rgb(255 255 255 / 0.1);
+  --td-scrollbar-hover-color: rgb(255 255 255 / 0.3);
+}
+  
+:root {
+  --td-brand-1: 242 243 255;
+  --td-brand-2: 217 225 255;
+  --td-brand-3: 181 199 255;
+  --td-brand-4: 142 171 255;
+  --td-brand-5: 97 141 255;
+  --td-brand-6: 54 110 244;
+  --td-brand-7: 0 82 217;
+  --td-brand-8: 0 60 171;
+  --td-brand-9: 0 42 124;
+  --td-brand-10: 0 26 87;
+
+  --td-warning-1: 255 241 233;
+  --td-warning-2: 255 217 194;
+  --td-warning-3: 255 185 140;
+  --td-warning-4: 250 149 80;
+  --td-warning-5: 227 115 24;
+  --td-warning-6: 190 90 0;
+  --td-warning-7: 149 69 0;
+  --td-warning-8: 113 51 0;
+  --td-warning-9: 83 35 0;
+  --td-warning-10: 59 23 0;
+
+  --td-error-1: 255 240 237;
+  --td-error-2: 255 216 210;
+  --td-error-3: 255 185 176;
+  --td-error-4: 255 146 133;
+  --td-error-5: 246 104 93;
+  --td-error-6: 213 73 65;
+  --td-error-7: 173 53 47;
+  --td-error-8: 136 31 28;
+  --td-error-9: 104 7 10;
+  --td-error-10: 73 0 2;
+
+  --td-success-1: 227 249 233;
+  --td-success-2: 198 243 215;
+  --td-success-3: 146 218 178;
+  --td-success-4: 86 192 141;
+  --td-success-5: 43 164 113;
+  --td-success-6: 0 136 88;
+  --td-success-7: 0 108 69;
+  --td-success-8: 0 83 52;
+  --td-success-9: 0 59 35;
+  --td-success-10: 0 37 21;
+
+  --td-font-white-1: rgb(255, 255, 255);
+  --td-font-white-2: rgba(255, 255, 255, 0.55);
+  --td-font-white-3: rgba(255, 255, 255, 0.35);
+  --td-font-white-4: rgba(255, 255, 255, 0.22);
+
+  --td-font-gray-1: rgba(0, 0, 0, 0.9);
+  --td-font-gray-2: rgba(0, 0, 0, 0.6);
+  --td-font-gray-3: rgba(0, 0, 0, 0.4);
+  --td-font-gray-4: rgba(0, 0, 0, 0.26);
+}
+
+.dark {
+  --td-brand-1: 27 47 81;
+  --td-brand-2: 23 52 99;
+  --td-brand-3: 20 57 117;
+  --td-brand-4: 16 61 136;
+  --td-brand-5: 13 66 154;
+  --td-brand-6: 5 75 190;
+  --td-brand-7: 38 103 212;
+  --td-brand-8: 69 130 230;
+  --td-brand-9: 105 158 245;
+  --td-brand-10: 150 187 248;
+
+  --td-warning-1: 79 42 29;
+  --td-warning-2: 88 47 33;
+  --td-warning-3: 115 60 35;
+  --td-warning-4: 167 93 43;
+  --td-warning-5: 207 110 45;
+  --td-warning-6: 220 118 51;
+  --td-warning-7: 232 147 92;
+  --td-warning-8: 236 191 145;
+  --td-warning-9: 238 215 191;
+  --td-warning-10: 243 233 220;
+
+  --td-error-1: 71 35 36;
+  --td-error-2: 94 42 45;
+  --td-error-3: 112 52 57;
+  --td-error-4: 131 56 62;
+  --td-error-5: 160 63 70;
+  --td-error-6: 198 71 81;
+  --td-error-7: 222 102 112;
+  --td-error-8: 236 136 142;
+  --td-error-9: 237 177 182;
+  --td-error-10: 238 206 208;
+
+  --td-success-1: 25 58 42;
+  --td-success-2: 26 66 48;
+  --td-success-3: 23 83 61;
+  --td-success-4: 13 122 85;
+  --td-success-5: 5 148 101;
+  --td-success-6: 67 175 138;
+  --td-success-7: 70 191 150;
+  --td-success-8: 128 210 182;
+  --td-success-9: 180 225 211;
+  --td-success-10: 222 237 232;
+
+  --td-font-white-1: rgba(255, 255, 255, 0.9);
+}"
+`;
+
+exports[`dist-css output > generates theme-dark.css bytes 1`] = `
+":root{
+  --td-font-family: PingFang SC, Microsoft YaHei, Arial Regular;
+}
+:root{
+  --td-radius: .375rem; /* 6px */
+  --td-radius-delta: .125rem; /* 2px */
+  --td-radius-default: calc(var(--td-radius) - var(--td-radius-delta) - 1px); /* 3px */
+}
+:root {
+  --td-shadow-1: 0 1px 10px rgba(0 0 0 / 0.05), 0 4px 5px rgba(0 0 0 / 0.08), 0 2px 4px -1px rgba(0 0 0 / 0.12);
+  --td-shadow-2: 0 3px 14px 2px rgba(0 0 0 / 0.05), 0 8px 10px 1px rgba(0 0 0 / 0.06), 0 5px 5px -3px rgba(0 0 0 / 0.10);
+  --td-shadow-3: 0 6px 30px 5px rgba(0 0 0 / 0.05), 0 16px 24px 2px rgba(0 0 0 / 0.04), 0 8px 10px -5px rgba(0 0 0 / 0.08);
+  --td-shadow-4: 0 2px 8px 0 rgba(0 0 0 / 0.06);
+}
+  
+:root {
+  --td-brand: var(--td-brand-7);
+  --td-brand-hover: var(--td-brand-6);
+  --td-brand-focus: var(--td-brand-2);
+  --td-brand-active: var(--td-brand-8);
+  --td-brand-disabled: var(--td-brand-3);
+  --td-brand-light: var(--td-brand-1);
+  --td-brand-light-hover: var(--td-brand-2);
+
+  --td-warning: var(--td-warning-5);
+  --td-warning-hover: var(--td-warning-4);
+  --td-warning-focus: var(--td-warning-2);
+  --td-warning-active: var(--td-warning-6);
+  --td-warning-disabled: var(--td-warning-3);
+  --td-warning-light: var(--td-warning-1);
+  --td-warning-light-hover: var(--td-warning-2);
+
+  --td-error: var(--td-error-6);
+  --td-error-hover: var(--td-error-5);
+  --td-error-focus: var(--td-error-2);
+  --td-error-active: var(--td-error-7);
+  --td-error-disabled: var(--td-error-3);
+  --td-error-light: var(--td-error-1);
+  --td-error-light-hover: var(--td-error-2);
+
+  --td-success: var(--td-success-5);
+  --td-success-hover: var(--td-success-4);
+  --td-success-focus: var(--td-success-2);
+  --td-success-active: var(--td-success-6);
+  --td-success-disabled: var(--td-success-3);
+  --td-success-light: var(--td-success-1);
+  --td-success-light-hover: var(--td-success-2);
+
+  --td-text-primary: var(--td-font-gray-1);
+  --td-text-secondary: var(--td-font-gray-2);
+  --td-text-placeholder: var(--td-font-gray-3);
+  --td-text-disabled: var(--td-font-gray-4);
+  --td-text-brand: var(--td-brand-7);
+  --td-text-link: var(--td-brand-8);
+  --td-ring: var(--td-font-gray-2);
+
+  /* Chart categorical series colours (shadcn chart token defaults), complete
+     colour values — not channel triplets. Consumed as var(--td-chart-N) by the
+     chart token in colors.ts, and re-exposed below as the engine-agnostic bare
+     aliases --chart-1..5 consumed by the ChartConfig default assignment
+     (resolveChartColors, cycled by index). */
+  --td-chart-1: oklch(0.646 0.222 41.116);
+  --td-chart-2: oklch(0.6 0.118 184.704);
+  --td-chart-3: oklch(0.398 0.07 227.392);
+  --td-chart-4: oklch(0.828 0.189 84.429);
+  --td-chart-5: oklch(0.769 0.188 70.08);
+  --chart-1: var(--td-chart-1);
+  --chart-2: var(--td-chart-2);
+  --chart-3: var(--td-chart-3);
+  --chart-4: var(--td-chart-4);
+  --chart-5: var(--td-chart-5);
+
+  --td-mark-color: #fcdf47;
+  /* Same category as --td-mark-color: theme-invariant literal colors (identical
+     in light/dark). Gray palette values in tokens are all literals without CSS
+     variables, so per legacy (_light.less/_dark.less's
+     --td-gray-color-10: #4b4b4b) we expose gray-10 separately for var()
+     references (ghost ripple, etc.) */
+  --td-gray-color-10: #4b4b4b;
+
+  --td-page: 238 238 238;
+  --td-container: 255 255 255;
+  --td-container-hover: 243 243 243;
+  --td-container-active: 232 232 232;
+  --td-container-select: 255 255 255;
+  --td-container-secondary: 243 243 243;
+  --td-container-secondary-hover: 238 238 238;
+  --td-container-secondary-active: 221 221 221;
+
+  --td-color-component: 232 232 232;
+  --td-color-component-hover: 221 221 221;
+  --td-color-component-active: 166 166 166;
+  --td-color-component-border: 221 221 221;
+  --td-color-component-stroke: 232 232 232;
+  --td-color-component-disabled: 238 238 238;
+  --td-color-component-special: rgb(255 255 255);
+  --td-color-component-secondary: 221 221 221;
+  --td-color-component-secondary-hover: 198 198 198;
+  --td-color-component-secondary-active: 166 166 166;
+
+  --td-ripple-color-gray: var(--td-gray-color-10);
+  --td-ripple-color-component: rgb(var(--td-color-component-active));
+  --td-ripple-color-container: rgb(var(--td-container-active));
+  --td-ripple-color-brand: rgb(var(--td-brand-active));
+  --td-ripple-color-success: rgb(var(--td-success-active));
+  --td-ripple-color-warning: rgb(var(--td-warning-active));
+  --td-ripple-color-error: rgb(var(--td-error-active));
+
+  /* Native thin-scrollbar thumb colors (legacy _light.less):
+     --td-scrollbar-color: rgba(0, 0, 0, .1); hover: rgba(0, 0, 0, .3) */
+  --td-scrollbar-color: rgb(0 0 0 / 0.1);
+  --td-scrollbar-hover-color: rgb(0 0 0 / 0.3);
+}
+
+[theme-mode="dark"] {
+  --td-brand: var(--td-brand-8);
+  --td-brand-hover: var(--td-brand-7);
+  --td-brand-focus: var(--td-brand-2);
+  --td-brand-active: var(--td-brand-9);
+  --td-brand-disabled: var(--td-brand-3);
+  --td-brand-light: var(--td-brand-1);
+  --td-brand-light-hover: var(--td-brand-2);
+
+  --td-warning: var(--td-warning-5);
+  --td-warning-hover: var(--td-warning-4);
+  --td-warning-focus: var(--td-warning-2);
+  --td-warning-active: var(--td-warning-6);
+  --td-warning-disabled: var(--td-warning-3);
+  --td-warning-light: var(--td-warning-1);
+  --td-warning-light-hover: var(--td-warning-2);
+
+  --td-error: var(--td-error-6);
+  --td-error-hover: var(--td-error-5);
+  --td-error-focus: var(--td-error-2);
+  --td-error-active: var(--td-error-7);
+  --td-error-disabled: var(--td-error-3);
+  --td-error-light: var(--td-error-1);
+  --td-error-light-hover: var(--td-error-2);
+
+  --td-success: var(--td-success-5);
+  --td-success-hover: var(--td-success-4);
+  --td-success-focus: var(--td-success-2);
+  --td-success-active: var(--td-success-6);
+  --td-success-disabled: var(--td-success-3);
+  --td-success-light: var(--td-success-1);
+  --td-success-light-hover: var(--td-success-2);
+
+  --td-text-primary: var(--td-font-white-1);
+  --td-text-secondary: var(--td-font-white-2);
+  --td-text-placeholder: var(--td-font-white-3);
+  --td-text-disabled: var(--td-font-white-4);
+  --td-text-brand: var(--td-brand-8);
+  --td-text-link: var(--td-brand-8);
+  --td-ring: var(--td-font-white-2);
+
+  --td-chart-1: oklch(0.488 0.243 264.376);
+  --td-chart-2: oklch(0.696 0.17 162.48);
+  --td-chart-3: oklch(0.769 0.188 70.08);
+  --td-chart-4: oklch(0.627 0.194 149.214);
+  --td-chart-5: oklch(0.645 0.246 16.439);
+  --chart-1: var(--td-chart-1);
+  --chart-2: var(--td-chart-2);
+  --chart-3: var(--td-chart-3);
+  --chart-4: var(--td-chart-4);
+  --chart-5: var(--td-chart-5);
+
+  --td-page: 24 24 24;
+  --td-container: 36 36 36;
+  --td-container-hover: 44 44 44;
+  --td-container-active: 75 75 75;
+  --td-container-select: 94 94 94;
+  --td-container-secondary: 44 44 44;
+  --td-container-secondary-hover: 57 57 57;
+  --td-container-secondary-active: 94 94 94;
+
+  --td-color-component: 57 57 57;
+  --td-color-component-hover: 75 75 75;
+  --td-color-component-active: 94 94 94;
+  --td-color-component-border: 94 94 94;
+  --td-color-component-stroke: 57 57 57;
+  --td-color-component-disabled: 44 44 44;
+  --td-color-component-special: transparent;
+  --td-color-component-secondary: 75 75 75;
+  --td-color-component-secondary-hover: 94 94 94;
+  --td-color-component-secondary-active: 119 119 119;
+
+  /* Deliberately re-declared with the same values as :root: var() substitution
+     of a custom property happens on the element where it is declared, so nested
+     dark mode (.dark wrapping a local region) must re-evaluate in this block,
+     otherwise it inherits the already-substituted light values from :root */
+  --td-ripple-color-gray: var(--td-gray-color-10);
+  --td-ripple-color-component: rgb(var(--td-color-component-active));
+  --td-ripple-color-container: rgb(var(--td-container-active));
+  --td-ripple-color-brand: rgb(var(--td-brand-active));
+  --td-ripple-color-success: rgb(var(--td-success-active));
+  --td-ripple-color-warning: rgb(var(--td-warning-active));
+  --td-ripple-color-error: rgb(var(--td-error-active));
+
+  /* Native thin-scrollbar thumb colors (legacy _dark.less):
+     --td-scrollbar-color: rgba(255, 255, 255, .1); hover: rgba(255, 255, 255, .3).
+     Re-declared (not inherited) for the same nested-dark-mode reason as the
+     ripple colors above */
+  --td-scrollbar-color: rgb(255 255 255 / 0.1);
+  --td-scrollbar-hover-color: rgb(255 255 255 / 0.3);
+}
+  
+:root {
+  --td-brand-1: 242 243 255;
+  --td-brand-2: 217 225 255;
+  --td-brand-3: 181 199 255;
+  --td-brand-4: 142 171 255;
+  --td-brand-5: 97 141 255;
+  --td-brand-6: 54 110 244;
+  --td-brand-7: 0 82 217;
+  --td-brand-8: 0 60 171;
+  --td-brand-9: 0 42 124;
+  --td-brand-10: 0 26 87;
+
+  --td-warning-1: 255 241 233;
+  --td-warning-2: 255 217 194;
+  --td-warning-3: 255 185 140;
+  --td-warning-4: 250 149 80;
+  --td-warning-5: 227 115 24;
+  --td-warning-6: 190 90 0;
+  --td-warning-7: 149 69 0;
+  --td-warning-8: 113 51 0;
+  --td-warning-9: 83 35 0;
+  --td-warning-10: 59 23 0;
+
+  --td-error-1: 255 240 237;
+  --td-error-2: 255 216 210;
+  --td-error-3: 255 185 176;
+  --td-error-4: 255 146 133;
+  --td-error-5: 246 104 93;
+  --td-error-6: 213 73 65;
+  --td-error-7: 173 53 47;
+  --td-error-8: 136 31 28;
+  --td-error-9: 104 7 10;
+  --td-error-10: 73 0 2;
+
+  --td-success-1: 227 249 233;
+  --td-success-2: 198 243 215;
+  --td-success-3: 146 218 178;
+  --td-success-4: 86 192 141;
+  --td-success-5: 43 164 113;
+  --td-success-6: 0 136 88;
+  --td-success-7: 0 108 69;
+  --td-success-8: 0 83 52;
+  --td-success-9: 0 59 35;
+  --td-success-10: 0 37 21;
+
+  --td-font-white-1: rgb(255, 255, 255);
+  --td-font-white-2: rgba(255, 255, 255, 0.55);
+  --td-font-white-3: rgba(255, 255, 255, 0.35);
+  --td-font-white-4: rgba(255, 255, 255, 0.22);
+
+  --td-font-gray-1: rgba(0, 0, 0, 0.9);
+  --td-font-gray-2: rgba(0, 0, 0, 0.6);
+  --td-font-gray-3: rgba(0, 0, 0, 0.4);
+  --td-font-gray-4: rgba(0, 0, 0, 0.26);
+}
+
+[theme-mode="dark"] {
+  --td-brand-1: 27 47 81;
+  --td-brand-2: 23 52 99;
+  --td-brand-3: 20 57 117;
+  --td-brand-4: 16 61 136;
+  --td-brand-5: 13 66 154;
+  --td-brand-6: 5 75 190;
+  --td-brand-7: 38 103 212;
+  --td-brand-8: 69 130 230;
+  --td-brand-9: 105 158 245;
+  --td-brand-10: 150 187 248;
+
+  --td-warning-1: 79 42 29;
+  --td-warning-2: 88 47 33;
+  --td-warning-3: 115 60 35;
+  --td-warning-4: 167 93 43;
+  --td-warning-5: 207 110 45;
+  --td-warning-6: 220 118 51;
+  --td-warning-7: 232 147 92;
+  --td-warning-8: 236 191 145;
+  --td-warning-9: 238 215 191;
+  --td-warning-10: 243 233 220;
+
+  --td-error-1: 71 35 36;
+  --td-error-2: 94 42 45;
+  --td-error-3: 112 52 57;
+  --td-error-4: 131 56 62;
+  --td-error-5: 160 63 70;
+  --td-error-6: 198 71 81;
+  --td-error-7: 222 102 112;
+  --td-error-8: 236 136 142;
+  --td-error-9: 237 177 182;
+  --td-error-10: 238 206 208;
+
+  --td-success-1: 25 58 42;
+  --td-success-2: 26 66 48;
+  --td-success-3: 23 83 61;
+  --td-success-4: 13 122 85;
+  --td-success-5: 5 148 101;
+  --td-success-6: 67 175 138;
+  --td-success-7: 70 191 150;
+  --td-success-8: 128 210 182;
+  --td-success-9: 180 225 211;
+  --td-success-10: 222 237 232;
+
+  --td-font-white-1: rgba(255, 255, 255, 0.9);
+}"
+`;

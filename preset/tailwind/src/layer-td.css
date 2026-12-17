@@ -1,0 +1,63 @@
+/**
+ * @see https://tailwindcss.com/docs/adding-custom-styles#adding-custom-variants
+ */
+
+@custom-variant layer-td {
+  @layer td {
+    @slot;
+  }
+}
+
+@custom-variant layer-td1 {
+  @layer td1 {
+    @slot;
+  }
+}
+
+@custom-variant layer-td2 {
+  @layer td2 {
+    @slot;
+  }
+}
+
+@custom-variant layer-td3 {
+  @layer td3 {
+    @slot;
+  }
+}
+
+@custom-variant layer-td4 {
+  @layer td4 {
+    @slot;
+  }
+}
+
+@custom-variant layer-td5 {
+  @layer td5 {
+    @slot;
+  }
+}
+
+@custom-variant layer-td6 {
+  @layer td6 {
+    @slot;
+  }
+}
+
+@custom-variant layer-td7 {
+  @layer td7 {
+    @slot;
+  }
+}
+
+@custom-variant layer-td8 {
+  @layer td8 {
+    @slot;
+  }
+}
+
+@custom-variant layer-td9 {
+  @layer td9 {
+    @slot;
+  }
+}

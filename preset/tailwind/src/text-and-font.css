@@ -1,0 +1,78 @@
+/**
+ * @see https://tailwindcss.com/docs/theme#customizing-your-theme
+ */
+
+@theme {
+  --font-td: PingFang SC, Microsoft YaHei, Arial Regular;
+  --font-statistic:
+    TCloudNumber, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Hiragino Sans GB',
+    'Microsoft YaHei UI', 'Microsoft YaHei', 'Source Han Sans CN', sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol';
+
+  /* Font sizes with line-height */
+  --text-td-2xs: 0.625rem; /* 10px */
+  --text-td-2xs--line-height: calc(1.125/0.625); /* 18px / 10px */
+  --text-td-2xs-semibold: var(--text-td-2xs);
+  --text-td-2xs-semibold--line-height: var(--text-td-2xs--line-height);
+  --text-td-2xs-semibold--font-weight: 600;
+
+  --text-td-xs: 0.75rem; /* 12px */
+  --text-td-xs--line-height: calc(1.25/0.75); /* 20px / 12px */
+  --text-td-xs-semibold: var(--text-td-xs);
+  --text-td-xs-semibold--line-height: var(--text-td-xs--line-height);
+  --text-td-xs-semibold--font-weight: 600;
+
+  --text-td-sm: 0.875rem; /* 14px */
+  --text-td-sm--line-height: calc(1.375/0.875); /* 22px / 14px */
+  --text-td-sm-semibold: var(--text-td-sm);
+  --text-td-sm-semibold--line-height: var(--text-td-sm--line-height);
+  --text-td-sm-semibold--font-weight: 600;
+
+  --text-td-md: 1rem; /* 16px */
+  --text-td-md--line-height: calc(1.5/1); /* 24px / 16px */
+  --text-td-md-semibold: var(--text-td-md);
+  --text-td-md-semibold--line-height: var(--text-td-md--line-height);
+  --text-td-md-semibold--font-weight: 600;
+
+  --text-td-lg: 1.125rem; /* 18px */
+  --text-td-lg--line-height: calc(1.625/1.125); /* 26px / 18px */
+  --text-td-lg-semibold: var(--text-td-lg);
+  --text-td-lg-semibold--line-height: var(--text-td-lg--line-height);
+  --text-td-lg-semibold--font-weight: 600;
+
+  --text-td-xl: 1.25rem; /* 20px */
+  --text-td-xl--line-height: calc(1.75/1.25); /* 28px / 20px */
+  --text-td-xl-semibold: var(--text-td-xl);
+  --text-td-xl-semibold--line-height: var(--text-td-xl--line-height);
+  --text-td-xl-semibold--font-weight: 600;
+
+  --text-td-2xl: 1.5rem; /* 24px */
+  --text-td-2xl--line-height: calc(2/1.5); /* 32px / 24px */
+  --text-td-2xl-semibold: var(--text-td-2xl);
+  --text-td-2xl-semibold--line-height: var(--text-td-2xl--line-height);
+  --text-td-2xl-semibold--font-weight: 600;
+
+  --text-td-3xl: 1.75rem; /* 28px */
+  --text-td-3xl--line-height: calc(2.25/1.75); /* 36px / 28px */
+  --text-td-3xl-semibold: var(--text-td-3xl);
+  --text-td-3xl-semibold--line-height: var(--text-td-3xl--line-height);
+  --text-td-3xl-semibold--font-weight: 600;
+
+  --text-td-4xl: 2.25rem; /* 36px */
+  --text-td-4xl--line-height: calc(2.75/2.25); /* 44px / 36px */
+  --text-td-4xl-semibold: var(--text-td-4xl);
+  --text-td-4xl-semibold--line-height: var(--text-td-4xl--line-height);
+  --text-td-4xl-semibold--font-weight: 600;
+
+  --text-td-5xl: 3rem; /* 48px */
+  --text-td-5xl--line-height: calc(3.5/3); /* 56px / 48px */
+  --text-td-5xl-semibold: var(--text-td-5xl);
+  --text-td-5xl-semibold--line-height: var(--text-td-5xl--line-height);
+  --text-td-5xl-semibold--font-weight: 600;
+
+  --text-td-6xl: 4rem; /* 64px */
+  --text-td-6xl--line-height: calc(4.5/4); /* 72px / 64px */
+  --text-td-6xl-semibold: var(--text-td-6xl);
+  --text-td-6xl-semibold--line-height: var(--text-td-6xl--line-height);
+  --text-td-6xl-semibold--font-weight: 600;
+}

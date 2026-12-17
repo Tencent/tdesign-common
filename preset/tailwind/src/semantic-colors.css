@@ -1,0 +1,120 @@
+/**
+ * @see https://tailwindcss.com/docs/theme#customizing-your-theme
+ */
+
+@layer theme {
+  :root,
+  :host {
+    @variant dark {
+      --color-brand: var(--color-brand-8);
+      --color-brand-hover: var(--color-brand-7);
+      --color-brand-focus: var(--color-brand-2);
+      --color-brand-active: var(--color-brand-9);
+      --color-brand-disabled: var(--color-brand-3);
+      --color-brand-light: var(--color-brand-1);
+      --color-brand-light-hover: var(--color-brand-2);
+
+      --color-warning: var(--color-warning-5);
+      --color-warning-hover: var(--color-warning-4);
+      --color-warning-focus: var(--color-warning-2);
+      --color-warning-active: var(--color-warning-6);
+      --color-warning-disabled: var(--color-warning-3);
+      --color-warning-light: var(--color-warning-1);
+      --color-warning-light-hover: var(--color-warning-2);
+
+      --color-error: var(--color-error-6);
+      --color-error-hover: var(--color-error-5);
+      --color-error-focus: var(--color-error-2);
+      --color-error-active: var(--color-error-7);
+      --color-error-disabled: var(--color-error-3);
+      --color-error-light: var(--color-error-1);
+      --color-error-light-hover: var(--color-error-2);
+
+      --color-success: var(--color-success-5);
+      --color-success-hover: var(--color-success-4);
+      --color-success-focus: var(--color-success-2);
+      --color-success-active: var(--color-success-6);
+      --color-success-disabled: var(--color-success-3);
+      --color-success-light: var(--color-success-1);
+      --color-success-light-hover: var(--color-success-2);
+
+      --color-text-primary: var(--color-font-white-1);
+      --color-text-secondary: var(--color-font-white-2);
+      --color-text-placeholder: var(--color-font-white-3);
+      --color-text-disabled: var(--color-font-white-4);
+      --color-text-brand: var(--color-brand-8);
+      --color-text-link: var(--color-brand-8);
+      --color-ring: var(--color-font-white-2);
+
+      /* Chart categorical series colours (shadcn chart token defaults),
+         re-exposed as the engine-agnostic bare aliases --chart-1..5 consumed
+         by the ChartConfig default assignment (resolveChartColors) */
+      --color-chart-1: oklch(0.488 0.243 264.376);
+      --color-chart-2: oklch(0.696 0.17 162.48);
+      --color-chart-3: oklch(0.769 0.188 70.08);
+      --color-chart-4: oklch(0.627 0.194 149.214);
+      --color-chart-5: oklch(0.645 0.246 16.439);
+      --chart-1: var(--color-chart-1);
+      --chart-2: var(--color-chart-2);
+      --chart-3: var(--color-chart-3);
+      --chart-4: var(--color-chart-4);
+      --chart-5: var(--color-chart-5);
+    }
+  }
+}
+
+@theme {
+  --color-brand: var(--color-brand-7);
+  --color-brand-hover: var(--color-brand-6);
+  --color-brand-focus: var(--color-brand-2);
+  --color-brand-active: var(--color-brand-8);
+  --color-brand-disabled: var(--color-brand-3);
+  --color-brand-light: var(--color-brand-1);
+  --color-brand-light-hover: var(--color-brand-2);
+
+  --color-warning: var(--color-warning-5);
+  --color-warning-hover: var(--color-warning-4);
+  --color-warning-focus: var(--color-warning-2);
+  --color-warning-active: var(--color-warning-6);
+  --color-warning-disabled: var(--color-warning-3);
+  --color-warning-light: var(--color-warning-1);
+  --color-warning-light-hover: var(--color-warning-2);
+
+  --color-error: var(--color-error-6);
+  --color-error-hover: var(--color-error-5);
+  --color-error-focus: var(--color-error-2);
+  --color-error-active: var(--color-error-7);
+  --color-error-disabled: var(--color-error-3);
+  --color-error-light: var(--color-error-1);
+  --color-error-light-hover: var(--color-error-2);
+
+  --color-success: var(--color-success-5);
+  --color-success-hover: var(--color-success-4);
+  --color-success-focus: var(--color-success-2);
+  --color-success-active: var(--color-success-6);
+  --color-success-disabled: var(--color-success-3);
+  --color-success-light: var(--color-success-1);
+  --color-success-light-hover: var(--color-success-2);
+
+  --color-text-primary: var(--color-font-gray-1);
+  --color-text-secondary: var(--color-font-gray-2);
+  --color-text-placeholder: var(--color-font-gray-3);
+  --color-text-disabled: var(--color-font-gray-4);
+  --color-text-brand: var(--color-brand-7);
+  --color-text-link: var(--color-brand-8);
+  --color-ring: var(--color-font-gray-2);
+
+  /* Chart categorical series colours (shadcn chart token defaults),
+     re-exposed as the engine-agnostic bare aliases --chart-1..5 consumed
+     by the ChartConfig default assignment (resolveChartColors) */
+  --color-chart-1: oklch(0.646 0.222 41.116);
+  --color-chart-2: oklch(0.6 0.118 184.704);
+  --color-chart-3: oklch(0.398 0.07 227.392);
+  --color-chart-4: oklch(0.828 0.189 84.429);
+  --color-chart-5: oklch(0.769 0.188 70.08);
+  --chart-1: var(--color-chart-1);
+  --chart-2: var(--color-chart-2);
+  --chart-3: var(--color-chart-3);
+  --chart-4: var(--color-chart-4);
+  --chart-5: var(--color-chart-5);
+}

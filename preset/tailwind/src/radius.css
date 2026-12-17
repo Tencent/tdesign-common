@@ -1,0 +1,7 @@
+/**
+ * @see https://tailwindcss.com/docs/theme#customizing-your-theme
+ */
+
+@theme {
+  --radius-circle: 50%;
+}

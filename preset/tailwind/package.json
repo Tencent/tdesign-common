@@ -1,0 +1,78 @@
+{
+  "name": "@tdesign/preset-tailwind",
+  "version": "1.0.0",
+  "description": "Tailwind CSS preset for TDesign design system, with built-in design tokens",
+  "keywords": [
+    "tdesign",
+    "tailwindcss",
+    "tailwind",
+    "preset",
+    "design-tokens"
+  ],
+  "homepage": "https://github.com/Tencent/tdesign-common#readme",
+  "bugs": {
+    "url": "https://github.com/Tencent/tdesign-common/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tencent/tdesign-common.git",
+    "directory": "preset/tailwind"
+  },
+  "files": [
+    "dist",
+    "dist-css",
+    "src",
+    "!src/**/*.test.ts",
+    "!src/**/__snapshots__"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "development": "./src/index.ts",
+      "style": "./src/theme.css",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./v4.css": "./src/theme.css",
+    "./class-dark.css": "./dist-css/class-dark.css",
+    "./theme-dark.css": "./dist-css/theme-dark.css"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "style": "./src/theme.css",
+        "default": "./dist/index.js"
+      },
+      "./package.json": "./package.json",
+      "./v4.css": "./src/theme.css",
+      "./class-dark.css": "./dist-css/class-dark.css",
+      "./theme-dark.css": "./dist-css/theme-dark.css"
+    }
+  },
+  "scripts": {
+    "build": "npm run build:js && npm run build:css",
+    "build:js": "tsc -p tsconfig.build.json",
+    "build:css": "tsx scripts/generateV4PrimitiveColors.ts --check && tsx scripts/generateCss.ts",
+    "gen:primitive-colors": "tsx scripts/generateV4PrimitiveColors.ts",
+    "lint:tsc": "tsc --noEmit",
+    "prepack": "npm run build",
+    "test": "NODE_OPTIONS=--conditions=development vitest run"
+  },
+  "dependencies": {
+    "es-toolkit": "1.54.0",
+    "tw-animate-css": "1.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "postcss": "8.5.35",
+    "tsx": "4.23.16",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
