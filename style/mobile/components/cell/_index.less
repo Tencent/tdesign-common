@@ -42,12 +42,9 @@
     color: @cell-title-color;
   }
 
-  &__title {
+  // title 后面没有兄弟节点时不留右边距，否则 cell 右侧多出 16px 空白
+  &__title:not(:last-child) {
     margin-right: @spacer-2;
-
-    &:last-child {
-      margin-right: 0;
-    }
   }
 
   &__title,
