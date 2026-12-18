@@ -1,3 +1,4 @@
 catalogMode: manual
 packages:
+  - atomic-shared
   - preset/*

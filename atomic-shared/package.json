@@ -1,0 +1,59 @@
+{
+  "name": "@tdesign/atomic-shared",
+  "version": "1.0.0",
+  "description": "Framework-agnostic shared primitives for TDesign components: button prop types and ripple animation.",
+  "keywords": [
+    "tdesign",
+    "atomic",
+    "shared",
+    "ripple"
+  ],
+  "homepage": "https://github.com/Tencent/tdesign-common#readme",
+  "bugs": {
+    "url": "https://github.com/Tencent/tdesign-common/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tencent/tdesign-common.git",
+    "directory": "atomic-shared"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "development": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./package.json": "./package.json"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint:tsc": "tsc --noEmit",
+    "prepack": "npm run build",
+    "test": "NODE_OPTIONS=--conditions=development vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
