@@ -198,6 +198,11 @@
       cursor: pointer;
     }
 
+    &--hover:not(.@{prefix}-is-disabled) {
+      background: @cascader-item-color-hover;
+      cursor: pointer;
+    }
+
     &.@{prefix}-is-selected {
       color: @cascader-item-color-selected;
       background: @cascader-item-background-color-expanded;
