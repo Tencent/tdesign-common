@@ -26,9 +26,9 @@
 
 组件中已经抽取了大量字符串变量，供语言包切换时替换，你可以参考 [en_US](./locale/en_US.ts) 来进行对应语言的翻译工作。如果你发现有未支持的组件字符串变量，请新开一个 issue 讨论，待组件实现后再实现语言包。
 
-文档中补充新增语言包信息描述：https://github.com/Tencent/tdesign-mobile-vue/blob/develop/src/config-provider/config-provider.md。
+文档中补充新增语言包信息描述：https://github.com/Tencent/tdesign-vue-next/blob/develop/packages/mobile-components/config-provider/config-provider.md。
 
-实现语言包后可以在仓库中发起 PR。
+实现语言包后可以在 tdesign-vue-next 仓库中发起 PR。
 
 ## 关于 RTL
 
