@@ -1,6 +1,6 @@
 {
   "name": "@tdesign/preset-tailwind",
-  "version": "1.0.0",
+  "version": "1.0.0-alpha.0",
   "description": "Tailwind CSS preset for TDesign design system, with built-in design tokens",
   "keywords": [
     "tdesign",
