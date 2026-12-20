@@ -27,3 +27,24 @@ export function parseColorToRgb(color: string): { r: number; g: number; b: numbe
 export function normalizeUnit(val: string | number): string {
   return typeof val === 'number' ? `${val}px` : val;
 }
+
+// eslint-disable-next-line no-use-before-define
+export type ClassArray = ClassValue[];
+export type ClassDictionary = Record<string, any>;
+export type ClassValue = ClassArray | ClassDictionary | string | number | bigint | null | boolean | undefined;
+
+/**
+ * Joins CSS class names, filtering out falsy values.
+ * Accepts variadic args or a single array (or mix of both).
+ * Use in UnoCSS / Tailwind v4 components (no tailwind-merge needed).
+ */
+export function cx(...classes: (ClassValue | ClassValue[])[]): string {
+  return classes.flat().filter(Boolean).join(' ');
+}
+
+/**
+ * Checks whether a value is a string.
+ */
+export function isString(value: unknown): value is string {
+  return typeof value === 'string';
+}
