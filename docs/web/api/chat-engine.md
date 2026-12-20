@@ -62,7 +62,7 @@ ChatEngine 是一个底层对话引擎（Headless Core），提供灵活的 Hook
 
 - **自定义操作栏**：如果组件库内置的 [`ChatActionbar`]不能满足需求，可以通过 `slot='actionbar'` 属性来渲染自定义组件。
 
-- **自定义输入区域**：如果需要自定义ChatSender输入区，可用插槽详见[ChatSender插槽]
+- **自定义输入区域**：如果需要自定义 ChatSender 输入区，可用插槽详见[ChatSender 插槽]
 
 {{ custom-content }}
 
@@ -155,7 +155,9 @@ const GlobalProgressBar: React.FC = () => {
 
   return (
     <div>
-      <div>进度：{completedCount}/{items.length}</div>
+      <div>
+        进度：{completedCount}/{items.length}
+      </div>
       {items.map((item: any, index: number) => (
         <div key={index}>
           {item.label} - {item.status}
@@ -180,6 +182,38 @@ AG-UI 协议支持通过 `ACTIVITY_*` 事件展示动态内容组件（如实时
 
 {{ agui-activity }}
 
+### 中断（Interrupt / Human-in-the-Loop）
+
+当后端 Agent 需要人工审批、结构化输入或等待外部决策时，可以在运行过程中发起**中断**：以 `RUN_FINISHED(outcome.type='interrupt')` 事件携带一组待处理中断暂停运行，客户端收集用户响应后通过下一轮请求的 `resume` 恢复。
+
+使用 `useInterrupt(chatEngine)` 接入，它负责监听中断事件、维护开放中断列表与各自响应状态、记录 `threadId / runId`，并提供响应与恢复方法：
+
+```tsx
+const { interrupts, hasPending, responses, isFullyResolved, resuming, resolve, cancel, resume } = useInterrupt(
+  chatEngine,
+  { onError: (e) => MessagePlugin.error(String(e)) }
+);
+
+// 逐个响应（一轮可有多个中断）
+interrupts.map((it) => <Form key={it.id} done={responses[it.id] !== 'pending'} onSubmit={(v) => resolve(it.id, v)} />);
+// 全部响应后统一恢复（resume 内部校验是否覆盖全部中断，不支持部分恢复）
+isFullyResolved && (
+  <Button loading={resuming} onClick={() => resume()}>
+    提交全部
+  </Button>
+);
+```
+
+**契约要点**：
+
+- 响应：`resolve(id, payload)`（拒绝也用 payload 表达，如 `{ approved: false }`）/ `cancel(id)`（放弃，不带 payload）
+- 恢复：`resume()` 仅在 `isFullyResolved` 时发起；`resume` 数组由适配器自动构建并经 `onRequest` 回写进请求体，`threadId / runId` 自动透传
+- 中断类型：`responseSchema` 驱动结构化输入表单，`metadata` 可承载自定义选项等渲染数据
+
+本示例演示**一轮下发多个并列中断**（结构化输入表单 + 选项确认），逐个响应后统一恢复。
+
+{{ agui-interrupt }}
+
 ### 综合示例
 
 模拟一个完整的**旅游规划 Agent 场景**，演示了如何使用 AG-UI 协议构建复杂的**多步骤任务规划**应用。先收集用户偏好（Human-in-the-Loop），然后根据用户提交的偏好依次执行：查询天气、展示规划步骤的工具调用，同时展示实时数据（如股票图表、进度条等 Activity），最后总结生成最终计划
@@ -195,3 +229,35 @@ AG-UI 协议支持通过 `ACTIVITY_*` 事件展示动态内容组件（如实时
 - **外部状态订阅**：演示如何在对话组件外部订阅和展示工具执行状态
 
 {{ agui-comprehensive }}
+
+## 生成式 UI
+
+ChatEngine 采用 Catalog（约束层）与 Registry（渲染层）的双层架构提供生成式 UI：
+
+- **Catalog**：通过 Zod Schema 描述 AI 可以使用的组件和 Action，`generateCatalogPrompt` 将其转换为系统提示词。
+- **Registry**：将 Schema 中的组件名称映射为实际 Vue 组件，支持 `createCustomRegistry` 扩展业务组件。
+- **流式更新**：通过 AG-UI `ACTIVITY_SNAPSHOT` 和 `ACTIVITY_DELTA` 传输完整 Schema 或 JSON Patch。
+- **安全执行**：只有预先注册的组件与 Action handler 可以被执行。
+
+### 自定义 Catalog 与 Registry
+
+示例展示如何定义组件约束、生成系统提示词、注册 Vue 业务组件，并通过
+`createJsonRenderActivityConfig` 渲染 AG-UI Activity。
+
+{{ agui-json-render-full-custom }}
+
+### 旁路 UI 渲染
+
+通过 `chatEngine.eventBus` 监听 `ChatEngineEventType.AGUI_ACTIVITY`，可以将生成式 UI 渲染到聊天列表外的
+侧边栏、弹窗或独立面板。
+
+{{ agui-json-render-external-panel }}
+
+### A2UI 协议渲染
+
+ChatEngine 支持 [A2UI v0.9.1](https://a2ui.org/specification/v0.9.1-a2ui/) 的四种消息：
+`createSurface`、`updateComponents`、`updateDataModel` 和 `deleteSurface`。
+`createA2UIJsonRenderActivityConfig` 会增量维护 Surface，将 A2UI 邻接表转换为 json-render Schema，
+并提供双向数据绑定、动态 Action 参数解析、多 Surface 与唯一 Ownership 管理。
+
+{{ agui-a2ui-form }}

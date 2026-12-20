@@ -6,9 +6,7 @@ isComponent: true
 toc: false
 ---
 
-## Code Demo
-
-### Component Type
+### 01 Component Types
 
 #### Swipe Left with Single Operation
 
@@ -29,3 +27,7 @@ toc: false
 #### Swipe Cell with Double Check
 
 {{ event }}
+
+#### Swipe to End Auto Execute Operation
+
+{{ full-swipe }}

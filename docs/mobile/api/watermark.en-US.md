@@ -6,8 +6,6 @@ isComponent: true
 toc: false
 ---
 
-## Code Demo
-
 ### 01 Component Type
 
 #### Text Watermark
@@ -24,22 +22,20 @@ toc: false
 
 #### Multi-line Watermark
 
-{{ multiLine }}
+{{ multi-line }}
 
 #### Multi-line Grayscale Watermark
 
-{{ multiLineGray }}
+{{ multi-line-gray }}
 
 #### Watermark with Moving Text
 
-{{ movingText }}
+{{ moving-text }}
 
 #### Watermark with Moving Image
 
-{{ movingImage }}
+{{ moving-image }}
 
 ### 02 Component Style
-
-#### Rectangular and Hexagonal Layout
 
 {{ layout }}

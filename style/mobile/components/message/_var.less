@@ -1,14 +1,14 @@
 @message-height: 48px;
 @message-vertical-padding: 12px;
 @message-horizontal-padding: 16px;
-@message-z-index: 15000;
+@message-z-index: @z-index-message;
 
 @message-align: flex-start;
 @message-icon-size: 22px;
 @message-content-font: @font-body-medium;
 
 @message-bg-color: var(--td-message-bg-color, @bg-color-container); // 消息通知背景颜色
-@message-box-shadow: var(--td-message-box-shadow, @shadow-4); // 消息通知阴影
+@message-box-shadow: var(--td-message-box-shadow, @shadow-1); // 消息通知阴影
 @message-border-radius: var(--td-message-border-radius, @radius-default); // 消息通知圆角大小
 @message-content-color: var(--td-message-content-color, @text-color-primary); // 内容文本颜色
 @message-info-color: var(--td-message-info-color, @brand-color); // 'info'主题色

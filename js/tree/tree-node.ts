@@ -256,7 +256,7 @@ export class TreeNode {
     // 这里不可以使用 parent.isChecked 方法
     // 因为当前节点创建时尚未插入父节点的 children 数组，可能父节点选中态仅受到之前子节点状态的影响
     // 这会导致父节点状态计算错误，进而引发子节点变更了选中状态
-    if (!checkStrictly && parent?.checked) {
+    if (!checkStrictly && parent?.checked && !this.isDisabled()) {
       checkedMap.set(value, true);
     }
   }
@@ -864,7 +864,7 @@ export class TreeNode {
    */
   public isChecked(map?: TypeIdMap): boolean {
     const { children, tree, value } = this;
-    const { checkStrictly, valueMode } = tree.config;
+    const { checkStrictly, valueMode, checkAllAffectedBy } = tree.config;
     // 节点不在当前树上，视为未选中
     if (!tree.nodeMap.get(value)) return false;
     // 节点不可选，视为未选中
@@ -875,28 +875,21 @@ export class TreeNode {
       return !!checkedMap.get(value);
     }
     let checked = false;
-    // 在 checkedMap 中，则根据 valueMode 的值进行判断
-    if (
-      checkedMap.get(value) &&
-      // 如果 valueMode 为 all、parentFirst，则视为选中
-      (valueMode !== 'onlyLeaf' ||
-        // 如果 valueMode 为 onlyLeaf 并且当前节点是叶子节点，则视为选中
-        this.isLeaf())
-    ) {
+    // all 策略下，已加载的可用父节点必须依据子节点计算，不能直接复用父节点缓存。
+    const deriveFromChildren = checkAllAffectedBy === 'all' && Array.isArray(children) && !this.isDisabled();
+    if (checkedMap.get(value) && (this.isLeaf() || (valueMode !== 'onlyLeaf' && !deriveFromChildren))) {
       return true;
     }
-    // 如果 valueMode 为 onlyLeaf 并且当前节点是父节点，则进一步判断
+    // 父节点根据参与判断的子节点计算选中态。
     if (Array.isArray(children) && children.length > 0) {
-      // 子节点全部选中，则当前节点选中
-      checked = children.every((node) => {
-        const childIsChecked = node.isChecked(checkedMap);
-        return childIsChecked;
-      });
+      // 没有参与判断的子节点时，不自动推导出全选。
+      const checkChildren = checkAllAffectedBy === 'all' ? children : children.filter((node) => !node.isDisabled());
+      checked = checkChildren.length > 0 && checkChildren.every((node) => node.isChecked(checkedMap));
     } else {
       // 从父节点状态推断子节点状态
       // 这里再调用 isChecked 会导致死循环
       const parents = this.getParents();
-      checked = parents.some((node) => checkedMap.get(node.value));
+      checked = !this.isDisabled() && parents.some((node) => checkedMap.get(node.value));
     }
     return checked;
   }
@@ -907,7 +900,7 @@ export class TreeNode {
    */
   public isIndeterminate(): boolean {
     const { children, tree, value } = this;
-    const { checkStrictly } = tree.config;
+    const { checkStrictly, checkAllAffectedBy } = tree.config;
     // 节点不在当前树上，视为未选中
     if (!tree.nodeMap.get(value)) return false;
     // 节点不可选，视为未选中
@@ -919,6 +912,8 @@ export class TreeNode {
 
     let childChecked: null | boolean = null;
     const indeterminate = children.some((node: TreeNode) => {
+      // 半选状态与全选状态使用相同的判定范围。
+      if (checkAllAffectedBy !== 'all' && node.isDisabled()) return false;
       if (node.isIndeterminate()) {
         // 子节点有任意一个半选，则其为半选状态
         return true;
@@ -1311,8 +1306,13 @@ export class TreeNode {
     if (!this.tree.config.checkStrictly && this.parent?.isDisabled()) return;
     // 当 disabled 为 null 时，恢复为默认的禁用逻辑，而非通过设置强制指定
     this.disableManually = disabled;
+    if (!this.tree.config.checkStrictly) {
+      // 父节点全选状态需要按新的可用子节点集合重新计算
+      this.getParents().forEach((node) => this.tree.checkedMap.delete(node.value));
+    }
     this.update();
     this.updateChildren();
+    this.updateParents();
   }
 
   /* ------ 节点状态更新 ------ */
