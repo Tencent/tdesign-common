@@ -165,7 +165,7 @@ export function compareLargeNumber(num1: string, num2: string): 1 | -1 | 0 {
   if (integer1IsNegative && !integer2IsNegative) return -1;
   if (!integer1IsNegative && integer2IsNegative) return 1;
   if (integer1IsNegative && integer2IsNegative) {
-    if (result === 0) return 0;
+    if (result === 0) return compareLargeDecimalNumber(decimal2, decimal1);
     return result > 0 ? -1 : 1;
   }
   if (result === 0) {
