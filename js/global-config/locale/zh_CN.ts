@@ -74,6 +74,7 @@ export default {
     cancelText: '取消',
     resetText: '重置',
     selectAllText: '全选',
+    selectRowText: '选择第 {rowIndex} 行',
     searchResultText: '搜索“{result}”，找到 {count} 条结果',
   },
   select: {

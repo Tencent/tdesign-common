@@ -74,6 +74,7 @@ export default {
     cancelText: 'キャンセルについて',
     resetText: 'リセット',
     selectAllText: 'すべて選択',
+    selectRowText: '{rowIndex} 行目を選択',
     searchResultText: '検索“{result}”，探す {count} 記事結果',
   },
   select: {
