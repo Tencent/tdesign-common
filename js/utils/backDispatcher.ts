@@ -74,21 +74,22 @@ export function createGeneralBackDispatcher(): GeneralBackDispatcher {
       stack.push(entry);
       return () => {
         const index = stack.indexOf(entry);
-        if (index !== -1) stack.splice(index, 1);
+        if (index !== -1) {
+          stack.splice(index, 1);
+        }
       };
     },
 
     fireBackEvent() {
-      if (stack.length === 0) return false;
-      for (const entry of stack.slice().reverse()) {
-        if (!stack.includes(entry)) {
-          continue;
-        }
-        if (entry.handler() !== false) {
-          return true;
-        }
-      }
-      return false;
+      return stack
+        .slice()
+        .reverse()
+        .some((entry) => {
+          if (!stack.includes(entry)) {
+            return false;
+          }
+          return entry.handler() !== false;
+        });
     },
 
     getSize() {
