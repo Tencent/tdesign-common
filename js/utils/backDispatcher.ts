@@ -65,24 +65,26 @@ export interface GeneralBackDispatcher extends BackDispatcher {
  * ```
  */
 export function createGeneralBackDispatcher(): GeneralBackDispatcher {
-  const handlerStack: BackHandler[] = [];
+  const stack: { handler: BackHandler }[] = [];
 
   return {
     pushHandler(handler) {
-      handlerStack.push(handler);
+      // handler 可能会重复添加，因此需要包裹在对象中，防止取消注册时删除错误位置的 handler
+      const entry = { handler };
+      stack.push(entry);
       return () => {
-        const index = handlerStack.indexOf(handler);
-        if (index !== -1) handlerStack.splice(index, 1);
+        const index = stack.indexOf(entry);
+        if (index !== -1) stack.splice(index, 1);
       };
     },
 
     fireBackEvent() {
-      if (handlerStack.length === 0) return false;
-      for (const handler of handlerStack.slice().reverse()) {
-        if (!handlerStack.includes(handler)) {
+      if (stack.length === 0) return false;
+      for (const entry of stack.slice().reverse()) {
+        if (!stack.includes(entry)) {
           continue;
         }
-        if (handler() !== false) {
+        if (entry.handler() !== false) {
           return true;
         }
       }
@@ -90,7 +92,7 @@ export function createGeneralBackDispatcher(): GeneralBackDispatcher {
     },
 
     getSize() {
-      return handlerStack.length;
+      return stack.length;
     },
   };
 }
