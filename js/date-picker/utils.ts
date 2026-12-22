@@ -237,7 +237,9 @@ export function getWeeks(
     });
   }
 
-  if (prependDay.getDay() !== firstDayOfWeek) {
+  // firstDayOfWeek 用 7 表示周日，Date.getDay() 用 0。
+  const weekStart = firstDayOfWeek % 7;
+  if (prependDay.getDay() !== weekStart) {
     prependDay.setDate(0); // 上一月
     while (true) {
       daysArr.unshift({
@@ -252,7 +254,7 @@ export function getWeeks(
         dayjsObj: dayjs(prependDay).locale(dayjsLocale),
       });
       prependDay.setDate(prependDay.getDate() - 1);
-      if (prependDay.getDay() === Math.abs(firstDayOfWeek + 6) % 7) break;
+      if (prependDay.getDay() === (weekStart + 6) % 7) break;
     }
   }
 
