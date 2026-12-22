@@ -170,6 +170,10 @@ export default {
     },
     colonText: ':',
   },
+  inputNumber: {
+    decreaseLabel: '감소',
+    increaseLabel: '증가',
+  },
   input: {
     placeholder: '입력해 주세요',
   },

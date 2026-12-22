@@ -183,6 +183,10 @@ export default {
     },
     colonText: ':',
   },
+  inputNumber: {
+    decreaseLabel: 'Уменьшить',
+    increaseLabel: 'Увеличить',
+  },
   input: {
     placeholder: 'Введите',
   },

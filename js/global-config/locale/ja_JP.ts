@@ -170,6 +170,10 @@ export default {
     },
     colonText: ':',
   },
+  inputNumber: {
+    decreaseLabel: '減らす',
+    increaseLabel: '増やす',
+  },
   input: {
     placeholder: '入力してください',
   },

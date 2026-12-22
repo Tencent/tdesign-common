@@ -171,6 +171,10 @@ export default {
     },
     colonText: '：',
   },
+  inputNumber: {
+    decreaseLabel: '減少',
+    increaseLabel: '增加',
+  },
   input: {
     placeholder: '請輸入',
   },

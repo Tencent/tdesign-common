@@ -170,6 +170,10 @@ export default {
     },
     colonText: ':',
   },
+  inputNumber: {
+    decreaseLabel: 'Diminuisci',
+    increaseLabel: 'Aumenta',
+  },
   input: {
     placeholder: 'Inserisci',
   },

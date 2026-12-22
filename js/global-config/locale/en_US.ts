@@ -171,6 +171,10 @@ export default {
     },
     colonText: ':',
   },
+  inputNumber: {
+    decreaseLabel: 'Decrease',
+    increaseLabel: 'Increase',
+  },
   input: {
     placeholder: 'please enter',
   },
