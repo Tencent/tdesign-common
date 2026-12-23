@@ -2,7 +2,7 @@
 @table-bg: @bg-color-container;
 @table--text-color: @text-color-primary;
 @table-head-text-color: @text-color-placeholder;
-@table-border-color: @component-border;
+@table-border-color: @component-stroke;
 @table-link-text-color: @text-color-link;
 @table-action-bg-color: @bg-color-container-hover;
 @table-highlight-bg-color: @bg-color-secondarycontainer;
@@ -13,7 +13,6 @@
 @table-icon-active-color: @brand-color;
 @table-filter-icon-default-color: @text-color-primary;
 @table-color-empty: @text-color-disabled;
-@table-fixed-cell-border-color: @component-border;
 @table-sort-bg-color: @bg-color-secondarycontainer;
 
 // Size
@@ -32,14 +31,7 @@
 @table-td-editalbe-icon-margin: @comp-margin-s;
 @table-pagination-padding-normal: @comp-paddingTB-l @comp-paddingLR-l;
 
-// Safari 13-14 有 bug: box-shadow 第三个值 spread-radius 为负值，且相对于容器宽度占比较大时，会显示为黑块
-// https://bugs.webkit.org/show_bug.cgi?id=209930
-// https://medium.com/@andrea.verlicchi/inset-box-shadow-rendering-bug-on-safari-ios-13-4-6bf4256a1ee0
-@table-fixed-cell-box-shadow-spread-radius: -10px;
-@table-fixed-cell-border-width: 4px;
-@table-fixed-cell-border-width-light: 2px;
-@table-fixed-cell-border: @table-fixed-cell-border-width solid @table-fixed-cell-border-color;
-@table-fixed-cell-border-light: @table-fixed-cell-border-width-light solid @table-fixed-cell-border-color;
+@table-fixed-cell-box-shadow-width: 24px;
 
 @table-controller-trigger-padding: @comp-paddingTB-l 0;
 @table-default-pagination-padding: @comp-paddingTB-l @comp-paddingLR-l;
