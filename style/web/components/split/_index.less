@@ -77,6 +77,12 @@
     transform: translateY(-50%);
   }
 
+  &--horizontal > &__bar > &__bar-inner--linked,
+  &--vertical > &__bar > &__bar-inner--linked {
+    cursor: move;
+    background-color: @split-bar-bg-color-hover;
+  }
+
   &__bar-inner--disabled {
     cursor: default;
   }

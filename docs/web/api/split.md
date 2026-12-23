@@ -18,6 +18,12 @@ spline: layout
 
 {{ direction }}
 
+### 嵌套分割
+
+嵌套使用 `Split` 和 `SplitPanel` 实现多区块布局；在横、纵分割条交汇处拖拽可以同时调整两个方向的尺寸。
+
+{{ nested }}
+
 ### 尺寸与拖拽约束
 
 通过 `defaultSize` 设置初始尺寸，通过 `min`、`max` 和 `resizable` 控制面板的拖拽范围及是否允许调整。
