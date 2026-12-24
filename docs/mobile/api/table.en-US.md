@@ -6,23 +6,29 @@ isComponent: true
 toc: false
 ---
 
-## Code Demo
+### 01 Component Type
 
-## Component Type
-
-### Basic
+#### Basic
 
 {{ base }}
 
-### Table with Horizontal Scroll
+#### Table with Horizontal Scroll
 
 {{ scroll }}
 
-### with Stripe
+### 02 Component Status
+
+#### Table with Ellipsis Cells
+
+{{ ellipsis }}
+
+### 03 Component Style
+
+#### with Stripe
 
 {{ stripe }}
 
-### with Border
+#### with Border
 
 {{ bordered }}
 

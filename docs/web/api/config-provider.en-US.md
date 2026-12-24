@@ -3,7 +3,7 @@ title: Global property configuration
 description: The global attribute configuration contains the text language configuration of each component and other common configurations to reduce duplicate common configurations.
 isComponent: true
 tdDocTabs: [{ tab: 'demo', name: '示例' }, { tab: 'api', name: 'API' }]
-spline: explain
+spline: other
 ---
 
 ### Internationalization
@@ -23,6 +23,8 @@ The supported language TDesign provided:
 | German                | `de_DE` |
 | Vietnamese            | `vi_VN` |
 | Portuguese (Brazil)   | `pt_BR` |
+| French                | `fr_FR` |
+| Turkish               | `tr_TR` |
 
 If you want to contribute more language packs, please refer to [How to add a language pack](https://github.com/Tencent/tdesign-common/blob/develop/js/global-config/locale/CONTRIBUTING.md) PR.
 

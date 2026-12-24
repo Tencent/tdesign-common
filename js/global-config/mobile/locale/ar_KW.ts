@@ -4,12 +4,12 @@ import 'dayjs/locale/ar';
 
 export default {
   actionSheet: {
-    cancel: 'الإلغاء',
+    cancel: 'إلغاء',
   },
   calendar: {
-    confirm: 'أكد',
+    confirm: 'تأكيد',
     title: 'انتقِ التاريخ',
-    weekdays: ['يوم الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+    weekdays: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
     monthTitle: '{month} {year}',
     months: [
       'يناير',
@@ -34,13 +34,13 @@ export default {
   },
   dropdownMenu: {
     reset: 'إعادة الضبط',
-    confirm: 'أكد',
+    confirm: 'تأكيد',
   },
   dateTimePicker: {
     dayjsLocale: 'ar',
     title: 'انتقِ التاريخ',
-    cancel: 'الإلغاء',
-    confirm: 'أكد',
+    cancel: 'إلغاء',
+    confirm: 'تأكيد',
     format: 'DD-MM-YYYY HH:mm:ss',
     months: [
       'يناير',
@@ -61,33 +61,33 @@ export default {
     dateLabel: 'التاريخ',
     hourLabel: 'الساعة',
     minuteLabel: 'دقيقة',
-    secondLabel: 'ثانيا',
+    secondLabel: 'ثانية',
   },
   form: {
     errorMessage: {
       date: 'الرجاء إدخال ${name} الصحيح',
       url: 'الرجاء إدخال ${name} الصحيح',
       whitespace: 'لا يمكن أن يكون ${name} فارغًا',
-      required: 'مطلوب ${name}',
+      required: '${name} مطلوب',
       max: 'يمكن أن يحتوي ${name} على ما يصل إلى ${validate} حرفًا',
       min: 'لا يمكن أن يكون ${name} أقل من ${validate} حرفًا',
-      len: 'يجب أن يتكون ${name} من أحرف ${validate} بالضبط',
+      len: 'يجب أن يتكون ${name} من ${validate} حرفًا بالضبط',
       enum: '${name} يجب أن يكون واحدًا من ${validate} ',
       idcard: 'الرجاء إدخال ${name} الصحيح',
       telnumber: 'الرجاء إدخال ${name} الصحيح',
       pattern: 'الرجاء إدخال ${name} الصحيح',
       validator: '${name} غير صالح',
-      boolean: '${name} ليس منطقيًا',
+      boolean: '${name} ليس قيمة منطقية',
       number: 'يجب أن يكون ${name} رقمًا',
     },
     colonText: ':',
   },
   picker: {
-    cancel: 'الإلغاء',
-    confirm: 'أكد',
+    cancel: 'إلغاء',
+    confirm: 'تأكيد',
   },
   pullDownRefresh: {
-    loadingTexts: ['اسحب للتحديث', 'مرتخية للتجديد', 'منعش', 'اكتمل التحديث'],
+    loadingTexts: ['اسحب للتحديث', 'أفلت للتحديث', 'جارٍ التحديث', 'اكتمل التحديث'],
   },
   rate: {
     texts: ['سيء', 'مخيب', 'عادي', 'جيد', 'ممتاز'],
@@ -101,44 +101,50 @@ export default {
     haveNewsAriaLabel: 'هناك {value} أخبار',
   },
   table: {
-    empty: 'البيانات الفارغة',
-    confirmText: 'نعم',
+    empty: 'لا توجد بيانات',
+    confirmText: 'تأكيد',
     resetText: 'إعادة ضبط',
-    searchResultText: "تم العثور على بحث '{result}' و{count} من العناصر.",
-    clearFilterResultButtonText: 'صافي',
+    searchResultText:
+      'لا نتائج للبحث عن "{result}" | نتيجة واحدة للبحث عن "{result}" | {count} نتيجة للبحث عن "{result}"',
+    clearFilterResultButtonText: 'مسح',
     loadingText: 'جاري التحميل',
   },
   list: {
     loading: 'التحميل...',
     loadingMoreText: 'انقر لتحميل المزيد',
     pulling: 'اسحب للتحديث...',
-    loosing: 'مرتخية للتجديد...',
+    loosing: 'أفلت للتحديث...',
     success: 'تم التحديث بنجاح',
   },
   upload: {
     progress: {
       uploadingText: 'جارٍ التحميل...',
-      waitingText: 'الانتظار',
+      waitingText: 'في الانتظار',
       failText: 'فشل',
-      successText: 'النجاح',
+      successText: 'تم الرفع بنجاح',
       reloadText: 'إعادة الرفع',
     },
   },
   guide: {
     next: 'التالي',
     skip: 'تخطي',
-    finish: 'أنهي',
+    finish: 'إنهاء',
     back: 'العودة',
+  },
+  comment: {
+    collapsedText: 'عرض الردود',
+    expandMoreText: 'عرض المزيد من الردود',
+    collapseText: 'طي',
   },
   typography: {
     expandText: 'توسيع',
     collapseText: 'طي',
-    copiedText: 'النسخ اكتمل',
+    copiedText: 'تم النسخ',
   },
   qrcode: {
     expiredText: 'منتهي الصلاحية',
-    refreshText: 'ينعش',
-    scannedText: 'تم مسحها ضوئيًا',
+    refreshText: 'تحديث',
+    scannedText: 'تم مسح الرمز',
   },
   attachments: {
     status: {

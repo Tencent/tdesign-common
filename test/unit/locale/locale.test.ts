@@ -1,4 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
+import enUS from '../../../js/global-config/locale/en_US';
+import trTR from '../../../js/global-config/locale/tr_TR';
 import { t } from '../../../js/global-config/t';
 
 describe('国际化函数 t', () => {
@@ -140,6 +142,35 @@ describe('国际化函数 t', () => {
       expect(getSearchResultText(0, 'apple')).toBe('Search "apple". Found no items.');
       expect(getSearchResultText(1, 'apple')).toBe('Search "apple". Found 1 item.');
       expect(getSearchResultText(5, 'apple')).toBe('Search "apple". Found 5 items.');
+    });
+  });
+
+  describe('tr_TR locale pack', () => {
+    it('matches en_US structure and interpolation variables', () => {
+      const checkShape = (enNode: Record<string, unknown>, trNode: Record<string, unknown>, prefix = '') => {
+        expect(Object.keys(trNode)).toEqual(Object.keys(enNode));
+        Object.keys(enNode).forEach((key) => {
+          const enVal = enNode[key];
+          const trVal = trNode[key];
+          const path = prefix ? `${prefix}.${key}` : key;
+          if (Array.isArray(enVal)) {
+            expect(Array.isArray(trVal), `${path} should be array`).toBe(true);
+            expect((trVal as unknown[]).length, `${path} length mismatch`).toBe(enVal.length);
+          } else if (enVal && typeof enVal === 'object') {
+            expect(trVal && typeof trVal === 'object', `${path} should be object`).toBe(true);
+            checkShape(enVal as Record<string, unknown>, trVal as Record<string, unknown>, path);
+          } else if (typeof enVal === 'string') {
+            expect(typeof trVal, `${path} should be string`).toBe('string');
+            const vars = (s: string) => [...s.matchAll(/\$?\{[^}]+\}/g)].map((m) => m[0]).sort();
+            expect(vars(trVal as string), `${path} placeholders mismatch`).toEqual(vars(enVal));
+          }
+        });
+      };
+
+      checkShape(enUS as unknown as Record<string, unknown>, trTR as unknown as Record<string, unknown>);
+      expect(t(trTR.pagination.total, 0)).toBe('öğe yok');
+      expect(t(trTR.pagination.total, 1)).toBe('1 öğe');
+      expect(t(trTR.pagination.total, 4)).toBe('4 öğe');
     });
   });
 });

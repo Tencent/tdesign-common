@@ -22,6 +22,11 @@ function nextTick(fn: () => void): Promise<void> {
   return pm;
 }
 
+// 保留原有字符串、数字判断，补充 bigint 支持
+function isTreeNodeValue(item: unknown): item is TreeNodeValue {
+  return isString(item) || isNumber(item) || typeof item === 'bigint';
+}
+
 // 构建一个树的数据模型
 // 基本设计思想：写入时更新，减少读取消耗，以减少未来实现虚拟滚动所需的计算量
 // 任何一次数据写入，会触发相应节点的状态更新
@@ -45,6 +50,7 @@ function nextTick(fn: () => void): Promise<void> {
  * @param {boolean} [options.activeMultiple=false] 激活节点是否使用多选模式
  * @param {boolean} [options.checkable=false] 节点是否可选中
  * @param {boolean} [options.checkStrictly=false] 节点选中是否使用严格模式
+ * @param {string} [options.checkAllAffectedBy="onlyEnabled"] 参与父节点全选、半选状态判定的子节点范围
  * @param {boolean} [options.disabled=false] 节点是否禁用
  * @param {boolean|function} [options.disableCheck=false] 节点被禁用的条件
  * @param {boolean} [options.draggable=false] 节点是否可拖动
@@ -115,6 +121,7 @@ export class TreeStore {
       activeMultiple: false,
       checkable: false,
       checkStrictly: false,
+      checkAllAffectedBy: 'onlyEnabled',
       disabled: false,
       disableCheck: false,
       draggable: false,
@@ -158,6 +165,8 @@ export class TreeStore {
    */
   public setConfig(options: TypeTreeStoreOptions) {
     const { config } = this;
+    const checkAllAffectedByChanged =
+      options.checkAllAffectedBy !== undefined && options.checkAllAffectedBy !== config.checkAllAffectedBy;
     let hasChanged = false;
     (Object.keys(options) as (keyof TypeTreeStoreOptions)[]).forEach((key) => {
       const val = options[key];
@@ -170,6 +179,13 @@ export class TreeStore {
     });
     this.hasFilter = isFunction(config.filter);
     if (hasChanged) {
+      if (checkAllAffectedByChanged && !config.checkStrictly) {
+        // 父节点选中态可能是旧策略的缓存，保留叶子节点值后重新计算。
+        this.nodeMap.forEach((node) => {
+          if (!node.isLeaf() && !node.isDisabled()) this.checkedMap.delete(node.value);
+        });
+        this.nodeMap.forEach((node) => node.updateChecked());
+      }
       // 在 td-tree 的 render 方法中调用 setConfig
       // 这样减少了 watch 属性
       // 仅在属性变更后刷新状态
@@ -193,7 +209,7 @@ export class TreeStore {
    */
   public getNode(item: TypeTargetNode): TreeNode {
     let node = null;
-    if (isString(item) || isNumber(item)) {
+    if (isTreeNodeValue(item)) {
       node = this.nodeMap.get(item);
     } else if (item instanceof TreeNode) {
       node = this.nodeMap.get(item.value);
@@ -277,12 +293,13 @@ export class TreeStore {
   public getNodes(item?: TypeTargetNode, options?: TypeTreeFilterOptions): TreeNode[] {
     let nodes: TreeNode[] = [];
     let val: TreeNodeValue = '';
-    if (isString(item) || isNumber(item)) {
+    if (isTreeNodeValue(item)) {
       val = item;
     } else if (item instanceof TreeNode) {
       val = item.value;
     }
-    if (!val && val !== 0) {
+    // 0 与 0n 均为有效节点值，不能视作「空值」从而返回全部节点
+    if (!val && val !== 0 && typeof val !== 'bigint') {
       nodes = this.nodes.slice(0);
     } else {
       const node = this.getNode(val);
@@ -357,7 +374,7 @@ export class TreeStore {
     let node = null;
     let data = null;
 
-    if (isString(para) || isNumber(para)) {
+    if (isTreeNodeValue(para)) {
       value = para;
       node = this.getNode(value);
       data = item;
@@ -685,8 +702,8 @@ export class TreeStore {
       if (!node.isChecked(checkedMap)) return;
       if (valueMode === 'parentFirst' && !checkStrictly) {
         // valueMode 为 parentFirst
-        // 仅取值父节点
-        if (!node.parent || !node.parent.isChecked(checkedMap)) {
+        // 仅取值父节点，独立选中的禁用节点保留自身值
+        if (node.isDisabled() || !node.parent || !node.parent.isChecked(checkedMap)) {
           list.push(node.value);
         }
       } else if (valueMode === 'onlyLeaf' && !checkStrictly) {
@@ -742,6 +759,8 @@ export class TreeStore {
       } else {
         const childrenNodes = node.walk();
         childrenNodes.forEach((childNode) => {
+          // 显式传入的节点可选中，禁用后代不随父节点联动
+          if (childNode !== node && childNode.isDisabled()) return;
           this.checkedMap.set(childNode.value, true);
         });
       }

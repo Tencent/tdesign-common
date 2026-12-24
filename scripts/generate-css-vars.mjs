@@ -2,7 +2,20 @@ import fs from 'fs';
 import path from 'path';
 
 // 获取命令行参数
-const [FRAMEWORK, COMPONENT_NAME] = process.argv.slice(2);
+const [FRAMEWORK, RAW_COMPONENT_NAME] = process.argv.slice(2);
+
+/**
+ * 将组件名统一转为 kebab-case，兼容 camelCase / PascalCase / kebab-case
+ * @param {string} name - 组件名
+ * @returns {string} kebab-case 组件名
+ */
+const toKebabCase = (name) =>
+  name
+    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2')
+    .toLowerCase();
+
+const COMPONENT_NAME = RAW_COMPONENT_NAME && toKebabCase(RAW_COMPONENT_NAME);
 
 // 组合组件映射
 const COMBINE_MAP = {
@@ -22,6 +35,7 @@ const COMBINE_MAP = {
   'tab-bar': ['tab-bar', 'tab-bar-item'],
   grid: ['grid', 'grid-item'],
   layout: ['row', 'col'],
+  message: ['message', 'message-item'],
   form: ['form', 'form-item'],
   qrcode: ['qrcode', 'qrcode/components/qrcode-canvas', 'qrcode/components/qrcode-status'],
   'chat-markdown': [
@@ -34,8 +48,8 @@ const COMBINE_MAP = {
 
 // 框架基础路径映射
 const FRAMEWORK_BASE_PATH_MAP = {
-  'Mobile(Vue)': 'src/',
-  'Mobile(React)': 'src/',
+  'Mobile(Vue)': 'packages/mobile-components/',
+  'Mobile(React)': 'packages/mobile-components/',
   Miniprogram: 'packages/components/',
   'Miniprogram(Chat)': 'packages/components/chat/',
   Uniapp: 'packages/uniapp-components/',
@@ -45,10 +59,16 @@ const FRAMEWORK_BASE_PATH_MAP = {
 // 需要过滤的目录名称
 const FILTERED_DIR = ['mixins', 'node_modules', 'common', 'hooks', 'locale', 'shared'];
 
+// LESS 与组件文档使用不同基础路径的框架
+const LESS_BASE_PATH_MAP = {
+  'Mobile(Vue)': 'packages/common/',
+  'Mobile(React)': 'packages/common/',
+};
+
 // LESS 文件路径模板
 const LESS_FILE_MAP = {
-  'Mobile(Vue)': '_common/style/mobile/components/{COMPONENT_NAME}/_var.less',
-  'Mobile(React)': '_common/style/mobile/components/{COMPONENT_NAME}/_var.less',
+  'Mobile(Vue)': 'style/mobile/components/{COMPONENT_NAME}/_var.less',
+  'Mobile(React)': 'style/mobile/components/{COMPONENT_NAME}/_var.less',
   Miniprogram: '{COMPONENT_NAME}/{COMPONENT_NAME}.less',
   'Miniprogram(Chat)': '{COMPONENT_NAME}/{COMPONENT_NAME}.less',
   Uniapp: '{COMPONENT_NAME}/{COMPONENT_NAME}.less',
@@ -106,9 +126,8 @@ const findFilePath = (framework, componentName) => {
   if (!lessPathTemplate) {
     throw new Error(`⚠️ 未找到 framework "${framework}" 对应的路径配置`);
   }
-  const lessPath = FRAMEWORK_BASE_PATH_MAP[framework] + lessPathTemplate.replace(/{COMPONENT_NAME}/g, componentName);
-
-  return resolveCwd(lessPath);
+  const basePath = LESS_BASE_PATH_MAP[framework] ?? FRAMEWORK_BASE_PATH_MAP[framework];
+  return resolveCwd(basePath, lessPathTemplate.replace(/{COMPONENT_NAME}/g, componentName));
 };
 
 /**
@@ -123,7 +142,8 @@ const getAllComponentName = async (framework) => {
     return items
       .filter((item) => item.isDirectory())
       .map((item) => item.name)
-      .filter((name) => !name.startsWith('.') && !name.startsWith('_') && !FILTERED_DIR.includes(name));
+      .filter((name) => !name.startsWith('.') && !name.startsWith('_') && !FILTERED_DIR.includes(name))
+      .map((name) => toKebabCase(name));
   } catch (error) {
     throw new Error(`❌ 无法读取目录 ${dirPath}: ${error.message}`);
   }
@@ -236,7 +256,9 @@ const updateDocVariables = (filePath, headContent, variables) => {
       newContent = `${trimmedContent}${cssVariablesSection}`;
     }
 
-    fs.writeFileSync(fullPath, newContent, 'utf8');
+    if (newContent !== content) {
+      fs.writeFileSync(fullPath, newContent, 'utf8');
+    }
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error(`❌ 更新文档文件 "${fullPath}" 时出错:`, error.message);
