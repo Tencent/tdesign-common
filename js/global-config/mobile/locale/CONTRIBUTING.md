@@ -26,9 +26,9 @@ Complete language pack naming reference: https://zh.wikipedia.org/wiki/%E5%8C%BA
 
 A large number of string variables have been extracted from the component for replacement when the language pack is switched. You can refer to [en_US](./locale/en_US.ts) to translate the corresponding language. If you find an unsupported component string variable, please open a new issue for discussion, and implement the language pack after the component is implemented.
 
-Added new language pack information description in the document: https://github.com/Tencent/tdesign-mobile-vue/blob/develop/src/config-provider/config-provider.md.
+Added new language pack information description in the document: https://github.com/Tencent/tdesign-vue-next/blob/develop/packages/mobile-components/config-provider/config-provider.md.
 
-After implementing the language pack, you can initiate a PR in the tdesign-mobile-vue repository.
+After implementing the language pack, you can initiate a PR in the tdesign-vue-next repository.
 
 ## About RTL
 
