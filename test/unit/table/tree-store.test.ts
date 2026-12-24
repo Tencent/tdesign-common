@@ -106,6 +106,38 @@ describe('table:tree-store', () => {
       store.remove('2', dataSource, keys);
       expect(dataSource.map((t) => t.id)).toEqual(['1', 'group']);
     });
+
+    it('node moved into a new parent works after the original one is removed', () => {
+      store.insertAfter('2', { id: 'group', children: [dataSource[0]] }, dataSource, keys);
+      store.remove('1', dataSource, keys);
+      expect(store.foldAll(dataSource, keys).map((t) => t.id)).toEqual(['2', 'group']);
+
+      store.expandTreeNode(['group', '1', '1-1'], dataSource, keys);
+      expect(getLevels()).toEqual([
+        ['2', 0],
+        ['group', 0],
+        ['1', 1],
+        ['1-1', 2],
+        ['1-1-1', 3],
+        ['1-1-2', 3],
+        ['1-2', 2],
+      ]);
+      expect(store.getExpandedChildrenKeys([dataSource[1]], keys)).toEqual(['group', '1', '1-1']);
+
+      store.foldTreeNode(['group'], dataSource, keys);
+      expect(dataSource.map((t) => t.id)).toEqual(['2', 'group']);
+    });
+
+    it('expandAll works with children replaced by updateData', () => {
+      const node = { id: '2', children: [{ id: '2-1', children: [{ id: '2-1-1' }] }] };
+      dataSource[store.updateData('2', node, dataSource, keys)] = node;
+      dataSource = store.expandAll(store.getTreeNode(dataSource, keys), keys);
+      expect(getLevels().slice(-3)).toEqual([
+        ['2', 0],
+        ['2-1', 1],
+        ['2-1-1', 2],
+      ]);
+    });
   });
 
   describe('removeChildren', () => {

@@ -146,6 +146,8 @@ class TableTreeStore<T extends TableRowData = TableRowData> {
     if (type === 'fold' && !r.expanded) return dataSource;
     r.rowIndex = r.rowIndex ?? p.rowIndex;
     r.expanded = !r.expanded;
+    // 子孙节点可能尚未登记，如：移动节点后又删除了旧位置的同 key 节点
+    if (r.expanded) this.addDescendants(r, keys);
     this.treeDataMap.set(rowValue, r);
     return this.updateExpandRow(r, dataSource, keys);
   }
@@ -591,6 +593,7 @@ class TableTreeStore<T extends TableRowData = TableRowData> {
         const state = this.treeDataMap.get(rowValue);
         const children = get(item, keys.childrenKey);
         state.rowIndex = this.expandAllRowIndex;
+        this.addDescendants(state, keys);
         // children = true is async load
         if (children !== true && children?.length) {
           state.expanded = true;
@@ -626,12 +629,15 @@ class TableTreeStore<T extends TableRowData = TableRowData> {
       const item = dataSource[i];
       const rowValue = get(item, keys.rowKey);
       const state = this.treeDataMap.get(rowValue);
-      state.rowIndex = state.level === 0 ? index : -1;
-      state.expanded = false;
-      state.expandChildrenLength = 0;
-      if (state.level === 0) {
-        newData.push(item);
-        index += 1;
+      // 尚未登记的节点不会处于展开状态，无需处理
+      if (state) {
+        state.rowIndex = state.level === 0 ? index : -1;
+        state.expanded = false;
+        state.expandChildrenLength = 0;
+        if (state.level === 0) {
+          newData.push(item);
+          index += 1;
+        }
       }
       const children = get(item, keys.childrenKey);
       if (children?.length) {
