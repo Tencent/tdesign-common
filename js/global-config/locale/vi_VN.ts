@@ -10,7 +10,7 @@ export default {
     itemsPerPage: '{size} / trang',
     jumpTo: 'Chuyển đến trang',
     page: '',
-    total: 'Tổng cộng {count} mục dữ liệu',
+    total: 'Tổng cộng {count} mục',
   },
   cascader: {
     empty: 'Không có dữ liệu',
@@ -40,7 +40,7 @@ export default {
     confirm: 'Xác nhận',
     anteMeridiem: 'SA',
     postMeridiem: 'CH',
-    placeholder: 'Vui lòng chọn',
+    placeholder: 'Chọn giờ',
   },
   dialog: {
     confirm: 'Xác nhận',
@@ -66,7 +66,7 @@ export default {
     sortAscendingOperationText: 'Bấm để sắp xếp tăng dần',
     sortCancelOperationText: 'Bấm để hủy sắp xếp',
     sortDescendingOperationText: 'Bấm để sắp xếp giảm dần',
-    clearFilterResultButtonText: 'Xóa',
+    clearFilterResultButtonText: 'Xóa bộ lọc',
     columnConfigButtonText: 'Cấu hình cột',
     columnConfigTitleText: 'Cấu hình cột của bảng',
     columnConfigDescriptionText: 'Vui lòng chọn các cột hiển thị trong bảng',
@@ -133,21 +133,21 @@ export default {
     now: 'Bây giờ',
   },
   upload: {
-    sizeLimitMessage: 'Tệp quá lớn để tải lên. {sizeLimit}',
+    sizeLimitMessage: 'Kích thước tệp không được vượt quá {sizeLimit}.',
     cancelUploadText: 'Hủy',
     triggerUploadText: {
-      fileInput: 'Tải lên',
+      fileInput: 'Chọn tệp',
       image: 'Bấm để tải lên',
       normal: 'Tải lên',
-      reupload: 'Tải lên lại',
-      continueUpload: 'Tiếp tục tải lên',
+      reupload: 'Chọn lại',
+      continueUpload: 'Chọn thêm tệp',
       delete: 'Xóa',
       uploading: 'Đang tải lên',
     },
     dragger: {
       dragDropText: 'Thả vào đây',
       draggingText: 'Kéo tệp vào khu vực này để tải lên',
-      clickAndDragText: 'Nhấp “Tải lên” hoặc kéo tệp vào khu vực này để tải lên',
+      clickAndDragText: 'Nhấp vào “Chọn tệp” hoặc kéo tệp vào khu vực này.',
     },
     file: {
       fileNameText: 'Tên tệp',
@@ -177,7 +177,7 @@ export default {
       telnumber: '${name} không hợp lệ',
       pattern: '${name} không hợp lệ',
       validator: '${name} không hợp lệ',
-      boolean: '${name} không phải là boolean',
+      boolean: '${name} phải là giá trị logic',
       number: '${name} phải là số',
       email: '${name} không hợp lệ',
     },
@@ -185,6 +185,9 @@ export default {
   },
   input: {
     placeholder: 'Vui lòng nhập',
+  },
+  textarea: {
+    clearText: 'Xóa hết',
   },
   list: {
     loadingText: 'Đang tải...',
@@ -235,12 +238,12 @@ export default {
     previewText: 'Xem trước',
   },
   typography: {
-    expandText: 'Thêm',
+    expandText: 'Xem thêm',
     collapseText: 'Thu gọn',
     copiedText: 'Đã sao chép',
   },
   rate: {
-    rateText: ['Tệ', 'Thất vọng', 'Bình thường', 'Hài lòng', 'Ngạc nhiên'],
+    rateText: ['Rất tệ', 'Tệ', 'Bình thường', 'Tốt', 'Rất tốt'],
   },
   empty: {
     titleText: {
@@ -268,7 +271,7 @@ export default {
     copyTextFail: 'Sao chép thất bại',
     confirmClearHistory: 'Bạn có chắc muốn xóa tất cả tin nhắn?',
     loadingText: 'Đang suy nghĩ...',
-    loadingEndText: 'Hoàn tất suy luận sâu',
+    loadingEndText: 'Đã suy nghĩ xong',
     uploadImageText: 'Tải ảnh lên',
     uploadAttachmentText: 'Tải tệp đính kèm lên',
     shareTipText: 'Chia sẻ',

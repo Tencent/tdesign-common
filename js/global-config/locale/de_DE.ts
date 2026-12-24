@@ -40,7 +40,7 @@ export default {
     confirm: 'Bestätigen',
     anteMeridiem: 'AM',
     postMeridiem: 'PM',
-    placeholder: 'Bitte auswählen',
+    placeholder: 'Uhrzeit auswählen',
   },
   dialog: {
     confirm: 'Bestätigen',
@@ -66,7 +66,7 @@ export default {
     sortAscendingOperationText: 'Klicken, um aufsteigend zu sortieren',
     sortCancelOperationText: 'Klicken, um die Sortierung aufzuheben',
     sortDescendingOperationText: 'Klicken, um absteigend zu sortieren',
-    clearFilterResultButtonText: 'Löschen',
+    clearFilterResultButtonText: 'Filter löschen',
     columnConfigButtonText: 'Spalten konfigurieren',
     columnConfigTitleText: 'Tabellenspalten konfigurieren',
     columnConfigDescriptionText: 'Bitte wählen Sie die Spalten aus, die in der Tabelle angezeigt werden sollen',
@@ -121,21 +121,21 @@ export default {
     now: 'Jetzt',
   },
   upload: {
-    sizeLimitMessage: 'Die Datei ist zu groß zum Hochladen. {sizeLimit}',
+    sizeLimitMessage: 'Die Dateigröße darf {sizeLimit} nicht überschreiten.',
     cancelUploadText: 'Abbrechen',
     triggerUploadText: {
-      fileInput: 'Hochladen',
+      fileInput: 'Datei auswählen',
       image: 'Klicken zum Hochladen',
       normal: 'Hochladen',
-      reupload: 'Erneut hochladen',
-      continueUpload: 'Hochladen fortsetzen',
+      reupload: 'Erneut auswählen',
+      continueUpload: 'Weitere auswählen',
       delete: 'Löschen',
       uploading: 'Wird hochgeladen',
     },
     dragger: {
       dragDropText: 'Hier ablegen',
       draggingText: 'Ziehen Sie eine Datei in diesen Bereich, um sie hochzuladen',
-      clickAndDragText: 'Klicken Sie auf „Hochladen“ oder ziehen Sie eine Datei in diesen Bereich, um sie hochzuladen',
+      clickAndDragText: 'Klicken Sie auf „Datei auswählen“ oder ziehen Sie eine Datei hierher.',
     },
     file: {
       fileNameText: 'Dateiname',
@@ -146,7 +146,7 @@ export default {
     },
     progress: {
       uploadingText: 'Wird hochgeladen',
-      waitingText: 'Warten',
+      waitingText: 'Ausstehend',
       failText: 'Fehlgeschlagen',
       successText: 'Erfolgreich',
     },
@@ -173,6 +173,9 @@ export default {
   },
   input: {
     placeholder: 'Bitte eingeben',
+  },
+  textarea: {
+    clearText: 'Leeren',
   },
   list: {
     loadingText: 'Wird geladen...',
@@ -228,7 +231,7 @@ export default {
     copiedText: 'Kopiert',
   },
   rate: {
-    rateText: ['Schrecklich', 'Enttäuschend', 'Normal', 'Zufriedenstellend', 'Überraschend'],
+    rateText: ['Sehr schlecht', 'Schlecht', 'Mittelmäßig', 'Gut', 'Sehr gut'],
   },
   empty: {
     titleText: {
@@ -256,7 +259,7 @@ export default {
     copyTextFail: 'Kopieren fehlgeschlagen',
     confirmClearHistory: 'Möchten Sie alle Nachrichten wirklich löschen?',
     loadingText: 'Denkt nach...',
-    loadingEndText: 'Tiefes Nachdenken beendet',
+    loadingEndText: 'Denkprozess abgeschlossen',
     uploadImageText: 'Bild hochladen',
     uploadAttachmentText: 'Anhang hochladen',
     shareTipText: 'Teilen',
