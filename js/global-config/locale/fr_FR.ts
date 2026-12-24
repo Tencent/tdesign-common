@@ -15,24 +15,24 @@ export default {
   cascader: {
     empty: 'Aucune donnée',
     loadingText: 'Chargement...',
-    placeholder: 'Veuillez sélectionner',
+    placeholder: 'Sélectionner',
   },
   calendar: {
     yearSelection: '{year}',
     monthSelection: '{month}',
-    yearRadio: 'année',
-    monthRadio: 'mois',
+    yearRadio: 'Année',
+    monthRadio: 'Mois',
     hideWeekend: 'Masquer le week-end',
     showWeekend: 'Afficher le week-end',
     today: "Aujourd'hui",
     thisMonth: 'Ce mois-ci',
-    week: 'Lundi,Mardi,Mercredi,Jeudi,Vendredi,Samedi,Dimanche',
-    cellMonth: 'Janvier,Février,Mars,Avril,Mai,Juin,Juillet,Août,Septembre,Octobre,Novembre,Décembre',
+    week: 'lundi,mardi,mercredi,jeudi,vendredi,samedi,dimanche',
+    cellMonth: 'janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre',
   },
   transfer: {
     title: '{checked} / {total}',
     empty: 'Aucune donnée',
-    placeholder: 'Saisissez un mot-clé à rechercher',
+    placeholder: 'Rechercher par mot-clé',
   },
   timePicker: {
     dayjsLocale: 'fr',
@@ -40,7 +40,7 @@ export default {
     confirm: 'Confirmer',
     anteMeridiem: 'AM',
     postMeridiem: 'PM',
-    placeholder: 'Veuillez sélectionner',
+    placeholder: 'Sélectionner',
   },
   dialog: {
     confirm: 'Confirmer',
@@ -80,7 +80,7 @@ export default {
   select: {
     empty: 'Aucune donnée',
     loadingText: 'Chargement...',
-    placeholder: 'Veuillez sélectionner',
+    placeholder: 'Sélectionner',
   },
   tree: {
     empty: 'Aucune donnée',
@@ -88,7 +88,7 @@ export default {
   treeSelect: {
     empty: 'Aucune donnée',
     loadingText: 'Chargement...',
-    placeholder: 'Veuillez sélectionner',
+    placeholder: 'Sélectionner',
   },
   datePicker: {
     dayjsLocale: 'fr',
@@ -99,8 +99,8 @@ export default {
       quarter: 'Sélectionner le trimestre',
       week: 'Sélectionner la semaine',
     },
-    weekdays: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
-    months: ['Janv.', 'Févr.', 'Mars', 'Avr.', 'Mai', 'Juin', 'Juil.', 'Août', 'Sept.', 'Oct.', 'Nov.', 'Déc.'],
+    weekdays: ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'],
+    months: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
     quarters: ['T1', 'T2', 'T3', 'T4'],
     rangeSeparator: ' - ',
     direction: 'ltr',
@@ -121,7 +121,7 @@ export default {
     now: 'Maintenant',
   },
   upload: {
-    sizeLimitMessage: 'Le fichier est trop volumineux pour être téléversé. {sizeLimit}',
+    sizeLimitMessage: 'La taille du fichier ne doit pas dépasser {sizeLimit}.',
     cancelUploadText: 'Annuler',
     triggerUploadText: {
       fileInput: 'Téléverser',
@@ -133,9 +133,9 @@ export default {
       uploading: 'Téléversement en cours',
     },
     dragger: {
-      dragDropText: 'Déposez ici',
+      dragDropText: 'Déposez le fichier ici',
       draggingText: 'Faites glisser le fichier vers cette zone pour le téléverser',
-      clickAndDragText: 'Cliquez sur « Téléverser » ou faites glisser un fichier vers cette zone pour le téléverser',
+      clickAndDragText: 'Cliquez sur « Téléverser » ou déposez un fichier ici',
     },
     file: {
       fileNameText: 'Nom du fichier',
@@ -172,7 +172,10 @@ export default {
     colonText: ' :',
   },
   input: {
-    placeholder: 'Veuillez saisir',
+    placeholder: 'Saisissez du texte',
+  },
+  textarea: {
+    clearText: 'Effacer',
   },
   list: {
     loadingText: 'Chargement...',
@@ -212,11 +215,11 @@ export default {
     },
   },
   image: {
-    errorText: 'Impossible de charger',
+    errorText: 'Impossible de charger l’image',
     loadingText: 'Chargement',
   },
   imageViewer: {
-    errorText: 'Impossible de charger',
+    errorText: 'Impossible de charger l’image',
     mirrorTipText: 'Miroir',
     rotateTipText: 'Pivoter',
     originalSizeTipText: "Taille d'origine",
@@ -228,7 +231,7 @@ export default {
     copiedText: 'Copié',
   },
   rate: {
-    rateText: ['Horrible', 'Décevant', 'Normal', 'Satisfaisant', 'Surprenant'],
+    rateText: ['Très mauvais', 'Mauvais', 'Moyen', 'Bon', 'Excellent'],
   },
   empty: {
     titleText: {
@@ -243,7 +246,7 @@ export default {
     colonText: ' :',
   },
   chat: {
-    placeholder: 'Veuillez saisir un message...',
+    placeholder: 'Saisissez un message...',
     stopBtnText: 'Arrêter',
     refreshTipText: 'Régénérer',
     copyTipText: 'Copier',
@@ -256,7 +259,7 @@ export default {
     copyTextFail: 'Échec de la copie',
     confirmClearHistory: 'Voulez-vous vraiment effacer tous les messages ?',
     loadingText: 'Réflexion en cours...',
-    loadingEndText: 'Fin de la réflexion approfondie',
+    loadingEndText: 'Réflexion terminée',
     uploadImageText: 'Téléverser une image',
     uploadAttachmentText: 'Téléverser une pièce jointe',
     shareTipText: 'Partager',
