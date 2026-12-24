@@ -4,6 +4,7 @@
 @scrollbar-hover-color: rgba(0, 0, 0, 30%);
 
 .scrollbar(@size: 6px, @borderSize: 0px) {
+
   // Firefox 等浏览器标准支持的滚动条样式设置
   // Chrome support after v121 https://developer.chrome.com/docs/css-ui/scrollbar-styling
   @-moz-document url-prefix() {
@@ -15,6 +16,11 @@
   &::-webkit-scrollbar {
     width: @size;
     height: @size;
+  }
+
+  // 覆盖深色模式下，水平和垂直滚动条交汇处的默认白色背景
+  &::-webkit-scrollbar-corner {
+    background-color: transparent;
   }
 
   &::-webkit-scrollbar-thumb {
