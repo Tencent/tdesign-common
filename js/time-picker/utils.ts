@@ -19,7 +19,17 @@ export function formatInputValue(value: string, format: string) {
 // 计算最接近的时间点
 export function closestLookup(availableArr: Array<any>, calcVal: number, step: number) {
   if (step <= 1) return calcVal;
-  return availableArr.sort((a, b) => Math.abs(calcVal + 1 - a) - Math.abs(calcVal + 1 - b))[0];
+  const target = calcVal + 1;
+  let closest = availableArr[0];
+  let distance = Math.abs(target - closest);
+  for (let i = 1; i < availableArr.length; i++) {
+    const nextDistance = Math.abs(target - availableArr[i]);
+    if (nextDistance < distance) {
+      closest = availableArr[i];
+      distance = nextDistance;
+    }
+  }
+  return closest;
 }
 
 export function getPickerCols(format: string) {
