@@ -55,6 +55,59 @@ describe('table:tree-store', () => {
     });
   });
 
+  describe('add nodes with descendants', () => {
+    const getLevels = () => dataSource.map((t) => [t.id, store.getData(t.id).level]);
+
+    it('appendTo works with a removed node', () => {
+      const node = dataSource[0].children[0];
+      store.expandTreeNode(['1'], dataSource, keys);
+      store.remove('1-1', dataSource, keys);
+      store.appendTo('2', node, dataSource, keys);
+      expect(store.getData('1-1-1').path.map((t) => t.id)).toEqual(['2', '1-1', '1-1-1']);
+
+      dataSource = store.expandAll(store.getTreeNode(dataSource, keys), keys);
+      expect(getLevels()).toEqual([
+        ['1', 0],
+        ['1-2', 1],
+        ['1-2-1', 2],
+        ['2', 0],
+        ['1-1', 1],
+        ['1-1-1', 2],
+        ['1-1-2', 2],
+      ]);
+    });
+
+    it('appendToRoot works with a removed node', () => {
+      const node = dataSource[0];
+      store.remove('1', dataSource, keys);
+      dataSource = store.appendToRoot(node, dataSource, keys);
+      store.expandTreeNode(['1', '1-1'], dataSource, keys);
+      expect(getLevels()).toEqual([
+        ['2', 0],
+        ['1', 0],
+        ['1-1', 1],
+        ['1-1-1', 2],
+        ['1-1-2', 2],
+        ['1-2', 1],
+      ]);
+    });
+
+    it('insertBefore and insertAfter work with updateDisabledState', () => {
+      store.insertBefore('1', { id: 'a', children: [{ id: 'a-1' }] }, dataSource, keys);
+      store.insertAfter('2', { id: 'b', children: [{ id: 'b-1' }] }, dataSource, keys);
+      const column = { colKey: 'row-select', disabled: ({ row }: any) => row.id === 'b-1' };
+      store.updateDisabledState(dataSource, column, keys);
+      expect(store.getData('a-1').disabled).toBe(false);
+      expect(store.getData('b-1').disabled).toBe(true);
+    });
+
+    it('does not override existing nodes', () => {
+      store.insertAfter('2', { id: 'group', children: [dataSource[1]] }, dataSource, keys);
+      store.remove('2', dataSource, keys);
+      expect(dataSource.map((t) => t.id)).toEqual(['1', 'group']);
+    });
+  });
+
   describe('removeChildren', () => {
     it('removes all descendants and keeps the node itself', () => {
       store.expandTreeNode(['1'], dataSource, keys);

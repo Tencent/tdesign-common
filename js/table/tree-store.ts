@@ -268,6 +268,29 @@ class TableTreeStore<T extends TableRowData = TableRowData> {
     return dataSource;
   }
 
+  /** 新增节点自带子孙节点时，将子孙节点同步到 treeDataMap；已存在的 key 保持不变 */
+  addDescendants(state: TableRowState, keys: KeysType) {
+    const children = get(state.row, keys.childrenKey);
+    if (!Array.isArray(children)) return;
+    children.forEach((item: T) => {
+      const rowValue = getUniqueRowValue(item, keys.rowKey);
+      if (isUndefined(rowValue) || this.treeDataMap.has(rowValue)) return;
+      const childState: TableRowState = {
+        id: rowValue,
+        row: item,
+        rowIndex: -1,
+        level: state.level + 1,
+        expanded: false,
+        expandChildrenLength: 0,
+        disabled: false,
+        parent: state,
+      };
+      childState.path = state.path.concat(childState);
+      this.treeDataMap.set(rowValue, childState);
+      this.addDescendants(childState, keys);
+    });
+  }
+
   /** 清空子孙节点在 treeDataMap 中的数据 */
   removeDescendants(row: T, keys: KeysType) {
     const children = get(row, keys.childrenKey);
@@ -355,6 +378,7 @@ class TableTreeStore<T extends TableRowData = TableRowData> {
         newChildrenData.push(oneData);
         newChildrenStates.push(newState);
         this.treeDataMap.set(newRowValue, newState);
+        this.addDescendants(newState, keys);
       }
     }
     if (!newChildrenData.length) return dataSource;
@@ -408,6 +432,7 @@ class TableTreeStore<T extends TableRowData = TableRowData> {
       };
       state.path = [state];
       this.treeDataMap.set(rowValue, state);
+      this.addDescendants(state, keys);
     }
     return newDataSource;
   }
@@ -460,6 +485,7 @@ class TableTreeStore<T extends TableRowData = TableRowData> {
       updateRowExpandLength(this.treeDataMap, state.parent.row, 1, 'insert', keys);
     }
     this.treeDataMap.set(newRowValue, newState);
+    this.addDescendants(newState, keys);
 
     // 更新 rowIndex 之后的下标
     updateRowIndex(this.treeDataMap, dataSource, {
