@@ -20,6 +20,9 @@ The supported language TDesign provided:
 | Russian               | `ru_RU` |
 | Italian               | `it_IT` |
 | Arabic                | `ar_KW` |
+| German                | `de_DE` |
+| Vietnamese            | `vi_VN` |
+| Portuguese (Brazil)   | `pt_BR` |
 | French                | `fr_FR` |
 | Turkish               | `tr_TR` |
 

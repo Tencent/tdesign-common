@@ -14,4 +14,4 @@ Impossibile = "Impossibile"
 Sistem = "Sistem"
 
 [files]
-extend-exclude = ["**/fr_FR.ts"]
+extend-exclude = ["**/fr_FR.ts", "**/de_DE.ts", "**/pt_BR.ts", "**/vi_VN.ts"]
