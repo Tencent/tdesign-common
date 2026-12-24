@@ -12,3 +12,6 @@ loosing = "loosing"
 Normale = "Normale"
 Impossibile = "Impossibile"
 Sistem = "Sistem"
+
+[files]
+extend-exclude = ["**/fr_FR.ts"]
