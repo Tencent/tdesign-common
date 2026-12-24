@@ -201,8 +201,9 @@ export function canInputNumber(number: string | undefined | null, largeNumber?: 
   if (number.match(/\s/g)) return false;
   // 只能出现一个点（.）
   if (number.match(/\./g)?.length > 1) return false;
-  // 只能出现一个e（e）
-  if (number.match(/e/g)?.length > 1) return false;
+  // 科学计数法只能有一个指数标记，指数部分不能有小数点
+  const exponentIndex = number.search(/e/i);
+  if (exponentIndex !== -1 && (number.match(/e/gi)?.length > 1 || number.includes('.', exponentIndex))) return false;
   // 只能出现一个负号（-）或 一个正号（+），并且在第一个位置；但允许 3e+10 这种形式
   const tmpNumber = number.slice(1);
   const tmpMatched = tmpNumber.match(/(\+|-)/g);
@@ -210,7 +211,7 @@ export function canInputNumber(number: string | undefined | null, largeNumber?: 
   // 允许输入数字字符
   const isNumber = (largeNumber && isInputNumber(number)) || !Number.isNaN(Number(number));
   if (!isNumber && !specialCode.includes(number.slice(-1))) return false;
-  if (/e/i.test(number) && (!/\de/i.test(number) || /e\./.test(number))) return false;
+  if (exponentIndex !== -1 && !/\de/i.test(number)) return false;
   return true;
 }
 
