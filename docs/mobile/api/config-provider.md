@@ -23,8 +23,8 @@ TDesign 支持国际化/多语言配置，目前支持的语言包括:
 | 德语             | `de_DE`  |
 | 越南语           | `vi_VN`  |
 | 葡萄牙语（巴西） | `pt_BR`  |
-| 法语     | `fr_FR`  |
-| 土耳其语 | `tr_TR`  |
+| 法语             | `fr_FR`  |
+| 土耳其语         | `tr_TR`  |
 
 如果你想贡献更多语言包，欢迎参考 [如何新增语言包](https://github.com/Tencent/tdesign-common/blob/develop/js/global-config/locale/CONTRIBUTING.md) 发起 PR。
 
