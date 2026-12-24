@@ -254,6 +254,7 @@ class TableTreeStore<T extends TableRowData = TableRowData> {
       }
 
       this.treeDataMap.delete(key);
+      this.removeDescendants(r.row as T, keys);
 
       // 更新 rowIndex 之后的下标
       updateRowIndex(this.treeDataMap, dataSource, {
@@ -265,6 +266,16 @@ class TableTreeStore<T extends TableRowData = TableRowData> {
       log.warn('EnhancedTable', 'Can not remove this node, which is not appeared.');
     }
     return dataSource;
+  }
+
+  /** 清空子孙节点在 treeDataMap 中的数据 */
+  removeDescendants(row: T, keys: KeysType) {
+    const children = get(row, keys.childrenKey);
+    if (!Array.isArray(children)) return;
+    children.forEach((item: T) => {
+      this.treeDataMap.delete(getUniqueRowValue(item, keys.rowKey));
+      this.removeDescendants(item, keys);
+    });
   }
 
   /**
@@ -285,6 +296,7 @@ class TableTreeStore<T extends TableRowData = TableRowData> {
       }
       r.expandChildrenLength = 0;
       r.expanded = false;
+      this.removeDescendants(r.row as T, keys);
       set(r.row, keys.childrenKey, undefined);
       this.treeDataMap.set(key, r);
       // 更新 rowIndex 之后的下标
