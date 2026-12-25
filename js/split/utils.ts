@@ -5,6 +5,64 @@ export interface SplitPanelSizeOption {
   max?: number;
 }
 
+export interface SplitPoint {
+  x: number;
+  y: number;
+}
+
+export interface SplitRect {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+export interface SplitDividerTarget {
+  vertical: boolean;
+  rect?: SplitRect | null;
+  sizes: number[];
+  splitSize?: number;
+  isDividerResizable?: (index: number) => boolean;
+}
+
+export interface SplitDragControllerOptions {
+  getElement: () => HTMLElement | null;
+  getVertical: () => boolean;
+  getLazy: () => boolean;
+  getSplitSize: () => number;
+  getSizes: () => number[];
+  getPreviewSizes: () => number[];
+  setSizes: (sizes: number[]) => void;
+  setPreviewSizes: (sizes: number[]) => void;
+  getResizedSizes: (index: number, offset: number, sourceSizes: number[]) => number[];
+  isDividerResizable: (index: number) => boolean;
+  onResizeStart?: (sizes: number[]) => void;
+  onResize?: (sizes: number[]) => void;
+  onResizeEnd?: (sizes: number[]) => void;
+  onDraggingChange?: (index: number) => void;
+  setLinkedHighlight: (index: number, highlighted: boolean) => void;
+}
+
+export interface SplitDragController {
+  element: HTMLElement | null;
+  vertical: boolean;
+  splitSize: number;
+  sizes: number[];
+  isDividerResizable: (index: number) => boolean;
+  setLinkedHighlight: (index: number, highlighted: boolean) => void;
+  start: (index: number, point: SplitPoint) => boolean;
+  move: (point: SplitPoint) => void;
+  end: () => void;
+  isLinked: () => boolean;
+  hover: (index: number, point: SplitPoint) => boolean;
+  leave: (index: number) => void;
+  clear: () => void;
+  isDragging: () => boolean;
+  getDraggingIndex: () => number;
+  syncAfterResize: () => void;
+  resizeByKeyboard: (index: number, key: string) => boolean;
+}
+
 export interface SplitPanelBounds {
   min: number;
   max: number;
@@ -17,9 +75,262 @@ export interface SplitPanelConfig {
   resizable?: boolean;
 }
 
+export const getSplitClientPoint = (event: MouseEvent | TouchEvent): SplitPoint => {
+  const touchEvent = event as TouchEvent;
+  const point = touchEvent.touches?.[0] || touchEvent.changedTouches?.[0] || (event as MouseEvent);
+  return { x: point?.clientX ?? 0, y: point?.clientY ?? 0 };
+};
+
 export const getSplitEventPoint = (event: MouseEvent | TouchEvent, vertical: boolean) => {
-  const point = 'touches' in event ? event.touches[0] || event.changedTouches[0] : event;
-  return vertical ? (point?.clientY ?? 0) : (point?.clientX ?? 0);
+  const point = getSplitClientPoint(event);
+  return vertical ? point.y : point.x;
+};
+
+export const getSplitDividerCoordinate = (
+  rect: SplitRect | null | undefined,
+  sizes: number[],
+  index: number,
+  vertical: boolean
+): number | undefined => {
+  if (!rect || index < 0 || index >= sizes.length - 1) return undefined;
+  const offset = sizes.slice(0, index + 1).reduce((sum, size) => sum + size, 0);
+  return (vertical ? rect.top : rect.left) + offset;
+};
+
+export const findSplitLinkedDividerIndex = (
+  point: SplitPoint,
+  primaryVertical: boolean,
+  primarySplitSize: number,
+  target: SplitDividerTarget
+): number | undefined => {
+  if (target.vertical === primaryVertical) return undefined;
+  const { rect } = target;
+  if (!rect) return undefined;
+  const tolerance = Math.max(primarySplitSize, target.splitSize ?? 0) / 2;
+  if (
+    point.x < rect.left - tolerance ||
+    point.x > rect.right + tolerance ||
+    point.y < rect.top - tolerance ||
+    point.y > rect.bottom + tolerance
+  ) {
+    return undefined;
+  }
+  const normalCoordinate = primaryVertical ? point.x : point.y;
+  for (let index = 0; index < target.sizes.length - 1; index += 1) {
+    if (target.isDividerResizable && !target.isDividerResizable(index)) continue;
+    const coordinate = getSplitDividerCoordinate(rect, target.sizes, index, target.vertical);
+    if (coordinate !== undefined && Math.abs(normalCoordinate - coordinate) <= tolerance) return index;
+  }
+  return undefined;
+};
+
+const splitDragControllers = new Set<SplitDragController>();
+
+const linkedDragHandlers = new WeakMap<
+  SplitDragController,
+  {
+    startLinked: (index: number, point: SplitPoint) => boolean;
+    moveLinked: (point: SplitPoint) => void;
+    endLinked: () => void;
+  }
+>();
+
+export const registerSplitDragInstance = (controller: SplitDragController) => {
+  splitDragControllers.add(controller);
+  return () => {
+    splitDragControllers.delete(controller);
+  };
+};
+
+const getRelatedSplitDragControllers = (owner: SplitDragController) => {
+  const ownerElement = owner.element;
+  if (!ownerElement) return [];
+  const related: SplitDragController[] = [];
+  splitDragControllers.forEach((controller) => {
+    if (controller === owner || !controller.element) return;
+    if (ownerElement.contains(controller.element) || controller.element.contains(ownerElement))
+      related.push(controller);
+  });
+  return related;
+};
+
+interface SplitLinkedTarget {
+  controller: SplitDragController;
+  index: number;
+}
+
+const findSplitLinkedTargets = (point: SplitPoint, owner: SplitDragController): SplitLinkedTarget[] => {
+  const targets: SplitLinkedTarget[] = [];
+  getRelatedSplitDragControllers(owner).forEach((controller) => {
+    const index = findSplitLinkedDividerIndex(point, owner.vertical, owner.splitSize, {
+      vertical: controller.vertical,
+      rect: controller.element?.getBoundingClientRect(),
+      sizes: controller.sizes,
+      splitSize: controller.splitSize,
+      isDividerResizable: controller.isDividerResizable,
+    });
+    if (index !== undefined) targets.push({ controller, index });
+  });
+  return targets;
+};
+
+export const createSplitDragController = (options: SplitDragControllerOptions): SplitDragController => {
+  let draggingIndex = -1;
+  let dragStartPoint = 0;
+  let dragLastPoint = 0;
+  let dragStartSizes: number[] = [];
+  let linkedTargets: SplitLinkedTarget[] = [];
+  let hoverTargets: SplitLinkedTarget[] = [];
+  let ownerHoverIndex = -1;
+  let ownerDragIndex = -1;
+
+  const getAxisPoint = (point: SplitPoint) => (options.getVertical() ? point.y : point.x);
+
+  const beginDragging = (index: number, point: SplitPoint) => {
+    if (!options.isDividerResizable(index) || draggingIndex >= 0) return false;
+    const currentSizes = [...options.getSizes()];
+    draggingIndex = index;
+    options.onDraggingChange?.(index);
+    dragStartPoint = getAxisPoint(point);
+    dragLastPoint = dragStartPoint;
+    dragStartSizes = [...currentSizes];
+    options.setPreviewSizes([...currentSizes]);
+    options.onResizeStart?.([...currentSizes]);
+    return true;
+  };
+
+  const moveDragging = (point: SplitPoint) => {
+    if (draggingIndex < 0) return;
+    dragLastPoint = getAxisPoint(point);
+    const offset = dragLastPoint - dragStartPoint;
+    const nextSizes = options.getResizedSizes(draggingIndex, offset, dragStartSizes);
+    if (options.getLazy()) options.setPreviewSizes(nextSizes);
+    else options.setSizes(nextSizes);
+    options.onResize?.([...nextSizes]);
+  };
+
+  const finishDragging = () => {
+    if (draggingIndex < 0) return;
+    const lazy = options.getLazy();
+    const finalSizes = lazy ? [...options.getPreviewSizes()] : [...options.getSizes()];
+    if (lazy) options.setSizes([...finalSizes]);
+    draggingIndex = -1;
+    options.onDraggingChange?.(-1);
+    options.setPreviewSizes([]);
+    options.onResizeEnd?.([...finalSizes]);
+  };
+
+  const setTargetsHighlight = (targets: SplitLinkedTarget[], highlighted: boolean) => {
+    targets.forEach(({ controller, index }) => controller.setLinkedHighlight(index, highlighted));
+  };
+
+  const clearHover = () => {
+    if (ownerHoverIndex >= 0) {
+      options.setLinkedHighlight(ownerHoverIndex, false);
+      ownerHoverIndex = -1;
+    }
+    setTargetsHighlight(hoverTargets, false);
+    hoverTargets = [];
+  };
+
+  const clearDrag = () => {
+    const targets = linkedTargets;
+    linkedTargets = [];
+    if (ownerDragIndex >= 0) {
+      options.setLinkedHighlight(ownerDragIndex, false);
+      ownerDragIndex = -1;
+    }
+    setTargetsHighlight(targets, false);
+    return targets;
+  };
+
+  const controller: SplitDragController = {
+    get element() {
+      return options.getElement();
+    },
+    get vertical() {
+      return options.getVertical();
+    },
+    get splitSize() {
+      return options.getSplitSize();
+    },
+    get sizes() {
+      return options.getSizes();
+    },
+    isDividerResizable: options.isDividerResizable,
+    setLinkedHighlight: options.setLinkedHighlight,
+    start(index: number, point: SplitPoint) {
+      clearHover();
+      clearDrag();
+      if (!beginDragging(index, point)) return false;
+      findSplitLinkedTargets(point, controller).forEach(({ controller: target, index: targetIndex }) => {
+        if (linkedDragHandlers.get(target)?.startLinked(targetIndex, point)) {
+          linkedTargets.push({ controller: target, index: targetIndex });
+        }
+      });
+      if (linkedTargets.length) {
+        ownerDragIndex = index;
+        options.setLinkedHighlight(index, true);
+        setTargetsHighlight(linkedTargets, true);
+      }
+      return true;
+    },
+    move(point: SplitPoint) {
+      moveDragging(point);
+      linkedTargets.forEach(({ controller: target }) => linkedDragHandlers.get(target)?.moveLinked(point));
+    },
+    end() {
+      const targets = clearDrag();
+      targets.forEach(({ controller: target }) => linkedDragHandlers.get(target)?.endLinked());
+      finishDragging();
+    },
+    isLinked: () => linkedTargets.length > 0,
+    hover(index: number, point: SplitPoint) {
+      clearHover();
+      const targets = findSplitLinkedTargets(point, controller);
+      if (!targets.length) return false;
+      ownerHoverIndex = index;
+      options.setLinkedHighlight(index, true);
+      hoverTargets = targets;
+      setTargetsHighlight(targets, true);
+      return true;
+    },
+    leave(index: number) {
+      if (ownerHoverIndex === index) clearHover();
+    },
+    clear() {
+      clearHover();
+      clearDrag();
+    },
+    isDragging: () => draggingIndex >= 0,
+    getDraggingIndex: () => draggingIndex,
+    syncAfterResize() {
+      if (draggingIndex < 0) return;
+      const sourceSizes = options.getLazy() ? options.getPreviewSizes() : options.getSizes();
+      dragStartSizes = [...sourceSizes];
+      dragStartPoint = dragLastPoint;
+    },
+    resizeByKeyboard(index: number, key: string) {
+      const vertical = options.getVertical();
+      const decreaseKey = vertical ? 'ArrowUp' : 'ArrowLeft';
+      const increaseKey = vertical ? 'ArrowDown' : 'ArrowRight';
+      if (![decreaseKey, increaseKey].includes(key) || !options.isDividerResizable(index)) return false;
+      const offset = key === increaseKey ? 10 : -10;
+      const currentSizes = [...options.getSizes()];
+      options.onResizeStart?.([...currentSizes]);
+      const nextSizes = options.getResizedSizes(index, offset, currentSizes);
+      options.setSizes(nextSizes);
+      options.onResize?.([...nextSizes]);
+      options.onResizeEnd?.([...nextSizes]);
+      return true;
+    },
+  };
+  linkedDragHandlers.set(controller, {
+    startLinked: beginDragging,
+    moveLinked: moveDragging,
+    endLinked: finishDragging,
+  });
+  return controller;
 };
 
 export const getSplitContainerSize = (container: HTMLElement | null | undefined, vertical: boolean) => {

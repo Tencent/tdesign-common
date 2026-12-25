@@ -18,6 +18,12 @@ Split supports both horizontal and vertical panel arrangements.
 
 {{ direction }}
 
+### Nested Split
+
+Nest `Split` and `SplitPanel` to build multi-region layouts. Drag at the junction of horizontal and vertical dividers to resize both directions at the same time.
+
+{{ nested }}
+
 ### Size Constraints
 
 Use `defaultSize` to define initial sizes, and use `min`, `max`, and `resizable` to control resizing constraints.
