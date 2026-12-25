@@ -41,10 +41,3 @@ export type ClassValue = ClassArray | ClassDictionary | string | number | bigint
 export function cx(...classes: (ClassValue | ClassValue[])[]): string {
   return classes.flat().filter(Boolean).join(' ');
 }
-
-/**
- * Checks whether a value is a string.
- */
-export function isString(value: unknown): value is string {
-  return typeof value === 'string';
-}

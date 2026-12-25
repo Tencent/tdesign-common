@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cx, isString } from './cssUtils';
+import { cx } from './cssUtils';
 
 describe('cx', () => {
   it('joins strings, numbers and skips falsy values', () => {
@@ -14,21 +14,5 @@ describe('cx', () => {
   it('returns an empty string when nothing is truthy', () => {
     expect(cx()).toBe('');
     expect(cx(null, undefined, false, '')).toBe('');
-  });
-});
-
-describe('isString', () => {
-  it('returns true for strings', () => {
-    expect(isString('')).toBe(true);
-    expect(isString('abc')).toBe(true);
-  });
-
-  it('returns false for non-strings', () => {
-    expect(isString(1)).toBe(false);
-    expect(isString(null)).toBe(false);
-    expect(isString(undefined)).toBe(false);
-    expect(isString({})).toBe(false);
-    expect(isString(['a'])).toBe(false);
-    expect(isString(false)).toBe(false);
   });
 });
