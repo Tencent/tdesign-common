@@ -104,7 +104,7 @@ export const findSplitLinkedDividerIndex = (
   target: SplitDividerTarget
 ): number | undefined => {
   if (target.vertical === primaryVertical) return undefined;
-  const rect = target.rect;
+  const { rect } = target;
   if (!rect) return undefined;
   const tolerance = Math.max(primarySplitSize, target.splitSize ?? 0) / 2;
   if (
