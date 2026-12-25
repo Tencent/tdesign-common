@@ -1,7 +1,10 @@
-import { get, isBoolean, isFunction, isNil, isNull, isNumber, uniqueId } from 'lodash-es';
 import log from '../log';
+import { uniqueId } from '../utils/helper';
+import { isBoolean, isFunction, isNull, isNumber } from '../utils/is';
+import { get } from '../utils/object';
 import { createNodeModel } from './tree-node-model';
 import { TreeStore } from './tree-store';
+
 import type {
   TreeNodeState,
   TreeNodeValue,
@@ -174,7 +177,7 @@ export class TreeNode {
 
     // 设置 value
     // 没有 value 的时候，value 默认使用自动生成的 唯一 id
-    this.value = isNil(get(data, propValue)) ? this[privateKey] : get(data, propValue);
+    this.value = get(data, propValue) ?? this[privateKey];
     const { nodeMap, privateMap } = tree;
     if (nodeMap.get(this.value)) {
       log.warn('Tree', `Dulplicate value: ${this.value}`);

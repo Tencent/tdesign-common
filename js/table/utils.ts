@@ -1,4 +1,5 @@
-import { isFunction, isNumber, get } from 'lodash-es';
+import { isFunction, isNumber } from '../utils/is';
+import { get } from '../utils/object';
 import { BaseTableCol } from './types';
 
 export function filterDataByIds(

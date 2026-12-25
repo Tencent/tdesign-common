@@ -1,8 +1,8 @@
-import { isFunction } from 'lodash-es';
 /* eslint-disable no-param-reassign */
 import log from '../log/log';
-import { UploadFile, XhrOptions } from './types';
+import { isFunction } from '../utils/is';
 import { getCurrentDate } from './utils';
+import { UploadFile, XhrOptions } from './types';
 
 export default function xhr({
   method = 'POST',

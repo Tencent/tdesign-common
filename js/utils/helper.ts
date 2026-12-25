@@ -1,9 +1,55 @@
-import { isArray, isNull, isNumber, isString, isUndefined } from 'lodash-es';
+import { isArray, isNull, isNumber, isString, isUndefined } from './is';
+import { castPath, get, set } from './object';
 
-export function omit(obj: Record<string, any>, fields: string[]) {
-  const shallowCopy = {
-    ...obj,
-  };
+let idCounter = 0;
+
+export function uniqueId(prefix = ''): string {
+  idCounter += 1;
+  return `${prefix}${idCounter}`;
+}
+
+/** 沿原型链检查路径是否存在。 */
+function hasIn(obj: any, path: string | number | (string | number)[]): boolean {
+  if (obj == null) return false;
+  const keys = castPath(path, obj);
+  let current = obj;
+  for (let i = 0; i < keys.length; i++) {
+    if (current == null || !(keys[i] in Object(current))) return false;
+    current = current[keys[i]];
+  }
+  return true;
+}
+
+/** 支持属性路径，且沿原型链判断存在性。 */
+export function pick<T extends object, K extends keyof T>(obj: T, fields: readonly K[]): Pick<T, K> {
+  const result = {} as Pick<T, K>;
+  if (obj == null) return result;
+  fields.forEach((key) => {
+    const path = key as unknown as string | number | (string | number)[];
+    if (!hasIn(obj, path)) return;
+    const value = get(obj, path);
+    set(result, castPath(path, obj), value);
+  });
+  return result;
+}
+
+export function omit(obj: Record<PropertyKey, any>, fields: readonly PropertyKey[]) {
+  // 拷贝自身及继承的可枚举属性，再删除指定字段
+  const shallowCopy: Record<PropertyKey, any> = {};
+  if (obj != null) {
+    // eslint-disable-next-line guard-for-in, no-restricted-syntax
+    for (const key in obj) {
+      shallowCopy[key] = obj[key];
+    }
+    // for...in 不会枚举 Symbol 属性。
+    if (typeof Object.getOwnPropertySymbols === 'function') {
+      for (let source = obj; source != null; source = Object.getPrototypeOf(source)) {
+        Object.getOwnPropertySymbols(source).forEach((key) => {
+          if (Object.prototype.propertyIsEnumerable.call(source, key)) shallowCopy[key] = obj[key];
+        });
+      }
+    }
+  }
   for (let i = 0; i < fields.length; i++) {
     const key = fields[i];
     delete shallowCopy[key];

@@ -75,6 +75,12 @@ describe('tree:init', () => {
   });
 
   describe('treeStore:keys', () => {
+    it('嵌套字段中的 0 是有效节点值', () => {
+      const tree = new TreeStore({ keys: { value: 'meta.id', label: 'names[0]' } });
+      tree.append([{ meta: { id: 0 }, names: ['root'] }]);
+      expect(tree.getNode(0).getModel().label).toBe('root');
+    });
+
     it('可配置节点属性读取位置', async () => {
       const tree = new TreeStore({
         keys: {
