@@ -6,4 +6,9 @@ colum = "colum"
 loosing = "loosing"
 
 [files]
-extend-exclude = ["**/locale/*.ts", "!**/locale/en_US.ts"]
+extend-exclude = [
+    "js/global-config/locale/*.ts",
+    "js/global-config/mobile/locale/*.ts",
+    "!js/global-config/locale/en_US.ts",
+    "!js/global-config/mobile/locale/en_US.ts"
+]
