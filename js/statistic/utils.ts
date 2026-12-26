@@ -15,6 +15,11 @@ export function getFormatValue(value: number | undefined | string, decimalPlaces
     maximumFractionDigits: decimalPlaces ?? 20,
     useGrouping: !!separator,
   };
-  // replace的替换的方案仅能应对大部分地区
-  return value.toLocaleString(undefined, options).replace(/,|，/g, separator);
+  if (typeof value !== 'number') return value.toLocaleString().replace(/,|，/g, separator);
+
+  // 分组符和小数点都可能是逗号，按格式化结果的字段类型替换分组符。
+  return Intl.NumberFormat(undefined, options)
+    .formatToParts(value)
+    .map((part) => (part.type === 'group' ? separator : part.value))
+    .join('');
 }
