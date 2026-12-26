@@ -139,18 +139,20 @@ function compareLargeDecimalNumber(num1: string, num2: string) {
  * 0.2e3 => 200
  */
 export function formatENumber(num: string): string {
-  const [num1, num2] = num.split('e');
-  if (!num2) return num;
-  const [integer, initDecimal = ''] = num.split('.');
-  const zeroCount = Number(num2);
-  const [decimal] = initDecimal.split('e');
-  if (zeroCount > decimal.length) {
-    const multipleZero = fillZero(zeroCount - decimal.length);
-    return num1.replace(/(^0+|\.)/g, '') + multipleZero;
-  }
-  const n1 = integer.replace(/^0+/, '') + decimal.slice(0, zeroCount);
-  const d2 = decimal.slice(zeroCount);
-  return d2 ? [n1, d2].join('.') : n1;
+  const match = /^([+-]?)(\d*)(?:\.(\d*))?[eE]([+-]?\d+)$/.exec(num);
+  if (!match || (!match[2] && !match[3])) return num;
+  const [, sign, integer, fraction = '', exponent] = match;
+  const digits = integer + fraction;
+  if (!/[1-9]/.test(digits)) return '0';
+  // 只转换指数，避免将有效数字转成浮点数时丢失精度。
+  const point = integer.length + Number(exponent);
+  const prefix = sign === '-' ? '-' : '';
+  // 避免短输入触发超大字符串分配，超长结果保留原始写法。
+  if (Math.max(-point, point - digits.length) > 100000) return num;
+  if (point <= 0) return `${prefix}0.${'0'.repeat(-point)}${digits}`;
+  const whole = removeInvalidZero(digits.slice(0, point));
+  if (point >= digits.length) return prefix + whole + '0'.repeat(point - digits.length);
+  return `${prefix + whole}.${digits.slice(point)}`;
 }
 
 /**
