@@ -135,6 +135,11 @@ describe('canInputNumber', () => {
     expect(canInputNumber('1.2E.')).toBe(false);
   });
 
+  it.each(['1E.', '1e2.', '1E-2.', '1e2E', '1E2e', '1E2E', '1e2e'])('rejects invalid exponent input %s', (value) => {
+    expect(canInputNumber(value)).toBe(false);
+    expect(canInputNumber(value, true)).toBe(false);
+  });
+
   it('normal number: number letters are allowed', () => {
     expect(canInputNumber('-')).toBe(true);
     expect(canInputNumber('1.3e')).toBe(true);
