@@ -6,9 +6,8 @@
 
 **通用解析方法放 common，各组件库处理自身文档差异，将解析结果交给 common 编排落盘。**
 
-- **common（本插件）**：提供通用的解析方法与编排能力 —— `parseFrontmatter`、`splitTitle`、`cleanSiteHtml` 等
-  通用解析工具，以及 `renderComponentMarkdown` / `renderLlmsTxt` / `renderLlmsFullTxt` 渲染函数和 `generateLlmsDocs` 编排器。
-  还提供 `createComponentDocParser` 默认解析管道，供各组件库一键构建自己的解析器。
+- **common（本插件）**：对外提供 `generateLlmsDocs` 编排器与 `createComponentDocParser` 默认解析管道，
+  并内置 frontmatter 解析、demo 占位符替换与章节移除、正文清理、Markdown 渲染等实现。
 - **各组件库**：通过 `parseComponentDoc` 注入自身的组件文档解析器。负责文档读取、frontmatter 字段差异、
   站点 HTML 清理、demo 源码读取，最终返回统一的 `ComponentDoc` 交给 common。
 
@@ -26,7 +25,7 @@ const parseComponentDoc = createComponentDocParser({
   readComponentDoc: async (componentDir, slug) => readFile(`${componentDir}/README.md`, 'utf-8'),
   // demo 源码解析器：各组件库按自身示例组织方式实现
   readDemoCode: (componentDir, demoName) => '<读取 demo 源码块>',
-  // 可选：站点差异覆盖（小程序用默认 cleanSiteHtml；其余仓库传自定义 transformers 或空数组）
+  // 可选：站点差异覆盖（不传则使用小程序默认 HTML 清理；其余仓库传自定义 transformers 或空数组）
   transformers: [],
   componentMap,
 });
@@ -69,32 +68,26 @@ await generateLlmsDocs({
 
 - `readComponentDoc`（必传）：组件文档读取器，返回文档原文（含 frontmatter），无文档时返回 null
 - `readDemoCode`（必传）：demo 源码解析器，替换 `{{ demo }}` 占位符
-- `isDemoSlot`：判断 demo 占位符，默认匹配组件目录下的 `_example/<demoName>` 目录
-- `transformers`：正文清理变压器（按序执行），默认使用内置 `cleanSiteHtml`（小程序站点清理）；其余仓库传空数组或自定义。
+- `isDemoSlot`：判断 demo 占位符，默认匹配组件目录下的 `_example/<demoName>` 目录；无对应 demo 的章节会被整节移除，不注入生成的文档
+- `transformers`：正文清理变压器（按序执行），不传时使用内置的小程序站点 HTML 清理；其余仓库传空数组或自定义。
   签名：`(body, ctx?: { slug; componentDir }) => string`，`ctx` 提供当前组件上下文，便于变压器按组件差异化处理。
 - `titleKey` / `descriptionKey` / `splineKey`：frontmatter 字段名，默认 `title` / `description` / `spline`
 - `componentMap`：组件清单映射，用于推导组件的导出组件名
 - `parseTitle`：标题解析函数，默认 `splitTitle`
 
-## 通用解析工具（common 导出，供各组件库复用）
+## 通用解析工具
 
-- `parseFrontmatter(raw)`：解析 Markdown frontmatter，返回 `{ data, content }`
-- `splitTitle(title)`：拆分 `'Button 按钮' -> { title, subtitle }`；纯中文标题整体作为 title 不误拆
-- `cleanSiteHtml(body)`：清理小程序站点专用 HTML
+仅导出外部组件库实际需要的 API，其余解析与渲染函数均为内部实现，不对外暴露：
+
+- `generateLlmsDocs`（默认导出）：编排生成 `<outputDir>/components/<slug>.md`、`llms.txt` 与 `llms-full.txt`
+- `createComponentDocParser(options)`：组装默认文档解析管道，返回 `ParseComponentDoc`
 - `stripSiteBlocks(body)`：通用站点装饰块移除器（移除设计图块 `<div class="legend">` 等），供各仓库兜底使用
 - `convertTdCodeBlock(body)`：把 `<td-code-block>` + `<pre>` 转成 ` ```dart ` 代码块（flutter 等文档内嵌代码块场景）
 - `stripCoverageBadges(body)`：移除 `<span class="coverages-badge">` 装饰徽章块
-- `demoteHeadings(body)`：将正文中的 ATX 标题统一降一级（跳过代码围栏），用于聚合文件层级调整
-- `renderComponentMarkdown(doc)`：渲染单篇组件文档 Markdown（frontmatter + 正文，用于 `components/<slug>.md`）
-- `renderComponentSection(doc)`：渲染 llms-full.txt 中的组件片段（`## 标题` + 描述引用 + 正文降一级，不含 frontmatter）
-- `resolveDocUrl(slug, siteBaseUrl?)`：拼接组件文档链接（有基址输出绝对 URL，否则相对链接）
-- `renderLlmsTxt(docs, siteTitle, siteDescription, splineLabels, splineOrder?)`：渲染 llms.txt 索引
-- `renderLlmsFullTxt(docs, siteTitle, siteDescription, splineLabels, splineOrder?)`：渲染 llms-full.txt（聚合全部组件文档全文，层级为分组 `#` / 组件 `##` / 组件内标题 `###` 起）
-- `getComponentMap(platform)` / `SPLINE_ORDER` / `SPLINE_LABELS`：内置组件清单与 spline 分组配置
 
 ## 各仓库适配指南
 
-各组件库在自己仓库的站点 `vite` 插件里构造 `parseComponentDoc`，并可复用 common 导出的通用工具。
+各组件库在自己仓库的站点 `vite` 插件里调用 `createComponentDocParser` 构造 `parseComponentDoc`，并可按需复用 common 导出的 `transformers` 工具。
 
 ### 小程序 miniprogram（已落地）
 

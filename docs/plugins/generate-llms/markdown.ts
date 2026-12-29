@@ -39,7 +39,7 @@ export function parseFrontmatter(raw: string): FrontmatterResult {
  * 移除站点专用说明块：渲染框架支持情况 / 版本提示 / Tips blockquote / 预览链接。
  * 通过 tag 计数处理嵌套元素，从而整块移除。
  */
-export function removeSiteBlocks(body: string): string {
+function removeSiteBlocks(body: string): string {
   const blockTags = ['div', 'blockquote'];
   let result = body;
 
@@ -92,7 +92,7 @@ export function removeSiteBlocks(body: string): string {
 /**
  * 将站点专用的「在开发者工具中预览效果」链接转换为 Markdown 链接。
  */
-export function convertPreviewLink(body: string): string {
+function convertPreviewLink(body: string): string {
   return body.replace(
     /<a\s+href="(https:\/\/developers\.weixin\.qq\.com\/s\/[^"]+)"[^>]*>[^<]*<\/a>/g,
     (_m, url: string) => `> [在微信开发者工具中预览效果](${url})`
@@ -102,7 +102,7 @@ export function convertPreviewLink(body: string): string {
 /**
  * 将站点专用的 Tips blockquote（小程序调试提示）转换为 Markdown 引用块。
  */
-export function convertTipsBlock(body: string): string {
+function convertTipsBlock(body: string): string {
   return body.replace(/<blockquote\b[^>]*>\s*<p>([\s\S]*?)<\/p>\s*<\/blockquote>/g, (_m, text: string) =>
     text
       .split(/<br\s*\/?>|\n/)
@@ -144,7 +144,7 @@ function extractChildDivBlocks(html: string): string[] {
 /**
  * 将站点顶部的说明块（版本上线提示 / 渲染框架支持情况）转换为 Markdown 引用块。
  */
-export function convertHeaderNoticeBlocks(body: string): string {
+function convertHeaderNoticeBlocks(body: string): string {
   const openRe = /<div\s+style="background:\s*#(?:ecf2fe|d9e1ff)[^"]*"[^>]*>/g;
   let result = body;
   let match = openRe.exec(result);
