@@ -121,4 +121,25 @@ describe('largeNumberSubtract', () => {
   it('-0.222222222 - (-0.000000001)', () => {
     expect(largeNumberSubtract('-0.222222222', '-0.000000001')).toBe(String(-0.222222221));
   });
+
+  it.each([
+    ['5.5', '1.9', '3.6'],
+    ['7.2', '0.9', '6.3'],
+    ['3.20', '1.4', '1.8'],
+    ['3.00', '0.9', '2.1'],
+    ['1.9', '5.5', '-3.6'],
+    ['-5.5', '-1.9', '-3.6'],
+    ['9007199254740993.5', '0.9', '9007199254740992.6'],
+  ])('%s - %s borrows from the integer part', (num1, num2, expected) => {
+    expect(largeNumberSubtract(num1, num2)).toBe(expected);
+  });
+
+  it.each([
+    ['6.00', '0', '6'],
+    ['0', '0.00', '0'],
+    ['1.50', '1.5', '0'],
+    ['6.50', '0.5', '6'],
+  ])('%s - %s ignores trailing zeros', (num1, num2, expected) => {
+    expect(largeNumberSubtract(num1, num2)).toBe(expected);
+  });
 });

@@ -104,4 +104,12 @@ describe('largeNumberAdd', () => {
   it('41241234.111 + (-56252345.999)', () => {
     expect(largeNumberAdd('41241234.111', '-56252345.999')).toBe(String(-15011111.888));
   });
+
+  it.each([
+    ['5.7', '-0.9', '4.8'],
+    ['-1.9', '4.2', '2.3'],
+    ['6.00', '-3', '3'],
+  ])('%s + %s with different signs', (num1, num2, expected) => {
+    expect(largeNumberAdd(num1, num2)).toBe(expected);
+  });
 });

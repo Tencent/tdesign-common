@@ -203,26 +203,19 @@ export function compareNumber(num1: string | number, num2: string | number, larg
  * 大数减法，仅支持整数
  * @param num1 被减数
  * @param num2 减数
- * @param decimal 是否为小数位相减
  */
-export function largeIntegerNumberSubtract(
-  num1: string,
-  num2: string,
-  p?: { decimal?: boolean; stayZero?: boolean; filledZero?: boolean }
-): string {
+export function largeIntegerNumberSubtract(num1: string, num2: string): string {
   if (num1 === num2) return '0';
-  const { decimal, stayZero, filledZero } = p || {};
-  const number1 = filledZero ? num1 : removeInvalidZero(num1, decimal);
-  const number2 = filledZero ? num2 : removeInvalidZero(num2, decimal);
+  const number1 = removeInvalidZero(num1);
+  const number2 = removeInvalidZero(num2);
   const isFirstLarger = compareLargeIntegerNumber(number1, number2) > 0;
   const maxNumber = isFirstLarger ? number1 : number2;
   const minNumber = isFirstLarger ? number2 : number1;
   const newNumber: string[] = [];
   // step 存储借位信息
   const step = [];
-  const diff = decimal ? 0 : maxNumber.length - minNumber.length;
-  const len = decimal ? minNumber.length : maxNumber.length;
-  for (let i = len - 1; i >= 0; i--) {
+  const diff = maxNumber.length - minNumber.length;
+  for (let i = maxNumber.length - 1; i >= 0; i--) {
     const minIndex = i - diff;
     // 第一个数，减第二个数，减借位
     let count = Number(maxNumber[i]) - (Number(minNumber[minIndex]) || 0) - (step[i] || 0);
@@ -232,60 +225,31 @@ export function largeIntegerNumberSubtract(
     }
     newNumber.unshift(String(count));
   }
-  if (decimal) {
-    return newNumber.concat(maxNumber.slice(len, maxNumber.length)).join('');
-  }
-  let finalNumber = newNumber.join('');
-  if (!stayZero) {
-    finalNumber = finalNumber.replace(/^0+/, '');
-  }
-  return removeInvalidZero(isFirstLarger ? finalNumber : `-${finalNumber}`, decimal);
+  const finalNumber = newNumber.join('').replace(/^0+/, '');
+  return removeInvalidZero(isFirstLarger ? finalNumber : `-${finalNumber}`);
 }
 
 /**
  * 大数减法，支持整数和小数（无精度问题）
  * @param num1 被减数
  * @param num2 减数
- * @param decimal 是否为小数位相减
  */
 export function largePositiveNumberSubtract(num1: string, num2: string): string {
-  if (num1 === num2) return '0';
-  const isFirstLarger = compareNumber(num1, num2, true) > 0;
-  const maxNumber = isFirstLarger ? num1 : num2;
-  const minNumber = isFirstLarger ? num2 : num1;
-  // 整数部分和小数部分分开处理
-  const [intNumber1, decimalNumber1 = '0'] = maxNumber.split('.');
-  const [intNumber2, decimalNumber2 = '0'] = minNumber.split('.');
-  let integerNumber = largeIntegerNumberSubtract(intNumber1, intNumber2);
-  // 如果不存在小数，则直接返回整数相加结果
-  if (decimalNumber1 === '0' && decimalNumber2 === '0') {
-    return isFirstLarger ? integerNumber : `-${integerNumber}`;
-  }
-  // 小数点相减
-  let decimalNumber = '';
-  let addOneNumber = decimalNumber1;
-  const isNumber1Short = decimalNumber1.length < decimalNumber2.length;
-  // 第一个数字的小数位数比第二个少，需补足 0
-  if (isNumber1Short) {
-    addOneNumber = `${decimalNumber1}${fillZero(decimalNumber2.length - decimalNumber1.length)}`;
-  }
-  // 第一个小数位是否更大，不需要借位
-  if (compareLargeDecimalNumber(addOneNumber, decimalNumber2) >= 0) {
-    decimalNumber = largeIntegerNumberSubtract(addOneNumber, decimalNumber2, {
-      decimal: true,
-      stayZero: true,
-      filledZero: true,
-    });
-  } else {
-    if (isNumber1Short || decimalNumber1 === '0') {
-      decimalNumber = largeIntegerNumberSubtract(`1${addOneNumber}`, decimalNumber2, { stayZero: true });
-      decimalNumber = fillZero(decimalNumber2.length - decimalNumber.length) + decimalNumber;
-    } else {
-      decimalNumber = largeIntegerNumberSubtract(decimalNumber1, decimalNumber2, { decimal: true });
-    }
-    integerNumber = largeIntegerNumberSubtract(integerNumber, '1');
-  }
-  const finalNumber = decimalNumber ? [integerNumber, decimalNumber].join('.') : integerNumber;
+  const compareResult = compareNumber(num1, num2, true);
+  if (compareResult === 0) return '0';
+  const isFirstLarger = compareResult > 0;
+  const [intNumber1, decimalNumber1 = ''] = (isFirstLarger ? num1 : num2).split('.');
+  const [intNumber2, decimalNumber2 = ''] = (isFirstLarger ? num2 : num1).split('.');
+  // 小数位补足到相同长度后去掉小数点，按整数相减，借位由整数减法统一处理
+  const places = Math.max(decimalNumber1.length, decimalNumber2.length);
+  const integerResult = largeIntegerNumberSubtract(
+    intNumber1 + decimalNumber1.padEnd(places, '0'),
+    intNumber2 + decimalNumber2.padEnd(places, '0')
+  ).padStart(places + 1, '0');
+  // 还原小数点，并去除小数末尾的无效 0
+  const splitIndex = integerResult.length - places;
+  const decimalNumber = integerResult.slice(splitIndex).replace(/0+$/, '');
+  const finalNumber = [integerResult.slice(0, splitIndex), decimalNumber].filter((v: string) => v).join('.');
   return isFirstLarger ? finalNumber : `-${finalNumber}`;
 }
 
