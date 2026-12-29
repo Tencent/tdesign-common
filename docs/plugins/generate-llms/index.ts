@@ -3,8 +3,9 @@
 import { promises, statSync } from 'fs';
 import path from 'path';
 
-import { parseFrontmatter, splitTitle, cleanSiteHtml, demoteHeadings } from './markdown';
 import { SPLINE_LABELS, SPLINE_ORDER, getComponentMap } from './libs';
+import { cleanSiteHtml, demoteHeadings, parseFrontmatter, splitTitle } from './markdown';
+
 import type {
   ComponentDoc,
   ComponentDocParserOptions,
@@ -18,26 +19,16 @@ export type {
   ComponentDoc,
   ComponentDocParserOptions,
   ComponentMap,
-  FrontmatterResult,
   GenerateLlmsOptions,
   IsDemoSlot,
   ParseComponentDoc,
   Platform,
-  ReadDemoCode,
   ReadComponentDoc,
+  ReadDemoCode,
 } from './types';
 
-// 重新导出通用解析与渲染工具，供各组件库复用
-export {
-  parseFrontmatter,
-  splitTitle,
-  cleanSiteHtml,
-  stripSiteBlocks,
-  convertTdCodeBlock,
-  stripCoverageBadges,
-  demoteHeadings,
-} from './markdown';
-export { SPLINE_LABELS, SPLINE_ORDER, getComponentMap } from './libs';
+// 导出供各组件库自定义 transformers 使用的通用清理工具
+export { convertTdCodeBlock, stripCoverageBadges, stripSiteBlocks } from './markdown';
 
 /** 判断 demo 目录是否存在（同步）。 */
 function isDirectorySync(p: string): boolean {
@@ -51,11 +42,11 @@ function isDirectorySync(p: string): boolean {
 /**
  * 默认的 demo 占位符判断：匹配组件目录下的 `_example/<demoName>` 目录。
  */
-export const defaultIsDemoSlot: IsDemoSlot = (componentDir, demoName) =>
+const defaultIsDemoSlot: IsDemoSlot = (componentDir, demoName) =>
   isDirectorySync(path.join(componentDir, '_example', demoName));
 
 /** 默认的 demo 占位符正则（{{ demoName }}） */
-export const DEMO_PLACEHOLDER_RE = /\{\{\s*([a-z0-9-]+)\s*\}\}/g;
+const DEMO_PLACEHOLDER_RE = /\{\{\s*([a-z0-9-]+)\s*\}\}/g;
 
 /**
  * 替换正文中的 `{{ demo }}` 占位符为真实源码块。
@@ -71,6 +62,59 @@ function replaceDemoSlots(
     if (!isDemoSlot(componentDir, demoName)) return match;
     return readDemoCode(componentDir, demoName);
   });
+}
+
+/**
+ * 移除缺少对应 demo 的章节（标题 + 说明 + {{ demo }} 占位符整节移除）
+ */
+function removeSectionsWithoutDemo(
+  content: string,
+  componentDir: string,
+  isDemoSlot: IsDemoSlot = defaultIsDemoSlot
+): string {
+  const lines = content.split('\n');
+  const blocks: { start: number; end: number }[] = [];
+  let inFence = false;
+  let start = -1;
+
+  lines.forEach((line, index) => {
+    if (/^\s*(```|~~~)/.test(line)) {
+      inFence = !inFence;
+      return;
+    }
+    if (inFence) return;
+    if (/^#{1,6}\s+\S/.test(line)) {
+      if (start !== -1) blocks.push({ start, end: index });
+      start = index;
+    }
+  });
+  if (start !== -1) blocks.push({ start, end: lines.length });
+
+  const removed = new Set<number>();
+  blocks.forEach(({ start: s, end: e }) => {
+    // 忽略 HTML 注释（如被注释掉的章节）与代码围栏内的占位符
+    const body = lines
+      .slice(s + 1, e)
+      .join('\n')
+      .replace(/<!--[\s\S]*?-->/g, '');
+    const placeholders = body.match(DEMO_PLACEHOLDER_RE) ?? [];
+    if (!placeholders.length) return;
+
+    const demoNames = placeholders.map((placeholder) => placeholder.replace(/^\{\{\s*|\s*\}\}$/g, ''));
+    // 只要章节内有任一 demo 存在，就保留该章节，交由 replaceDemoSlots 逐个替换
+    if (demoNames.some((name) => isDemoSlot(componentDir, name))) return;
+
+    const hasComplexContent = body.split('\n').some((line) => {
+      const trimmed = line.trim();
+      return /^\s*(```|~~~)/.test(line) || /^[#>|]/.test(trimmed) || /^<\w/.test(trimmed) || /^\|/.test(trimmed);
+    });
+    if (hasComplexContent) return;
+
+    for (let i = s; i < e; i++) removed.add(i);
+  });
+
+  if (!removed.size) return content;
+  return lines.filter((_, index) => !removed.has(index)).join('\n');
 }
 
 /**
@@ -104,8 +148,13 @@ export function createComponentDocParser(options: ComponentDocParserOptions): Pa
     // 组件名：优先取组件 Map 注册的导出名（首项），回退为英文 title
     const component = componentMap?.[slug]?.[0] || enTitle;
 
-    // demo 占位符替换
-    const demoResolved = replaceDemoSlots(content, componentDir, readDemoCode, isDemoSlot);
+    // 先移除无对应 demo 的章节，再替换剩余 demo 占位符
+    const demoResolved = replaceDemoSlots(
+      removeSectionsWithoutDemo(content, componentDir, isDemoSlot),
+      componentDir,
+      readDemoCode,
+      isDemoSlot
+    );
     // 正文清理：默认使用小程序站点清理，可通过 transformers 覆盖
     const body = (transformers ?? [cleanSiteHtml]).reduce(
       (block, transform) => transform(block, { slug, componentDir }),
@@ -139,7 +188,7 @@ function yamlScalar(value: string): string {
 /**
  * 渲染单篇组件文档的 Markdown。
  */
-export function renderComponentMarkdown(doc: ComponentDoc): string {
+function renderComponentMarkdown(doc: ComponentDoc): string {
   const fm = [
     '---',
     `title: ${yamlScalar(doc.title)}`,
@@ -161,7 +210,7 @@ export function renderComponentMarkdown(doc: ComponentDoc): string {
  * 多篇文档拼接后 YAML 原文会成为正文噪音（`---` 被渲染为分隔线，或与上一行组合成 setext 标题）。
  * 层级约定：分组 `#`、组件 `##`、组件内标题 `###` 起，避免分组与组件标题层级倒挂。
  */
-export function renderComponentSection(doc: ComponentDoc): string {
+function renderComponentSection(doc: ComponentDoc): string {
   const heading = doc.subtitle ? `${doc.title} ${doc.subtitle}` : doc.title;
   const lines = [`## ${heading}`];
   if (doc.description) {
@@ -175,7 +224,7 @@ export function renderComponentSection(doc: ComponentDoc): string {
  * 拼接组件文档链接：配置了 `siteBaseUrl` 时输出绝对链接（便于 LLM 在任意位置直接抓取），
  * 否则输出相对链接 `./components/<slug>.md`（相对 llms.txt 所在目录）。
  */
-export function resolveDocUrl(slug: string, siteBaseUrl?: string): string {
+function resolveDocUrl(slug: string, siteBaseUrl?: string): string {
   const rel = `components/${slug}.md`;
   const base = siteBaseUrl?.replace(/\/+$/, '');
   if (!base) return `./${rel}`;
@@ -190,7 +239,7 @@ function renderIndexLine(doc: ComponentDoc, siteBaseUrl?: string): string {
 /**
  * 渲染 llms.txt 索引：按 spline 分类分组，缺失 spline 的组件归入「其他」分组（排在末尾）。
  */
-export function renderLlmsTxt(
+function renderLlmsTxt(
   docs: ComponentDoc[],
   siteTitle: string,
   siteDescription: string,
@@ -236,7 +285,7 @@ export function renderLlmsTxt(
  * 头部为站点标题与描述，随后按 spline 聚合、逐组件拼接 `renderComponentSection`
  * 渲染的文档片段。层级约定：分组 `#`、组件 `##`、组件内标题 `###` 起。
  */
-export function renderLlmsFullTxt(
+function renderLlmsFullTxt(
   docs: ComponentDoc[],
   siteTitle: string,
   siteDescription: string,

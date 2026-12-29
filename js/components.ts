@@ -54,6 +54,7 @@ export const WEB_COMPONENT_MAP: Record<string, string[]> = {
   radio: ['Radio', 'RadioButton', 'RadioGroup'],
   'range-input': ['RangeInput', 'RangeInputPopup'],
   rate: ['Rate'],
+  scrollbar: ['Scrollbar'],
   select: ['Select', 'Option', 'OptionGroup'],
   'select-input': ['SelectInput'],
   skeleton: ['Skeleton'],

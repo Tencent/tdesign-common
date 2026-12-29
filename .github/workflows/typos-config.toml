@@ -1,13 +1,14 @@
 default.check-filename = true
 
-default.extend-ignore-re   = [
-    "Vai a",
-    "(\\w+\\s)?(S|s)uccessivo"
-]
-
 [default.extend-words]
 actived = "actived"
 colum = "colum"
 loosing = "loosing"
-Normale = "Normale"
-Impossibile = "Impossibile"
+
+[files]
+extend-exclude = [
+    "js/global-config/locale/*.ts",
+    "js/global-config/mobile/locale/*.ts",
+    "!js/global-config/locale/en_US.ts",
+    "!js/global-config/mobile/locale/en_US.ts"
+]
