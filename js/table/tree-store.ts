@@ -310,13 +310,15 @@ class TableTreeStore<T extends TableRowData = TableRowData> {
     const state = this.treeDataMap.get(rowValue);
     if (!this.validateDataExist(state, rowValue)) return dataSource;
     const children: T[] = get(state.row, keys.childrenKey);
+    // rowIndex 为 -1 表示当前节点未显示（祖先节点处于收起状态），新节点同样不显示
+    const isVisible = state.rowIndex >= 0;
     // 子节点不存在，则表示为叶子节点
-    const isShowNewNode = state.expanded || !children?.length;
+    const isShowNewNode = isVisible && (state.expanded || !children?.length);
+    const firstNewChildrenIndex = state.rowIndex + (state.expandChildrenLength || 0) + 1;
     // 添加多个子节点时，需去除重复子节点
     const tmpData = newData instanceof Array ? newData : [newData];
     const newChildrenData: T[] = [];
     const newChildrenStates: TableRowState[] = [];
-    let firstNewChildrenIndex = -1;
     for (let i = 0, len = tmpData.length; i < len; i++) {
       const oneData = tmpData[i];
       const newRowValue = getUniqueRowValue(oneData, keys.rowKey);
@@ -324,10 +326,8 @@ class TableTreeStore<T extends TableRowData = TableRowData> {
       if (!this.validateDataDoubleExist(mapState, newRowValue)) {
         log.warn('Table', `Duplicated Data \`${newRowValue}\` has been removed.`);
       } else {
-        const rowIndex = isShowNewNode ? state.rowIndex + (state.expandChildrenLength || 0) + (i + 1) : -1;
-        if (i === 0) {
-          firstNewChildrenIndex = rowIndex;
-        }
+        // 重复节点会被忽略，不能使用 i 计算下标
+        const rowIndex = isShowNewNode ? firstNewChildrenIndex + newChildrenData.length : -1;
         const newState = {
           id: newRowValue,
           row: oneData,
@@ -351,7 +351,7 @@ class TableTreeStore<T extends TableRowData = TableRowData> {
       state.row[keys.childrenKey] = state.row[keys.childrenKey].concat(newChildrenData);
     } else {
       state.row[keys.childrenKey] = newChildrenData;
-      state.expanded = true;
+      state.expanded = isVisible;
     }
 
     // 如果当前节点为展开状态，则需要继续处理
@@ -424,7 +424,9 @@ class TableTreeStore<T extends TableRowData = TableRowData> {
     const newRowValue = get(newData, keys.rowKey);
     const mapState = this.treeDataMap.get(newRowValue);
     if (!this.validateDataDoubleExist(mapState, newRowValue)) return dataSource;
-    const rowIndex = type === 'after' ? state.rowIndex + 1 : state.rowIndex;
+    // rowIndex 为 -1 表示当前节点未显示（祖先节点处于收起状态），新节点只需添加到父节点的子节点中
+    const isVisible = state.rowIndex >= 0;
+    const rowIndex = isVisible && type === 'after' ? state.rowIndex + 1 : state.rowIndex;
     const newState = {
       id: newRowValue,
       row: newData,
@@ -437,24 +439,30 @@ class TableTreeStore<T extends TableRowData = TableRowData> {
       parent: state.parent,
     };
     newState.path = newState.path.concat(newState);
-    const dataIndex = type === 'after' ? state.rowIndex + (state.expandChildrenLength + 1) : state.rowIndex;
-    dataSource.splice(dataIndex, 0, newData);
+    if (isVisible) {
+      const dataIndex = type === 'after' ? state.rowIndex + (state.expandChildrenLength + 1) : state.rowIndex;
+      dataSource.splice(dataIndex, 0, newData);
+    }
     const distance = type === 'after' ? 1 : 0;
     if (state.parent) {
       const childrenIndex = state.parent.row[keys.childrenKey].findIndex(
         (t: TableRowData) => rowValue === get(t, keys.rowKey)
       );
       state.parent.row[keys.childrenKey].splice(childrenIndex + distance, 0, newData);
-      updateRowExpandLength(this.treeDataMap, state.parent.row, 1, 'insert', keys);
+      if (isVisible) {
+        updateRowExpandLength(this.treeDataMap, state.parent.row, 1, 'insert', keys);
+      }
     }
     this.treeDataMap.set(newRowValue, newState);
 
     // 更新 rowIndex 之后的下标
-    updateRowIndex(this.treeDataMap, dataSource, {
-      rowKey: keys.rowKey,
-      minRowIndex: state.rowIndex + 1,
-      type: 'add',
-    });
+    if (isVisible) {
+      updateRowIndex(this.treeDataMap, dataSource, {
+        rowKey: keys.rowKey,
+        minRowIndex: state.rowIndex + 1,
+        type: 'add',
+      });
+    }
 
     return dataSource;
   }
