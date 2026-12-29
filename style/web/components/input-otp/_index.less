@@ -1,0 +1,183 @@
+// 组件允许单个组件打包，因此默认引入公共基础样式
+
+@import '../../base.less';
+
+@import './_var.less';
+
+@import '../../mixins/_reset.less';
+
+.@{prefix}-input-otp {
+  .reset;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: @input-otp-gap;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: @input-otp-width;
+    height: @input-otp-height;
+    background-color: @input-otp-bg-color;
+    border: 1px solid @input-otp-border-color;
+    border-radius: @input-otp-border-radius;
+    color: @input-otp-color;
+    font: @input-otp-font;
+    caret-color: @input-otp-cursor-color;
+    transition: border-color @anim-duration-base @anim-time-fn-easing;
+    box-sizing: border-box;
+
+    &--active {
+      border-color: @input-otp-focus-border-color;
+
+      &::after {
+        content: '';
+        display: block;
+        width: 1px;
+        height: 50%;
+        background-color: @input-otp-cursor-color;
+        animation: t-input-otp-cursor 1s step-end infinite;
+      }
+    }
+
+    &--filled {
+      border-color: @input-otp-border-color;
+    }
+  }
+
+  &__separator {
+    display: flex;
+    align-items: center;
+    color: @input-otp-separator-color;
+  }
+
+  &__placeholder {
+    color: @input-otp-placeholder-color;
+  }
+
+  &__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    border: none;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    color: transparent;
+    caret-color: transparent;
+    outline: none;
+  }
+
+  &--size-small &__item {
+    width: @input-otp-width-small;
+    height: @input-otp-height-small;
+    font: @input-otp-font-small;
+  }
+
+  &--size-large &__item {
+    width: @input-otp-width-large;
+    height: @input-otp-height-large;
+    font: @input-otp-font-large;
+  }
+
+  &--error &__item {
+    border-color: @input-otp-error-border-color;
+    color: @input-otp-error-color;
+    background-color: @input-otp-error-bg-color;
+    box-shadow: @input-otp-error-box-shadow;
+  }
+
+  &--disabled {
+    cursor: not-allowed;
+
+    .@{prefix}-input-otp__item {
+      background-color: @input-otp-disabled-bg-color;
+      border-color: transparent;
+      color: @input-otp-disabled-color;
+    }
+  }
+
+  &--readonly {
+    cursor: default;
+  }
+
+  // 无间距（gap = 0）时整体合并为一个容器：外框承载边框与圆角，格子间以分隔线相连
+  &--gap-zero {
+    gap: 0;
+    border: 1px solid @component-border;
+    border-radius: @input-otp-border-radius;
+
+    .@{prefix}-input-otp__item {
+      width: calc(@input-otp-width - 2px);
+      height: calc(@input-otp-height - 2px);
+      border: none;
+      border-radius: 0;
+      background-color: transparent;
+    }
+
+    .@{prefix}-input-otp__item + .@{prefix}-input-otp__item {
+      border-left: 1px solid @component-border;
+    }
+
+    .@{prefix}-input-otp__item--active {
+      border-color: @input-otp-focus-border-color;
+
+      &::after {
+        content: '';
+        display: block;
+        width: 1px;
+        height: 50%;
+        background-color: @input-otp-cursor-color;
+        animation: t-input-otp-cursor 1s step-end infinite;
+      }
+    }
+  }
+
+  &--gap-zero&--error {
+    border-color: @input-otp-error-border-color;
+    box-shadow: @input-otp-error-box-shadow;
+
+    .@{prefix}-input-otp__item {
+      background-color: transparent;
+      color: @input-otp-error-color;
+      box-shadow: none;
+    }
+
+    .@{prefix}-input-otp__item + .@{prefix}-input-otp__item {
+      border-left-color: @input-otp-error-border-color;
+    }
+  }
+
+  &--gap-zero&--disabled {
+    background-color: @input-otp-disabled-bg-color;
+    border-color: @component-border;
+
+    .@{prefix}-input-otp__item {
+      background-color: transparent;
+      border-color: transparent;
+      color: @input-otp-disabled-color;
+    }
+
+    .@{prefix}-input-otp__item + .@{prefix}-input-otp__item {
+      border-left-color: @component-border;
+    }
+  }
+}
+
+@keyframes t-input-otp-cursor {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}

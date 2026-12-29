@@ -3,6 +3,7 @@
  */
 export const NON_PASCAL_CASE_NAMES: Record<string, string> = {
   qrcode: 'QRCode',
+  'input-otp': 'InputOTP',
 };
 
 export const WEB_COMPONENT_MAP: Record<string, string[]> = {
@@ -39,6 +40,7 @@ export const WEB_COMPONENT_MAP: Record<string, string[]> = {
   input: ['Input', 'InputGroup'],
   'input-adornment': ['InputAdornment'],
   'input-number': ['InputNumber'],
+  'input-otp': ['InputOTP'],
   layout: ['Layout', 'Aside', 'Content', 'Footer', 'Header'],
   link: ['Link'],
   list: ['List', 'ListItem', 'ListItemMeta'],
