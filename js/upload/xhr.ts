@@ -30,13 +30,22 @@ export default function xhr({
     xhr.withCredentials = true;
   }
 
-  let timer1: NodeJS.Timeout;
-  let timer2: NodeJS.Timeout;
+  let timer1: ReturnType<typeof setInterval>;
+  let timer2: ReturnType<typeof setTimeout>;
+  let finished = false;
+  const stopMockProgress = () => {
+    finished = true;
+    clearInterval(timer1);
+    clearTimeout(timer2);
+  };
+
   if (useMockProgress && files[0]?.status === 'progress') {
     // 超过 500 毫秒再开启虚拟进度
-    const timer2 = setTimeout(() => {
+    timer2 = setTimeout(() => {
+      if (finished) return;
       // 只有真实进度一直不存在时才需要模拟进度
       timer1 = setInterval(() => {
+        if (finished) return;
         if (percent + 10 < 100) {
           percent = Math.max(percent + 10, percent);
           if (files[0] && percent !== files[0].percent) {
@@ -53,7 +62,6 @@ export default function xhr({
           clearInterval(timer1);
         }
       }, mockProgressDuration);
-      clearTimeout(timer2);
     }, mockProgressDuration);
   }
 
@@ -97,14 +105,16 @@ export default function xhr({
   });
 
   xhr.onerror = (event: ProgressEvent) => {
+    stopMockProgress();
     onError({ event, file, files: innerFiles, XMLHttpRequest: xhr });
-    clearInterval(timer1);
-    clearTimeout(timer2);
   };
 
   xhr.ontimeout = (event) => {
+    stopMockProgress();
     onError({ event, file, files: innerFiles, XMLHttpRequest: xhr });
   };
+
+  xhr.onabort = stopMockProgress;
 
   if (xhr.upload) {
     xhr.upload.onprogress = (event: ProgressEvent) => {
@@ -130,6 +140,7 @@ export default function xhr({
 
   // eslint-disable-next-line consistent-return
   xhr.onload = (event: ProgressEvent) => {
+    stopMockProgress();
     let response: { [key: string]: any } = {};
     response.XMLHttpRequest = xhr;
     const isFail = xhr.status < 200 || xhr.status >= 300;
@@ -149,8 +160,6 @@ export default function xhr({
       response = text;
       log.error('Upload', 'response does not a valid json');
     }
-    clearInterval(timer1);
-    clearTimeout(timer2);
     innerFiles.forEach((file) => {
       file.percent = 100;
       file.status = 'success';
