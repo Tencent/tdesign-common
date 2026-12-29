@@ -389,6 +389,8 @@ export function largeNumberToFixed(
   const places = isObject(decimalPlaces) ? decimalPlaces.places : decimalPlaces;
   const enableRound = isObject(decimalPlaces) ? (decimalPlaces.enableRound ?? true) : true;
   if (!isString(number)) return String(number);
+  // 进位逻辑仅支持正数，负数按绝对值处理后再补上负号
+  if (number[0] === '-') return `-${largeNumberToFixed(number.slice(1), decimalPlaces, largeNumber)}`;
   // eslint-disable-next-line prefer-const
   let [num1, num2] = number.split('.');
   // 如果不存在小数点，则补足位数
@@ -420,7 +422,7 @@ export function largeNumberToFixed(
     }
     // 边界场景2:（0.99 这种可能进位的边界情况）：计算后有误判的可能，如995 四舍五入后需进位
     if (leadNineNum && decimalNumber.length > places) {
-      num1 = (Number(num1) + 1).toString();
+      num1 = largeIntNumberAdd(num1, '1');
       decimalNumber = fillZero(places);
     }
   }

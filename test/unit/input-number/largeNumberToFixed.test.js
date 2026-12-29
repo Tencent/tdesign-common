@@ -107,4 +107,25 @@ describe('largeNumberToFixed', () => {
   it('places 为 0 且不需要进位时应该直接取整数部分', () => {
     expect(largeNumberToFixed('12.345', { enableRound: false, places: 0 }, true)).toBe('12');
   });
+
+  it.each([
+    ['-0.96', 1, '-1.0'],
+    ['-1.99', 1, '-2.0'],
+    ['-2.5', 0, '-3'],
+    ['-0.96', 2, '-0.96'],
+    ['-1.234', 2, '-1.23'],
+    ['-5', 2, '-5.00'],
+  ])('负数 %s 保留 %s 位小数', (number, places, expected) => {
+    expect(largeNumberToFixed(number, places)).toBe(expected);
+  });
+
+  it('enableRound 为 false 时负数应该直接截断', () => {
+    expect(largeNumberToFixed('-1.99', { enableRound: false, places: 1 })).toBe('-1.9');
+    expect(largeNumberToFixed('-1.99', { enableRound: false, places: 0 })).toBe('-1');
+  });
+
+  it('超出安全整数范围时进位不应丢失精度', () => {
+    expect(largeNumberToFixed('9007199254740993.99', 1)).toBe('9007199254740994.0');
+    expect(largeNumberToFixed('999999999999999999999999.96', 1)).toBe('1000000000000000000000000.0');
+  });
 });
