@@ -546,7 +546,7 @@ class TableTreeStore<T extends TableRowData = TableRowData> {
   expandAll(dataSource: T[], keys: KeysType) {
     this.expandAllRowIndex = 0;
     const newData: T[] = [];
-    const expandLoop = (dataSource: T[], keys: KeysType, parent: TableRowState = null) => {
+    const expandLoop = (dataSource: T[], keys: KeysType, ancestors: TableRowState[] = []) => {
       for (let i = 0, len = dataSource.length; i < len; i++) {
         const item = dataSource[i];
         const rowValue = get(item, keys.rowKey);
@@ -563,14 +563,12 @@ class TableTreeStore<T extends TableRowData = TableRowData> {
         this.treeDataMap.set(rowValue, state);
         if (children?.length) {
           // 同步更新父元素的展开数量
-          let tmpParent = parent;
-          while (tmpParent?.row) {
-            tmpParent.expandChildrenLength += children.length;
-            this.treeDataMap.set(tmpParent.id, tmpParent);
-            tmpParent = tmpParent.parent;
-          }
+          // state.parent 可能是展开收起前的旧状态，不能用于更新 treeDataMap
+          ancestors.forEach((ancestor) => {
+            ancestor.expandChildrenLength += children.length;
+          });
           // 继续子元素
-          expandLoop(children, keys, state);
+          expandLoop(children, keys, [...ancestors, state]);
         }
       }
     };
