@@ -25,6 +25,7 @@ The supported language TDesign provided:
 | Portuguese (Brazil)   | `pt_BR` |
 | French                | `fr_FR` |
 | Turkish               | `tr_TR` |
+| Azerbaijani           | `az_AZ` |
 
 If you want to contribute more language packs, please refer to [How to add a language pack](https://github.com/Tencent/tdesign-common/blob/develop/js/global-config/locale/CONTRIBUTING.md) PR.
 
