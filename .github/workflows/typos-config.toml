@@ -2,7 +2,6 @@ default.check-filename = true
 
 [default.extend-words]
 actived = "actived"
-colum = "colum"
 loosing = "loosing"
 
 [files]
