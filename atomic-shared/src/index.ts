@@ -7,6 +7,8 @@ export * from './components/collapse.js';
 export * from './components/config-provider.js';
 export * from './components/message.js';
 export * from './components/notification.js';
+export * from './components/popup.js';
+export * from './components/tooltip.js';
 export * from './components/upload.js';
 export * from './cssUtils.js';
 export * from './descriptions.js';
