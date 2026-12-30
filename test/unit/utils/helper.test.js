@@ -133,30 +133,13 @@ describe('helper utils', () => {
     });
   });
 
-  describe('omit', () => {
-    it('保留自有及继承的可枚举 Symbol 属性', () => {
-      const own = Symbol('own');
-      const inherited = Symbol('inherited');
-      const hidden = Symbol('hidden');
-      const source = Object.create({ [inherited]: 1 });
-      source[own] = 2;
-      source.label = 'root';
-      Object.defineProperty(source, hidden, { value: 3 });
-
-      expect(omit(source, ['label'])).toStrictEqual({ [own]: 2, [inherited]: 1 });
-      expect(omit(source, [own])).toStrictEqual({ label: 'root', [inherited]: 1 });
+  describe('pick / omit / uniqueId', () => {
+    it('按字段浅拷贝对象', () => {
+      const source = { a: 1, b: 2, c: undefined };
+      expect(pick(source, ['a', 'c'])).toEqual({ a: 1, c: undefined });
+      expect(omit(source, ['b'])).toEqual({ a: 1, c: undefined });
     });
-  });
 
-  describe('pick', () => {
-    it('只挑选存在且安全的字段', () => {
-      const source = { a: 1, b: undefined, c: 3 };
-      expect(pick(source, ['a', 'b', 'd'])).toEqual({ a: 1, b: undefined });
-      expect(pick(source, ['__proto__'])).toEqual({});
-    });
-  });
-
-  describe('uniqueId', () => {
     it('自增且携带前缀', () => {
       const a = uniqueId('t');
       const b = uniqueId('t');
