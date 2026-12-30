@@ -8,6 +8,37 @@ export type TdShapeEnum = 'circle' | 'round';
 
 export type TdCascadingValue = 'left-up' | 'right-up';
 
+export type TdAvatarImageReferrerPolicy =
+  | ''
+  | 'no-referrer'
+  | 'no-referrer-when-downgrade'
+  | 'origin'
+  | 'origin-when-cross-origin'
+  | 'same-origin'
+  | 'strict-origin'
+  | 'strict-origin-when-cross-origin'
+  | 'unsafe-url';
+
+export interface TdAvatarImagePropsBase {
+  /**
+   * 头像图片替换文本
+   */
+  alt?: string;
+  /**
+   * Referrer 策略，等同原生 referrerpolicy
+   * @default 'strict-origin-when-cross-origin'
+   */
+  referrerpolicy?: TdAvatarImageReferrerPolicy;
+  /**
+   * 图片填充模式，等同原生 object-fit
+   */
+  fit?: string;
+  /**
+   * 图片位置，等同原生 object-position
+   */
+  position?: string;
+}
+
 export interface TdAvatarContextBase {
   /**
    * 头像替换文本，仅当图片加载失败时有效
@@ -21,6 +52,10 @@ export interface TdAvatarContextBase {
 }
 
 export interface TdAvatarRootContextBase extends TdAvatarContextBase {
+  /**
+   * 透传至图片元素支持的属性子集
+   */
+  imageProps?: TdAvatarImagePropsBase;
   /**
    * 加载失败时隐藏
    */
@@ -43,6 +78,10 @@ export interface TdAvatarImageBase {
    * @default false
    */
   hideOnLoadFailed?: boolean;
+  /**
+   * 透传至图片元素支持的属性子集（与 legacy ImageProps 同名对齐）
+   */
+  imageProps?: TdAvatarImagePropsBase;
 }
 
 export interface TdAvatarRootPropsBase extends TdAvatarContextBase, TdAvatarImageBase {
