@@ -241,6 +241,20 @@ describe('formatUnCompleteNumber', () => {
     expect(formatUnCompleteNumber('12345e3', { largeNumber: true })).toBe('12345000');
   });
 
+  it.each([
+    ['1.23E-2', '0.0123'],
+    ['-12.34e-1', '-1.234'],
+    ['1e-7', '0.0000001'],
+    ['0.002e1', '0.02'],
+    ['90071992547409931e-1', '9007199254740993.1'],
+    ['2E+3', '2000'],
+    ['0e3', '0'],
+    ['1E-1000000000', '1E-1000000000'],
+  ])('preserves scientific notation in largeNumber mode: %s', (input, expected) => {
+    expect(canInputNumber(input, true)).toBe(true);
+    expect(formatUnCompleteNumber(input, { largeNumber: true })).toBe(expected);
+  });
+
   it('formatUnCompleteNumber: decimalPlaces', () => {
     expect(formatUnCompleteNumber('123')).toBe(123);
     expect(formatUnCompleteNumber('2.1231234')).toBe(2.1231234);
