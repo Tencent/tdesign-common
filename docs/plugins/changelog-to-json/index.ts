@@ -4,7 +4,7 @@ import { promises } from 'fs';
 import { mapToParentName } from './libs';
 import type { ComponentLog, ComponentLogMap, LogItem, Logs, LogType, Platform, VersionLog } from './types';
 
-export const LOG_TYPES = ['🚨 Breaking Changes', '🚀 Features', '🐞 Bug Fixes'] as const;
+export const LOG_TYPES = ['🚨 Breaking Changes', '🚀 Features', '🐞 Bug Fixes', '🚧 Others', '📈 Performance'] as const;
 
 let targetPlatform: Platform = 'web';
 
