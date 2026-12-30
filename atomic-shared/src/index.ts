@@ -3,6 +3,7 @@ export * from './avatar.js';
 export * from './badge.js';
 export * from './button.js';
 export * from './card.js';
+export * from './components/collapse.js';
 export * from './components/config-provider.js';
 export * from './components/message.js';
 export * from './components/notification.js';
