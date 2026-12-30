@@ -1,7 +1,25 @@
 import { describe, it, expect } from 'vitest';
-import { getPickerCols } from '../../../js/time-picker/utils';
+import { closestLookup, getPickerCols } from '../../../js/time-picker/utils';
 
 describe('utils', () => {
+  describe('closestLookup', () => {
+    it('keeps the available values in their original order', () => {
+      const values = [0, 5, 10, 15];
+      expect(closestLookup(values, 9, 5)).toBe(10);
+      expect(values).toEqual([0, 5, 10, 15]);
+    });
+
+    it('keeps the first value at equal distances', () => {
+      expect(closestLookup([6, 2, 10], 3, 4)).toBe(6);
+      expect(closestLookup([2, 6, 10], 3, 4)).toBe(2);
+    });
+
+    it('retains the unit step and empty list behavior', () => {
+      expect(closestLookup([], 3, 1)).toBe(3);
+      expect(closestLookup([], 3, 2)).toBeUndefined();
+    });
+  });
+
   describe(' getPickerCols', () => {
     it('h', () => {
       const res = getPickerCols('h');
