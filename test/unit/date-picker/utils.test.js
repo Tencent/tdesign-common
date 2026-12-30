@@ -1,5 +1,21 @@
 import { describe, it, expect } from 'vitest';
 import { extractTimeFormat, formatTime } from '../../../js/date-picker/format';
+import { getWeeks } from '../../../js/date-picker/utils';
+
+describe('getWeeks', () => {
+  it('starts with the first of the month when both dates are Sunday', () => {
+    const weeks = getWeeks({ year: 2025, month: 5 }, { firstDayOfWeek: 7 });
+    expect(weeks).toHaveLength(6);
+    expect(weeks[0][0].value).toEqual(new Date(2025, 5, 1));
+    expect(weeks[5][6].value).toEqual(new Date(2025, 6, 12));
+  });
+
+  it('keeps the preceding Sunday when the first of the month is a Monday', () => {
+    const weeks = getWeeks({ year: 2025, month: 8 }, { firstDayOfWeek: 7 });
+    expect(weeks[0][0].value).toEqual(new Date(2025, 7, 31));
+    expect(weeks[0][1].value).toEqual(new Date(2025, 8, 1));
+  });
+});
 
 describe('utils', () => {
   describe(' extractTimeFormat', () => {
