@@ -1,5 +1,5 @@
-import { isNull } from 'lodash-es';
 import { calculateNodeSize } from './helper';
+import { isNull } from './is';
 
 type CalculateStyleType = {
   height?: string;

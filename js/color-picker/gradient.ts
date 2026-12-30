@@ -1,10 +1,11 @@
-import { isString, isNull } from 'lodash-es';
 /* eslint-disable no-param-reassign */
 /**
  * 用于反解析渐变字符串为对象
  * https://stackoverflow.com/questions/20215440/parse-css-gradient-rule-with-javascript-regex
  */
 import tinyColor from 'tinycolor2';
+
+import { isNull, isString } from '../utils/is';
 
 /**
  * Utility combine multiple regular expressions.

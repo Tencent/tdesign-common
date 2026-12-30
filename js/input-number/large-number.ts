@@ -1,5 +1,5 @@
-import { isString, isNumber, isObject } from 'lodash-es';
 import log from '../log/log';
+import { isNumber, isObject, isString } from '../utils/is';
 
 export type InputNumberDecimalPlaces = number | { enableRound: boolean; places: number };
 

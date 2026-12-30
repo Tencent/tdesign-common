@@ -1,4 +1,4 @@
-import { isFunction, isObject } from 'lodash-es';
+export { isPromise } from './is';
 
 const { hasOwnProperty } = Object.prototype;
 
@@ -9,8 +9,6 @@ export const getPropertyValFromObj = <T extends object>(
   key: string | symbol | number
 ): T[keyof T] | undefined => (hasOwn(val, key) ? val[key] : undefined);
 
-const objectToString: typeof Object.prototype.toString = Object.prototype.toString;
-const toTypeString = (value: unknown): string => objectToString.call(value);
-export const isPlainObject = <T extends object>(val: unknown): val is T => toTypeString(val) === '[object Object]';
-export const isPromise = <T = any>(val: unknown): val is Promise<T> =>
-  (isObject(val) || isFunction(val)) && isFunction((val as any).then) && isFunction((val as any).catch);
+// 保留 general 原有的判断方式，允许类实例。
+export const isPlainObject = <T extends object>(val: unknown): val is T =>
+  Object.prototype.toString.call(val) === '[object Object]';

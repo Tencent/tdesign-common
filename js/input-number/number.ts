@@ -1,5 +1,6 @@
-import { isUndefined, isString, isNumber } from 'lodash-es';
 /** 普通数相关方法 */
+import log from '../log';
+import { isNumber, isString, isUndefined } from '../utils/is';
 import {
   compareNumber,
   formatENumber,
@@ -8,7 +9,6 @@ import {
   largeNumberAdd,
   largeNumberSubtract,
 } from './large-number';
-import log from '../log';
 import type { InputNumberDecimalPlaces } from './large-number';
 
 export * from './large-number';

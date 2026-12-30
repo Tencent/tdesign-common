@@ -1,10 +1,11 @@
-import { isUndefined, get, set } from 'lodash-es';
 /* eslint-disable class-methods-use-this */
 /* eslint-disable no-param-reassign */
 /* eslint-disable no-use-before-define */
+import log from '../log';
+import { isUndefined } from '../utils/is';
+import { get, set } from '../utils/object';
 import { isRowSelectedDisabled } from './utils';
 import { PrimaryTableCol, TableRowState, TableRowValue, TableRowData } from './types';
-import log from '../log';
 
 export type TableTreeDataMap = Map<string | number, TableRowState>;
 

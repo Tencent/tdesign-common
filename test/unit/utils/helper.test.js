@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { hasStyleUnit, formatStyleUnit, pxCompat } from '../../../js/utils/helper';
+import { hasStyleUnit, formatStyleUnit, pxCompat, omit, pick, uniqueId } from '../../../js/utils/helper';
 
 describe('helper utils', () => {
   describe('hasStyleUnit', () => {
@@ -130,6 +130,22 @@ describe('helper utils', () => {
       expect(pxCompat('20rpx')).toBe('20rpx');
       expect(pxCompat('1.5em')).toBe('1.5em');
       expect(pxCompat('2.3rem')).toBe('2.3rem');
+    });
+  });
+
+  describe('pick / omit / uniqueId', () => {
+    it('按字段浅拷贝对象', () => {
+      const source = { a: 1, b: 2, c: undefined };
+      expect(pick(source, ['a', 'c'])).toEqual({ a: 1, c: undefined });
+      expect(omit(source, ['b'])).toEqual({ a: 1, c: undefined });
+    });
+
+    it('自增且携带前缀', () => {
+      const a = uniqueId('t');
+      const b = uniqueId('t');
+      expect(a).toMatch(/^t\d+$/);
+      expect(b).toMatch(/^t\d+$/);
+      expect(Number(b.slice(1))).toBe(Number(a.slice(1)) + 1);
     });
   });
 });

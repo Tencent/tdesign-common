@@ -1,8 +1,9 @@
-import { isFunction, isNumber } from 'lodash-es';
 /* eslint-disable no-param-reassign */
+import log from '../log/log';
+import { isFunction, isNumber } from '../utils/is';
 import { getCurrentDate, isOverSizeLimit } from './utils';
 import xhr from './xhr';
-import log from '../log/log';
+
 import {
   UploadFile,
   SizeLimitObj,

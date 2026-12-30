@@ -74,12 +74,6 @@ module.exports = {
     'no-restricted-imports': [
       'error',
       {
-        paths: [
-          {
-            name: 'lodash',
-            message: 'Please use lodash-es instead.',
-          },
-        ],
         patterns: [
           {
             group: ['js/*'],

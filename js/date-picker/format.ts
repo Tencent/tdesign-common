@@ -1,10 +1,10 @@
-import { isString, isObject } from 'lodash-es';
 import dayjs from 'dayjs';
 import isoWeeksInYear from 'dayjs/plugin/isoWeeksInYear';
 import isLeapYear from 'dayjs/plugin/isLeapYear';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 
 import log from '../log';
+import { isObject, isString } from '../utils/is';
 
 type DateValue = string | number | Date;
 type EnableTimePickerType = boolean | { mode?: 'switch' | 'parallel' };

@@ -1,4 +1,4 @@
-import { isString, toUpper } from 'lodash-es';
+import { isString } from '../utils/is';
 import { MOBILE_CIRCLE_SIZE_PX } from './const';
 
 /**
@@ -10,7 +10,7 @@ export const getDiameter = (size: string | number): number => {
   if (!size) return MOBILE_CIRCLE_SIZE_PX.DEFAULT;
 
   if (isString(size)) {
-    const KEY = toUpper(size);
+    const KEY = size.toUpperCase();
     if (KEY in MOBILE_CIRCLE_SIZE_PX) {
       return MOBILE_CIRCLE_SIZE_PX[KEY as keyof typeof MOBILE_CIRCLE_SIZE_PX];
     }

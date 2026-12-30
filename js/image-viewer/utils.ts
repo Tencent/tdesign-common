@@ -1,4 +1,4 @@
-import { isArray, isString } from 'lodash-es';
+import { isArray, isString } from '../utils/is';
 import type { ImageInfo, Images } from './types';
 
 const isSameOrigin = (url: string) => {
