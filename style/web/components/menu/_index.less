@@ -271,6 +271,7 @@ a.@{prefix}-menu__item {
       }
 
       .@{prefix}-menu-group,
+      .@{prefix}-menu-group__content,
       .@{prefix}-menu__sub,
       .@{prefix}-submenu {
         & > *:not(:first-child) {
@@ -280,6 +281,10 @@ a.@{prefix}-menu__item {
     }
 
     .@{prefix}-menu-group {
+      &__content {
+        .list-style-none();
+      }
+
       &__title {
         position: relative;
         padding: @comp-paddingTB-l @comp-paddingLR-l @comp-paddingTB-xs @comp-paddingLR-l;
